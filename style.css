@@ -11985,3 +11985,1066 @@ footer .social a:hover {
   font-weight: 700;
   line-height: 1;
 }
+
+/* Estados ocultos dos controles de seleção */
+.app-vehicles-select-trigger[hidden],
+.app-vehicles-selection-bar[hidden] {
+  display: none !important;
+}
+
+/* Esconde a seta durante a seleção */
+.app-simulator .app-vehicles-selection-active .app-vehicle-card-chevron {
+  display: none !important;
+}
+
+/* O card selecionado mantém o fundo claro do app original */
+.app-simulator .app-vehicles-selection-active
+.app-vehicle-card[aria-pressed="true"] {
+  border-color: #ced5fd !important;
+  background: #fffcfc !important;
+  color: #161c29 !important;
+}
+
+/* Mantém as informações do card legíveis */
+.app-simulator .app-vehicles-selection-active
+.app-vehicle-card[aria-pressed="true"]
+.app-vehicle-card-main > small:not(.app-vehicle-card-count) {
+  color: #9fa2a9 !important;
+}
+
+.app-simulator .app-vehicles-selection-active
+.app-vehicle-card[aria-pressed="true"]
+.app-vehicle-card-main > .app-vehicle-card-count {
+  color: #008568 !important;
+}
+
+/* Checkbox vazia */
+.app-simulator .app-vehicles-selection-active .app-vehicle-card-check {
+  position: relative;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  display: grid !important;
+  place-items: center;
+  border: 1px solid #6b86ff;
+  border-radius: 8px;
+  background: #fffcfc;
+}
+
+/* Usa o contorno do próprio elemento como checkbox */
+.app-simulator .app-vehicles-selection-active
+.app-vehicle-card-check i,
+.app-simulator .app-vehicles-selection-active
+.app-vehicle-card-check svg {
+  display: none !important;
+}
+
+/* Checkbox marcada */
+.app-simulator .app-vehicles-selection-active
+.app-vehicle-card[aria-pressed="true"]
+.app-vehicle-card-check {
+  border-color: #293a78;
+  background: #293a78;
+}
+
+.app-simulator .app-vehicles-selection-active
+.app-vehicle-card[aria-pressed="true"]
+.app-vehicle-card-check::after {
+  content: "✓";
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.app-simulator .app-vehicle-form {
+  padding: 14px 12px 28px;
+  background: #fffcfc;
+}
+
+.app-simulator .app-vehicle-form-heading {
+  margin: 0 0 12px;
+}
+
+.app-simulator .app-vehicle-form-heading h4 {
+  display: none;
+}
+
+.app-simulator .app-vehicle-form-heading p {
+  margin: 0;
+  color: #9fa2a9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.app-simulator .app-vehicle-form form {
+  gap: 12px;
+}
+
+.app-simulator .app-vehicle-form-section,
+.app-simulator .app-vehicle-address-form {
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid #ced5fd;
+  border-radius: 16px;
+  background: #fffcfc;
+}
+
+.app-simulator .app-vehicle-form-section > h5 {
+  margin: 0 0 12px;
+  color: #161c29;
+  font-size: 14px;
+}
+
+.app-simulator .app-vehicle-form-section > label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.app-simulator .app-vehicle-form-section input:not([type="radio"]):not([type="checkbox"]),
+.app-simulator .app-vehicle-form-section textarea {
+  box-sizing: border-box;
+  border: 1px solid #6b86ff;
+  border-radius: 12px;
+  background: #f5f5f5;
+  color: #161c29;
+}
+
+.app-simulator .app-vehicle-form-section input:not([type="radio"]):not([type="checkbox"]) {
+  min-height: 46px;
+}
+
+.app-simulator .app-vehicle-form-section textarea {
+  min-height: 90px;
+}
+
+.app-simulator .app-vehicle-address-draft > label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.app-simulator .app-vehicle-address-draft input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  min-height: 46px;
+  border: 1px solid #6b86ff;
+  border-radius: 12px;
+  background: #f5f5f5;
+  color: #161c29;
+}
+
+/* Novo veículo: alinhamento com o app original */
+.app-simulator .app-vehicle-form {
+  background: #fffcfc;
+}
+
+.app-simulator .app-vehicle-form-heading {
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.app-simulator .app-vehicle-form-heading p {
+  margin: 0;
+  color: #9fa2a9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.app-simulator .app-vehicle-form form {
+  display: grid;
+  gap: 12px;
+}
+
+.app-simulator .app-vehicle-form-section {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #ced5fd;
+  border-radius: 16px;
+  background: #fffcfc;
+}
+
+.app-simulator .app-vehicle-form-section > h5 {
+  margin: 0;
+  color: #161c29;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.app-simulator .app-vehicle-form-section > label,
+.app-simulator .app-vehicle-address-draft > label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.app-simulator .app-vehicle-form-section input:not([type="radio"]):not([type="checkbox"]),
+.app-simulator .app-vehicle-form-section textarea,
+.app-simulator .app-vehicle-address-draft input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #6b86ff;
+  border-radius: 12px;
+  background: #f5f5f5;
+  color: #161c29;
+}
+
+.app-simulator .app-vehicle-form-section input:not([type="radio"]):not([type="checkbox"]),
+.app-simulator .app-vehicle-address-draft input:not([type="checkbox"]) {
+  min-height: 46px;
+}
+
+.app-simulator .app-vehicle-form-section textarea {
+  min-height: 90px;
+}
+
+/* Tier */
+.app-simulator .app-vehicle-form-data > fieldset {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.app-simulator .app-vehicle-form-data > fieldset > legend {
+  margin: 0;
+}
+
+.app-simulator .app-vehicle-form-data .app-vehicle-tier-options label {
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+/* Logo */
+.app-simulator .app-vehicle-logo-field {
+  min-width: 0;
+  margin: 0;
+}
+
+.app-simulator .app-vehicle-logo-field > legend {
+  margin: 0 0 8px;
+}
+
+.app-simulator .app-vehicle-logo-pick {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #6b86ff;
+  border-radius: 14px;
+  background: #fffcfc;
+  text-align: left;
+}
+
+.app-simulator .app-vehicle-logo-pick > i {
+  color: #5170ff;
+  font-size: 18px;
+}
+
+/* Endereços do site */
+.app-simulator .app-vehicle-address-form {
+  box-sizing: border-box;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #ced5fd;
+  border-radius: 16px;
+  background: #fffcfc;
+}
+
+.app-simulator .app-vehicle-address-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-simulator .app-vehicle-address-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f2f1fc;
+  color: #5170ff;
+}
+
+.app-simulator .app-vehicle-address-heading > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-simulator .app-vehicle-address-heading h4 {
+  margin: 0 0 3px;
+  color: #161c29;
+  font-size: 14px;
+}
+
+.app-simulator .app-vehicle-address-heading p {
+  margin: 0;
+  color: #9fa2a9;
+  font-size: 11px;
+}
+
+.app-simulator .app-vehicle-address-count {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: #f2f1fc;
+  color: #5170ff;
+  font-size: 11px;
+}
+
+.app-simulator .app-vehicle-address-list {
+  display: grid;
+  gap: 8px;
+}
+
+.app-simulator .app-vehicle-address-draft {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #ced5fd;
+  border-radius: 12px;
+}
+
+.app-simulator .app-vehicle-address-draft-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e1e5fb;
+}
+
+.app-simulator .app-vehicle-address-draft-heading > div:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.app-simulator .app-vehicle-address-draft-heading strong {
+  color: #161c29;
+  font-size: 13px;
+}
+
+.app-simulator .app-vehicle-address-draft-heading small {
+  color: #9fa2a9;
+  font-size: 10px;
+}
+
+.app-simulator .app-vehicle-address-draft-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #5170ff;
+}
+
+.app-simulator .app-vehicle-address-draft-icons i {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #f2f1fc;
+  font-size: 12px;
+}
+
+.app-simulator .app-vehicle-subdomains {
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #e1e5fb;
+  border-radius: 11px;
+}
+
+.app-simulator .app-vehicle-subdomains > span {
+  display: grid;
+  gap: 4px;
+}
+
+.app-simulator .app-vehicle-subdomains > span strong {
+  font-size: 12px;
+}
+
+.app-simulator .app-vehicle-subdomains > span small {
+  color: #9fa2a9;
+  font-size: 10px;
+}
+
+.app-simulator .app-vehicle-add-address,
+.app-simulator .app-vehicle-add-address-more {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #6b86ff;
+  border-radius: 10px;
+  background: #fffcfc;
+  color: #161c29;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Disponibilidade e ações */
+.app-simulator .app-vehicle-form-availability .app-vehicle-status-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.app-simulator .app-vehicle-form-availability .app-vehicle-status-card > span {
+  display: grid;
+  gap: 4px;
+}
+
+.app-simulator .app-vehicle-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.app-simulator .app-vehicle-form-actions button {
+  min-height: 44px;
+  border: 1px solid #6b86ff;
+  border-radius: 10px;
+  background: #fffcfc;
+}
+
+.app-simulator .app-vehicle-form-actions button[type="submit"] {
+  border-color: #5170ff;
+  background: #5170ff;
+  color: #fff;
+}
+
+.app-simulator .app-vehicle-address-draft-content {
+  display: grid;
+  gap: 10px;
+}
+
+.app-simulator .app-vehicle-address-draft-content[hidden] {
+  display: none !important;
+}
+
+.app-simulator .app-vehicle-address-draft-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-simulator .app-vehicle-address-toggle {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: #f2f1fc;
+  color: #5170ff;
+  cursor: pointer;
+}
+
+.app-simulator .app-vehicle-address-toggle i,
+.app-simulator .app-vehicle-address-toggle svg {
+  transition: transform 0.15s ease;
+}
+
+.app-simulator .app-vehicle-address-toggle[aria-expanded="false"] i,
+.app-simulator .app-vehicle-address-toggle[aria-expanded="false"] svg {
+  transform: rotate(180deg);
+}
+
+.app-simulator .app-vehicle-form[hidden] {
+  display: none !important;
+}
+
+.app-simulator #app-vehicle-address-draft-content[hidden] {
+  display: none !important;
+}
+
+.app-simulator .app-vehicle-availability {
+  display: grid;
+  gap: 12px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #6b86ff;
+  border-radius: 16px;
+  background: #fffcfc;
+}
+
+.app-simulator .app-vehicle-availability > h4 {
+  margin: 0;
+  color: #161c29;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-simulator .app-vehicle-availability .app-vehicle-status-card {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  gap: 12px;
+}
+
+.app-simulator .app-vehicle-subdomains,
+.app-simulator .app-vehicle-status-card {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-simulator .app-vehicle-subdomains > span,
+.app-simulator .app-vehicle-status-card > span {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.app-simulator .app-vehicle-subdomains > input[type="checkbox"],
+.app-simulator .app-vehicle-status-card > input[type="checkbox"] {
+  position: absolute !important;
+  top: 50%;
+  right: 0;
+  z-index: 2;
+  width: 42px !important;
+  height: 26px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.app-simulator .app-vehicle-subdomains > i,
+.app-simulator .app-vehicle-status-card > i {
+  position: relative;
+  display: block !important;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 22px;
+  margin-left: auto;
+  border-radius: 999px;
+  background: #c6cbdf !important;
+  transition: background-color 150ms ease;
+}
+
+.app-simulator .app-vehicle-subdomains > i::after,
+.app-simulator .app-vehicle-status-card > i::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0003;
+  content: "";
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.app-simulator .app-vehicle-subdomains > input:checked + i,
+.app-simulator .app-vehicle-status-card > input:checked + i {
+  background: #5170ff !important;
+}
+
+.app-simulator .app-vehicle-subdomains > input:checked + i::after,
+.app-simulator .app-vehicle-status-card > input:checked + i::after {
+  background: #009688;
+  transform: translateX(20px);
+}
+
+.app-simulator .app-vehicle-subdomains > input:focus-visible + i,
+.app-simulator .app-vehicle-status-card > input:focus-visible + i {
+  outline: 2px solid #293a78;
+  outline-offset: 2px;
+}
+
+.app-simulator
+.app-vehicle-address-draft:has(
+  .app-vehicle-address-toggle[aria-expanded="false"]
+)
+.app-vehicle-address-draft-heading {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+.app-simulator
+.app-vehicle-address-draft:has(
+  .app-vehicle-address-toggle[aria-expanded="false"]
+)
+.app-vehicle-address-draft-heading::after {
+  content: none !important;
+  display: none !important;
+}
+
+.app-simulator .app-vehicle-year-options[hidden],
+.app-simulator [data-vehicle-year-group][hidden],
+.app-simulator [data-vehicle-client-content][hidden],
+.app-simulator .app-vehicle-clippings-selection[hidden] {
+  display: none !important;
+}
+
+.app-simulator .app-vehicle-year-options {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  padding: 6px;
+  border: 1px solid #6b86ff;
+  border-radius: 13px;
+  background: #fffcfc;
+}
+
+.app-simulator .app-vehicle-year-options button {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto 18px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #161c29;
+  text-align: left;
+}
+
+.app-simulator .app-vehicle-year-options button.selected {
+  background: #f2f1fc;
+  color: #5170ff;
+}
+
+.app-simulator .app-vehicle-year-options button i {
+  visibility: hidden;
+}
+
+.app-simulator .app-vehicle-year-options button.selected i {
+  visibility: visible;
+}
+
+.app-simulator .app-vehicle-clippings-select {
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0;
+  border: 1px solid #6b86ff;
+  border-radius: 12px;
+  background: #fffcfc;
+  color: #161c29;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.app-simulator .app-vehicle-clippings-selection {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0 12px;
+  padding: 8px 10px;
+  border: 1px solid #6b86ff;
+  border-radius: 15px;
+}
+
+.app-simulator .app-vehicle-clippings-selection > div {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+
+.app-simulator .app-vehicle-clippings-selection small {
+  color: #9fa2a9;
+  font-size: 10px;
+}
+
+.app-simulator .app-vehicle-clippings-selection button {
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid #6b86ff;
+  border-radius: 20px;
+  background: #fffcfc;
+  color: #293a78;
+}
+
+.app-simulator .app-vehicle-clippings-selection .app-vehicle-clippings-delete {
+  background: #ee7f8e;
+  color: #fff;
+}
+
+.app-simulator .app-vehicle-clippings-selection .app-vehicle-clippings-cancel {
+  border: 0;
+  border-radius: 50%;
+  background: #293a78;
+  color: #fff;
+  font-size: 19px;
+}
+
+.app-simulator .app-vehicle-clipping-group {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.app-simulator .app-vehicle-clipping-client {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #d5dbff;
+  border-radius: 11px;
+  background: #f8f6fb;
+  color: #16865d;
+  text-align: left;
+}
+
+.app-simulator .app-vehicle-clipping-client strong {
+  flex: 1;
+}
+
+.app-simulator .app-vehicle-linked-clipping-card {
+  position: relative;
+  width: 100%;
+  min-height: 96px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 5px 8px;
+  margin: 0 0 6px;
+  padding: 10px;
+  border: 1px solid #d5dbff;
+  border-radius: 14px;
+  background: #fffcfc;
+  color: #161c29;
+  text-align: left;
+}
+
+.app-simulator .app-vehicle-clipping-date,
+.app-simulator .app-vehicle-clipping-tier {
+  width: max-content;
+  padding: 3px 6px;
+  border-radius: 7px;
+  background: #f1f0fa;
+  color: #5170ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.app-simulator .app-vehicle-clipping-tier {
+  grid-column: 3;
+}
+
+.app-simulator .app-vehicle-clipping-vehicle {
+  font-size: 13px;
+}
+
+.app-simulator .app-vehicle-clipping-subject {
+  grid-column: 1 / 4;
+  font-size: 14px;
+}
+
+.app-simulator .app-vehicle-linked-clipping-card > small {
+  grid-column: 1 / 3;
+  color: #9fa2a9;
+  font-size: 11px;
+}
+
+.app-simulator .app-vehicle-clipping-duration {
+  grid-column: 1 / 3;
+  color: #161c29;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.app-simulator .app-vehicle-clipping-arrow {
+  grid-column: 3;
+  grid-row: 3;
+  justify-self: end;
+  color: #9fa2a9;
+}
+
+.app-simulator .app-vehicle-clipping-check {
+  display: none;
+}
+
+.app-simulator .app-vehicle-clippings-selection-active
+.app-vehicle-clipping-arrow {
+  display: none;
+}
+
+.app-simulator .app-vehicle-clippings-selection-active
+.app-vehicle-clipping-check {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  grid-column: 3;
+  grid-row: 3;
+  place-items: center;
+  border: 1px solid #6b86ff;
+  border-radius: 7px;
+  color: transparent;
+}
+
+.app-simulator .app-vehicle-clippings-selection-active
+.app-vehicle-linked-clipping-card[aria-pressed="true"]
+.app-vehicle-clipping-check {
+  border-color: #293a78;
+  background: #293a78;
+  color: #fff;
+}
+
+.app-simulator .app-vehicle-contact-check {
+  display: none;
+}
+
+.app-simulator .app-vehicle-contact-selection-active
+.app-vehicle-contact-card > i {
+  display: none;
+}
+
+.app-simulator .app-vehicle-contact-selection-active
+.app-vehicle-contact-check {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  flex: 0 0 22px;
+  place-items: center;
+  border: 1px solid #6b86ff;
+  border-radius: 7px;
+  color: transparent;
+}
+
+.app-simulator .app-vehicle-contact-selection-active
+.app-vehicle-contact-card.selected
+.app-vehicle-contact-check {
+  border-color: #293a78;
+  background: #293a78;
+  color: #fff;
+}
+
+.app-simulator .app-vehicle-contact-selection .app-vehicle-contact-delete {
+  background: #ee7f8e;
+  color: #fff;
+}
+
+.app-simulator .app-vehicle-contact-select[hidden],
+.app-simulator .app-vehicle-contact-selection[hidden],
+.app-simulator .app-vehicle-clippings-select[hidden],
+.app-simulator .app-vehicle-clippings-selection[hidden] {
+  display: none !important;
+}
+
+.app-simulator .app-vehicle-contact-select {
+  width: 100%;
+  min-height: 40px;
+  margin: 8px 0 10px;
+  border: 1px solid #6b86ff;
+  border-radius: 11px;
+  background: #fffcfc;
+  color: #161c29;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.app-simulator .app-vehicle-open-year {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0;
+  border: 1px solid #6b86ff;
+  border-radius: 11px;
+  background: #283570;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.app-simulator .app-vehicle-open-year strong {
+  font: inherit;
+}
+
+.app-simulator .app-vehicle-clippings-select {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  border: 1px solid #6b86ff;
+  border-radius: 11px;
+  background: #fffcfc;
+  color: #161c29;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.app-simulator .app-vehicle-detail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.app-simulator .app-vehicle-detail-actions button {
+  min-height: 40px;
+  border: 1px solid #6b86ff;
+  border-radius: 10px;
+  background: #fffcfc;
+  color: #5170ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.app-simulator .app-vehicle-detail-actions .app-vehicle-delete {
+  border-color: #ef4444;
+  background: #ef4444;
+  color: #fff;
+}
+
+.app-simulator .app-vehicle-data-section {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #6b86ff;
+  border-radius: 15px;
+  background: #fffcfc;
+}
+
+.app-simulator .app-vehicle-data-section > h5 {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+.app-simulator .app-vehicle-data-list {
+  display: grid;
+}
+
+.app-simulator .app-vehicle-data-list .app-vehicle-info-card {
+  min-height: 54px;
+  margin: 0;
+  padding: 9px 0;
+  border: 0;
+  border-bottom: 1px solid #e5e8fa;
+  border-radius: 0;
+}
+
+.app-simulator .app-vehicle-data-list .app-vehicle-info-card:last-child {
+  border-bottom: 0;
+}
+
+.app-simulator .app-vehicle-data-list .app-vehicle-info-card > span {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #f2f1fc;
+  color: #5170ff;
+}
+
+.app-simulator .app-vehicle-data-list .app-vehicle-info-card small {
+  color: #898989;
+}
+
+/* Estados de seleção: respeita o atributo hidden mesmo com display:flex */
+.app-vehicle-contact-selection[hidden],
+.app-vehicle-contact-check[hidden],
+.app-vehicle-linked-section[hidden],
+.app-vehicle-clippings-selection[hidden],
+.app-vehicle-clippings-select[hidden] {
+  display: none !important;
+}
+
+/* Contato como na referência original */
+.app-vehicle-contact-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #f2f1fc;
+  color: #5170ff;
+}
+
+.app-vehicle-contact-card > .fa-chevron-right {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f2f1fc;
+  color: #5170ff;
+}
+
+.app-vehicle-contact-check {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: #5170ff;
+}
+
+/* Respiro entre ano, botão Abrir e seleção de clippings */
+.app-vehicle-year-select {
+  margin-bottom: 8px;
+}
+
+.app-vehicle-open-year {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  border: 1px solid #6b86ff;
+  border-radius: 12px;
+  background: #283570;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Botão Selecionar clippings: aplique esta classe ao botão existente */
+.app-vehicle-clippings-select {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  border: 1px solid #6b86ff;
+  border-radius: 12px;
+  background: #fffcfc;
+  color: #161c29;
+  font-size: 11px;
+  font-weight: 700;
+}

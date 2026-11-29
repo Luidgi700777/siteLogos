@@ -926,44 +926,40 @@ applySavedNavigation();
     });
 
     // Detectar cliques nos botões do aplicativo
-    appSimulator.addEventListener('click', (event) => {
+appSimulator.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-screen]');
+  if (!button || button.disabled) return;
 
-        const button = event.target.closest('button[data-screen]');
+  const destination = button.dataset.screen;
+  const isMainTab = button.classList.contains('app-nav-item');
 
-        if (!button || button.disabled) {
-            return;
-        }
+  if (destination === 'clipping-cliente') {
+    const clientName =
+      button.dataset.vehicleClientName ||
+      button.querySelector('.app-clipping-client-info strong')?.textContent.trim();
 
-        const destination = button.dataset.screen;
-        const isMainTab = button.classList.contains('app-nav-item');
-
-        if (destination === 'clipping-cliente') {
-            const clientName = button
-            .querySelector('.app-clipping-client-info strong')
-            ?.textContent.trim();
-
-        if (clientName) {
-            appRoutes[destination].titulo = clientName;
-        }
+    if (clientName && appRoutes[destination]) {
+      appRoutes[destination].titulo = clientName;
     }
+  }
 
-    if (
-      destination === 'clipping-clientes' &&
-      button.classList.contains('app-clipping-year-card')
-    ) {
-      const year = button.querySelector('strong')?.textContent.trim();
-    
-      if (year) {
-        appRoutes[destination].titulo = `Clientes ${year}`;
-      }
+  if (destination === 'clipping-clientes') {
+    const year =
+      button.dataset.vehicleClippingYear ||
+      (button.classList.contains('app-clipping-year-card')
+        ? button.querySelector('strong')?.textContent.trim()
+        : '');
+
+    if (year && appRoutes[destination]) {
+      appRoutes[destination].titulo = `Clientes ${year}`;
     }
-        appNavigate(destination, isMainTab);
-    });
+  }
 
-    // Botão voltar
+  appNavigate(destination, isMainTab);
+});
+
+    // Estes ficam depois do fechamento do listener:
     appBackBtn.addEventListener('click', appGoBack);
-
-    // Iniciar o simulador na tela inicial
     appShowScreen('inicio');
 }
 
@@ -1882,10 +1878,30 @@ if (
  const details=document.querySelector('.app-vehicle-details');
  const formView=document.querySelector('.app-vehicle-form');
  const form=document.querySelector('#app-vehicle-form');
- if(!sim||!list||!details||!formView||!form)return;
+ const addressToggle = formView.querySelector('.app-vehicle-address-toggle');
+ const addressContent = formView.querySelector('#app-vehicle-address-draft-content');
 
- let selection=false,status='todos',sort='alpha',min='',max='';
+ const setAddressExpanded = (expanded) => {
+   if (!addressToggle || !addressContent) return;
+ 
+   addressToggle.setAttribute('aria-expanded', String(expanded));
+   addressContent.hidden = !expanded;
+ };
+
+ addressToggle?.addEventListener('click', (event) => {
+   event.preventDefault();
+ 
+   const expanded = addressToggle.getAttribute('aria-expanded') === 'true';
+   setAddressExpanded(!expanded);
+ });
+ if(!sim||!list||!details||!formView||!form)return;
+ const addressDraftContent = formView.querySelector('#app-vehicle-address-draft-content');
+
+ let selection=false,status='todos',sort='alpha',min='',max='',minClippings='',maxClippings='';
  let contactSelection=false,contactSelected=false;
+ let selectedVehicleYear = '2026';
+ let vehicleClippingSelection = false;
+ const selectedVehicleClippings = new Set();
  const selected=new Set();
  const cards=()=>Array.from(list.querySelectorAll('.app-vehicle-card'));
  const detailsName=details.querySelector('[data-vehicle-detail="name"]');
@@ -1896,12 +1912,20 @@ if (
 
  const apply=()=>{
   const query=list.querySelector('#app-vehicles-query').value.trim().toLocaleLowerCase('pt-BR');
-  let matches=cards().filter(card=>
-   card.dataset.vehicleName.toLocaleLowerCase('pt-BR').includes(query)&&
-   (status==='todos'||card.dataset.vehicleStatus===status)&&
-   (!min||Number(card.dataset.vehicleContacts)>=Number(min))&&
-   (!max||Number(card.dataset.vehicleContacts)<=Number(max))
+  let matches = cards().filter(card => {
+  const vehicleName = card.dataset.vehicleName.toLocaleLowerCase('pt-BR');
+  const contacts = Number(card.dataset.vehicleContacts || 0);
+  const clippings = Number(card.dataset.vehicleClippings || 0);
+
+  return (
+    vehicleName.includes(query) &&
+    (status === 'todos' || card.dataset.vehicleStatus === status) &&
+    (!min || contacts >= Number(min)) &&
+    (!max || contacts <= Number(max)) &&
+    (!minClippings || clippings >= Number(minClippings)) &&
+    (!maxClippings || clippings <= Number(maxClippings))
   );
+});
   cards().forEach(card=>card.hidden=!matches.includes(card));
   const sorters={
    alpha:(a,b)=>a.dataset.vehicleName.localeCompare(b.dataset.vehicleName,'pt-BR'),
@@ -1915,6 +1939,13 @@ if (
   list.querySelector('#app-vehicles-count').textContent=matches.length===1?'1 veículo':matches.length+' veículos';
   list.querySelector('.app-vehicles-empty').hidden=matches.length>0;
   list.querySelector('#app-vehicles-selected-count').textContent=selected.size;
+
+  const visibleCards = cards().filter(card => !card.hidden);
+  const allVisibleSelected =
+  visibleCards.length > 0 &&
+  visibleCards.every(card => selected.has(card.dataset.vehicleId));
+  list.querySelector('.app-vehicles-select-all').textContent =
+  allVisibleSelected ? 'LIMPAR' : 'TODOS';
   list.querySelector('.app-vehicles-delete-selected').disabled=selected.size===0;
   list.classList.toggle('app-vehicles-selection-active',selection);
   list.querySelector('.app-vehicles-select-trigger').hidden=selection;
@@ -1938,6 +1969,8 @@ if (
  list.querySelector('.app-vehicles-filter-apply').onclick=()=>{
   min=list.querySelector('#app-vehicles-min-contacts').value;
   max=list.querySelector('#app-vehicles-max-contacts').value;
+  minClippings=list.querySelector('#app-vehicles-min-clippings').value;
+  maxClippings=list.querySelector('#app-vehicles-max-clippings').value;
   list.querySelector('.app-vehicles-filter-backdrop').hidden=true;
   apply();
  };
@@ -1945,6 +1978,10 @@ if (
   status='todos';sort='alpha';min=max='';
   list.querySelector('#app-vehicles-min-contacts').value='';
   list.querySelector('#app-vehicles-max-contacts').value='';
+  minClippings='';
+  maxClippings='';
+  list.querySelector('#app-vehicles-min-clippings').value='';
+  list.querySelector('#app-vehicles-max-clippings').value='';
   mark('[data-vehicle-status-filter]','data-vehicle-status-filter',status);
   mark('[data-vehicle-sort]','data-vehicle-sort',sort);
   apply();
@@ -1991,6 +2028,12 @@ if (
  };
  const prepare=edit=>{
   form.reset();
+  setAddressExpanded(true);
+  if (!edit && addressToggle && addressDraftContent) {
+      addressToggle.setAttribute('aria-expanded', 'true');
+      addressToggle.setAttribute('aria-label', 'Recolher endereço');
+      addressDraftContent.hidden = false;
+   }
   const identity=formView.querySelector('.app-vehicle-form-identity');
   const help=formView.querySelector('.app-vehicle-form-heading');
   identity.hidden=!edit;
@@ -2026,6 +2069,20 @@ if (
  details.querySelector('.app-vehicle-delete').onclick=event=>event.preventDefault();
  formView.querySelector('.app-vehicle-logo-pick').onclick=()=>form.querySelector('input[name="logo"]').click();
  formView.querySelector('.app-vehicle-add-address').onclick=()=>{
+    addressToggle.onclick = () => {
+      const expanded = addressToggle.getAttribute('aria-expanded') === 'true';
+      const nextExpanded = !expanded;
+        
+      addressToggle.setAttribute('aria-expanded', String(nextExpanded));
+      addressToggle.setAttribute(
+        'aria-label',
+        nextExpanded ? 'Recolher endereço' : 'Expandir endereço'
+      );
+      addressDraftContent.hidden = !nextExpanded;
+    };
+    formView.querySelector('.app-vehicle-add-address-more').onclick = () => {
+    form.elements.namedItem('domain').focus();
+};
   const domain=form.elements.namedItem('domain').value.trim();
   if(!domain)return;
   const scheme=/^https?:\/\//i.test(domain)?'': 'https://';
@@ -2038,36 +2095,259 @@ if (
   form.elements.namedItem('includeSubdomains').checked=false;
  };
 
- details.querySelectorAll('[data-vehicle-tab]').forEach(tab=>tab.addEventListener('click',()=>{
-  const selectedTab=tab.dataset.vehicleTab;
-  details.querySelectorAll('[data-vehicle-tab]').forEach(item=>{
-   const active=item===tab;
-   item.classList.toggle('selected',active);
-   item.setAttribute('aria-selected',String(active));
+ details.querySelectorAll('[data-vehicle-tab]').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const selectedTab = tab.dataset.vehicleTab;
+
+    details.querySelectorAll('[data-vehicle-tab]').forEach(item => {
+      const active = item === tab;
+      item.classList.toggle('selected', active);
+      item.setAttribute('aria-selected', String(active));
+    });
+
+    details.querySelectorAll('[data-vehicle-panel]').forEach(panel => {
+      panel.hidden = panel.dataset.vehiclePanel !== selectedTab;
+    });
   });
-  details.querySelectorAll('[data-vehicle-panel]').forEach(panel=>panel.hidden=panel.dataset.vehiclePanel!==selectedTab);
- }));
- const contactSelect=details.querySelector('.app-vehicle-contact-select');
- const contactBar=details.querySelector('.app-vehicle-contact-selection');
- const contactCard=details.querySelector('.app-vehicle-contact-card');
- const contactCount=details.querySelector('[data-vehicle-contact-selected]');
- const updateContactSelection=()=>{
-  contactBar.hidden=!contactSelection;
-  contactSelect.hidden=contactSelection;
-  contactCount.textContent=contactSelected?'1':'0';
-  contactCard.classList.toggle('selected',contactSelection&&contactSelected);
- };
- contactSelect.onclick=()=>{contactSelection=true;contactSelected=false;updateContactSelection()};
- contactCard.onclick=()=>{
-  if(!contactSelection)return;
-  contactSelected=!contactSelected;
+});
+
+const contactSelect = details.querySelector('.app-vehicle-contact-select');
+const contactBar = details.querySelector('.app-vehicle-contact-selection');
+const contactCard = details.querySelector('.app-vehicle-contact-card');
+const contactCount = details.querySelector('[data-vehicle-contact-selected]');
+const contactSelectAll = details.querySelector('.app-vehicle-contact-select-all');
+const contactClear = details.querySelector('.app-vehicle-contact-clear');
+const contactDelete = details.querySelector('.app-vehicle-contact-delete');
+
+const updateContactSelection = () => {
+  contactBar.hidden = !contactSelection;
+  contactSelect.hidden = contactSelection;
+  contactCount.textContent = contactSelected ? '1' : '0';
+  contactCard.classList.toggle(
+    'selected',
+    contactSelection && contactSelected
+  );
+  const check = contactCard.querySelector('.app-vehicle-contact-check');
+const checkIcon = check?.querySelector('i');
+const arrow = contactCard.querySelector('.fa-chevron-right');
+
+if (check) {
+  check.hidden = !contactSelection;
+}
+
+if (checkIcon) {
+  checkIcon.className = contactSelected
+    ? 'fa-solid fa-square-check'
+    : 'fa-regular fa-square';
+}
+
+if (arrow) {
+  arrow.hidden = contactSelection;
+}
+
+contactCard.classList.toggle('is-selecting', contactSelection);
+  contactCard.setAttribute(
+    'aria-pressed',
+    String(contactSelection && contactSelected)
+  );
+  contactSelectAll.textContent = contactSelected ? 'LIMPAR' : 'TODOS';
+  details.classList.toggle(
+    'app-vehicle-contact-selection-active',
+    contactSelection
+  );
+};
+
+contactSelect.onclick = () => {
+  contactSelection = true;
+  contactSelected = false;
   updateContactSelection();
- };
- details.querySelector('[data-vehicle-contact-select-all]').onclick=()=>{contactSelected=!contactSelected;updateContactSelection()};
- details.querySelector('[data-vehicle-contact-clear]').onclick=()=>{contactSelection=false;contactSelected=false;updateContactSelection()};
+};
+
+contactCard.onclick = event => {
+  if (!contactSelection) return;
+  event.preventDefault();
+  contactSelected = !contactSelected;
+  updateContactSelection();
+};
+
+contactSelectAll.onclick = () => {
+  contactSelected = !contactSelected;
+  updateContactSelection();
+};
+
+contactClear.onclick = () => {
+  contactSelection = false;
+  contactSelected = false;
+  updateContactSelection();
+};
+
+contactDelete.onclick = event => event.preventDefault();
+
+const yearToggle = details.querySelector('[data-vehicle-year-toggle]');
+const yearOptions = details.querySelector('[data-vehicle-year-options]');
+const yearLabel = details.querySelector('[data-vehicle-year-label]');
+const yearCount = details.querySelector('[data-vehicle-year-count]');
+const openYearLabel = details.querySelector('[data-vehicle-open-year]');
+const yearGroups = Array.from(
+  details.querySelectorAll('[data-vehicle-year-group]')
+);
+const clippingCards = Array.from(
+  details.querySelectorAll('[data-vehicle-clipping-card]')
+);
+
+const clippingSelect = details.querySelector('[data-vehicle-clippings-select]');
+const clippingBar = details.querySelector('[data-vehicle-clippings-selection]');
+const clippingSelectedCount = details.querySelector(
+  '[data-vehicle-clippings-selected]'
+);
+const clippingTotalCount = details.querySelector(
+  '[data-vehicle-clippings-total]'
+);
+const clippingSelectAll = details.querySelector('[data-vehicle-clippings-all]');
+const clippingDelete = details.querySelector('.app-vehicle-clippings-delete');
+const clippingCancel = details.querySelector('.app-vehicle-clippings-cancel');
+
+const cardsForYear = () => clippingCards.filter(card => {
+  const group = card.closest('[data-vehicle-year-group]');
+  return group?.dataset.vehicleYearGroup === selectedVehicleYear;
+});
+
+const renderClippingSelection = () => {
+  const currentCards = cardsForYear();
+  const allSelected = currentCards.length > 0 &&
+    currentCards.every(card => selectedVehicleClippings.has(card.dataset.clippingId));
+
+  clippingSelect.hidden = vehicleClippingSelection;
+  clippingBar.hidden = !vehicleClippingSelection;
+  clippingSelectedCount.textContent = String(
+    currentCards.filter(card => selectedVehicleClippings.has(card.dataset.clippingId)).length
+  );
+  clippingTotalCount.textContent = String(currentCards.length);
+  clippingSelectAll.textContent = allSelected ? 'LIMPAR' : 'TODOS';
+  details.classList.toggle(
+    'app-vehicle-clippings-selection-active',
+    vehicleClippingSelection
+  );
+
+  clippingCards.forEach(card => {
+    const selected = selectedVehicleClippings.has(card.dataset.clippingId);
+    card.setAttribute(
+      'aria-pressed',
+      String(vehicleClippingSelection && selected)
+    );
+  });
+};
+
+const chooseVehicleYear = year => {
+  selectedVehicleYear = year;
+  yearLabel.textContent = year;
+
+  const openYearButton = details.querySelector('[data-vehicle-open-year-screen]');
+  openYearButton.dataset.vehicleClippingYear = year;
+  openYearButton.querySelector('[data-vehicle-open-year]').textContent = year;
+
+  const count = cardsForYear().length;
+  yearCount.textContent = count === 1 ? '1 clipping' : `${count} clippings`;
+  openYearLabel.textContent = `ABRIR ${year}`;
+
+  yearGroups.forEach(group => {
+    group.hidden = group.dataset.vehicleYearGroup !== year;
+  });
+
+  yearOptions.hidden = true;
+  yearToggle.setAttribute('aria-expanded', 'false');
+
+  vehicleClippingSelection = false;
+  selectedVehicleClippings.clear();
+
+  details.querySelectorAll('[data-vehicle-year-option]').forEach(option => {
+    const active = option.dataset.vehicleYearOption === year;
+    option.classList.toggle('selected', active);
+    option.setAttribute('aria-pressed', String(active));
+  });
+
+  renderClippingSelection();
+};
+
+yearToggle.onclick = () => {
+  const expanded = yearToggle.getAttribute('aria-expanded') === 'true';
+  yearToggle.setAttribute('aria-expanded', String(!expanded));
+  yearOptions.hidden = expanded;
+};
+
+yearOptions.addEventListener('click', event => {
+  const option = event.target.closest('[data-vehicle-year-option]');
+  if (option) chooseVehicleYear(option.dataset.vehicleYearOption);
+});
+
+details.addEventListener('click', event => {
+  const clipCard = event.target.closest('[data-vehicle-clipping-card]');
+
+  if (clipCard && vehicleClippingSelection) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const id = clipCard.dataset.clippingId;
+    if (selectedVehicleClippings.has(id)) {
+      selectedVehicleClippings.delete(id);
+    } else {
+      selectedVehicleClippings.add(id);
+    }
+
+    renderClippingSelection();
+    return;
+  }
+
+  const target = event.target.closest(
+    '[data-vehicle-open-year-screen], [data-vehicle-open-client], [data-vehicle-clipping-card]'
+  );
+
+  if (!target) return;
+
+  sim.dispatchEvent(new CustomEvent('logos:vehicle-context', {
+    detail: {
+      clientName: target.dataset.vehicleClientName || '',
+      year: Number(target.dataset.vehicleClippingYear || selectedVehicleYear || 2026)
+    }
+  }));
+}, true);
+
+clippingSelect.onclick = () => {
+  vehicleClippingSelection = true;
+  selectedVehicleClippings.clear();
+  renderClippingSelection();
+};
+
+clippingSelectAll.onclick = () => {
+  const currentCards = cardsForYear();
+  const allSelected = currentCards.length > 0 &&
+    currentCards.every(card => selectedVehicleClippings.has(card.dataset.clippingId));
+
+  currentCards.forEach(card => {
+    if (allSelected) {
+      selectedVehicleClippings.delete(card.dataset.clippingId);
+    } else {
+      selectedVehicleClippings.add(card.dataset.clippingId);
+    }
+  });
+
+  renderClippingSelection();
+};
+
+clippingCancel.onclick = () => {
+  vehicleClippingSelection = false;
+  selectedVehicleClippings.clear();
+  renderClippingSelection();
+};
+
+clippingDelete.onclick = event => event.preventDefault();
+
+chooseVehicleYear('2026');
 
  apply();
-})();/* Simulador LOGOS — navegação demonstrativa de Clipping */
+})();
+
+/* Simulador LOGOS — navegação demonstrativa de Clipping */
 (() => {
  const sim=document.querySelector('.app-simulator');
  const clientPage=sim?.querySelector('.app-clipping-clients');
@@ -2234,6 +2514,36 @@ if (
  yearCards.forEach(card=>card.addEventListener('click',()=>{
   selectedYear=Number(card.querySelector('strong')?.textContent)||2026;
   renderClippingYear();
+      sim.querySelectorAll(
+          '[data-vehicle-open-client], [data-vehicle-open-year-screen]'
+        ).forEach(button => {
+          button.addEventListener('click', () => {
+            if (button.dataset.vehicleClientName) {
+              selectedClient = button.dataset.vehicleClientName;
+            }
+        
+            const year = Number(button.dataset.vehicleClippingYear);
+            if (Number.isInteger(year) && year > 0) {
+              selectedYear = year;
+            }
+        
+            renderClippingYear();
+        });
+    });
+
+      sim.addEventListener('logos:vehicle-context', event => {
+      const { clientName, year } = event.detail || {};
+
+      if (year && clippingsByYear[Number(year)]) {
+        selectedYear = Number(year);
+      }
+
+      if (clientName) {
+        selectedClient = clientName;
+      }
+
+      renderClippingYear();
+    });
   const title=sim.querySelector('#app-screen-title');queueMicrotask(()=>{if(title)title.textContent='Clientes '+selectedYear});
  }));
  renderClippingYear();
@@ -3091,14 +3401,34 @@ captureOpen.onclick = () => {
  });
  sim.querySelector('.app-clipping-details .app-clipping-delete').onclick=event=>event.preventDefault();
  form.querySelector('.app-clipping-vehicle-card').hidden=true;
-  sim.querySelectorAll('.app-clipping-items [data-screen="detalhes-clipping"]').forEach(button=>button.addEventListener('click',()=>{
+  sim.querySelectorAll(
+      '.app-clipping-items [data-screen="detalhes-clipping"], ' +
+      '.app-vehicle-details [data-vehicle-open-clipping]'
+    ).forEach(button => button.addEventListener('click', () => {
+      const context = button.closest(
+        '[data-vehicle-client-name], [data-vehicle-clipping-year]'
+      ) || button;
+
+      if (context.dataset.vehicleClientName) {
+        selectedClient = context.dataset.vehicleClientName;
+      }
+
+      const year = Number(context.dataset.vehicleClippingYear);
+      if (Number.isInteger(year) && year > 0) {
+        selectedYear = year;
+      }
+
+      if (context.dataset.vehicleClientName || context.dataset.vehicleClippingYear) {
+        renderClippingYear();
+    }
+
   sim.querySelector('#app-screen-title').textContent='Detalhes';
-  if(!currentClipping)return;
-  const detail = sim.querySelector('.app-clipping-details');
-const setDetailText = (selector, value) => {
-  const element = detail.querySelector(selector);
-  if (element) element.textContent = value;
-};
+      if(!currentClipping)return;
+      const detail = sim.querySelector('.app-clipping-details');
+      const setDetailText = (selector, value) => {
+      const element = detail.querySelector(selector);
+      if (element) element.textContent = value;
+    };
 
 const vehicle = currentClipping.vehicle || 'Não informado';
 const vehicleInfo = vehicle.toUpperCase() === 'LOGOS'

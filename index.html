@@ -1250,7 +1250,8 @@
         </div></fieldset>
         <label>MÍNIMO DE CONTATOS VINCULADOS<input type="number" min="0" id="app-vehicles-min-contacts" placeholder="Ex.: 5"></label>
         <label>MÁXIMO DE CONTATOS VINCULADOS<input type="number" min="0" id="app-vehicles-max-contacts" placeholder="Ex.: 20"></label>
-        <small>Defina a quantidade mínima e/ou máxima de vínculos.</small>
+        <label>MÍNIMO DE CLIPPINGS VINCULADOS<input type="number" min="0" id="app-vehicles-min-clippings" placeholder="Ex.: 1"></label>
+        <label>MÁXIMO DE CLIPPINGS VINCULADOS<input type="number" min="0" id="app-vehicles-max-clippings" placeholder="Ex.: 10"></label>
       </div>
       <footer><button type="button" class="app-vehicles-filter-clear">LIMPAR</button><button type="button" class="app-vehicles-filter-apply">APLICAR</button></footer>
     </section>
@@ -1266,11 +1267,15 @@
     <span class="app-vehicle-identity-icon"><i class="fa-regular fa-newspaper" aria-hidden="true"></i></span>
     <div><h4 data-vehicle-detail="name">LOGOS</h4><p data-vehicle-detail="reach">500 mil leitores</p><strong data-vehicle-detail="status">ATIVO</strong></div>
   </article>
-  <h5>INFORMAÇÕES</h5>
-  <div class="app-vehicle-info-card"><span><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span><div><small>DESCRIÇÃO</small><p data-vehicle-detail="description">Canal de notícias da LOGOS</p></div></div>
-  <div class="app-vehicle-info-card"><span><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><div><small>ALCANCE</small><p data-vehicle-detail="reach">500 mil leitores</p></div></div>
-  <div class="app-vehicle-info-card"><span><i class="fa-solid fa-award" aria-hidden="true"></i></span><div><small>TIER</small><p data-vehicle-detail="tier">Não definido</p></div></div>
-  <div class="app-vehicle-info-card"><span><i class="fa-regular fa-image" aria-hidden="true"></i></span><div><small>LOGO</small><p>Não informado</p></div></div>
+  <section class="app-vehicle-data-section">
+    <h5>Dados do veículo</h5>
+    <div class="app-vehicle-data-list">
+      <div class="app-vehicle-info-card"><span><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span><div><small>DESCRIÇÃO</small><p data-vehicle-detail="description">Canal de notícias da LOGOS</p></div></div>
+      <div class="app-vehicle-info-card"><span><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><div><small>ALCANCE</small><p data-vehicle-detail="reach">500 mil leitores</p></div></div>
+      <div class="app-vehicle-info-card"><span><i class="fa-solid fa-award" aria-hidden="true"></i></span><div><small>TIER</small><p data-vehicle-detail="tier">Não definido</p></div></div>
+      <div class="app-vehicle-info-card"><span><i class="fa-regular fa-image" aria-hidden="true"></i></span><div><small>LOGO</small><p>Não informado</p></div></div>
+    </div>
+  </section>
   <section class="app-vehicle-addresses">
     <h4>ENDEREÇOS DO SITE</h4>
     <p>Usados para reconhecer o veículo. Se o site usar apenas HTTP, informe http:// antes do domínio.</p>
@@ -1291,55 +1296,344 @@
       <p>Contatos atualmente associados a este veículo.</p>
       <button type="button" class="app-vehicle-contact-select">SELECIONAR CONTATOS</button>
       <div class="app-vehicle-contact-selection" hidden>
-        <div><strong><span data-vehicle-contact-selected>0</span> de 100 selecionado(s)</strong><small>Escolha os contatos que deseja desvincular.</small></div>
-        <button type="button" data-vehicle-contact-select-all>TODOS</button>
-        <button type="button" data-vehicle-contact-clear aria-label="Cancelar seleção">×</button>
+        <div>
+          <strong><span data-vehicle-contact-selected>0</span> de 100 selecionado(s)</strong>
+          <small>TODOS marca apenas esta página.</small>
+        </div>
+        <button type="button" class="app-vehicle-contact-select-all">TODOS</button>
+        <button type="button"
+                class="app-vehicle-contact-delete"
+                aria-label="Excluir contatos selecionados">
+          <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+        </button>
+        <button type="button"
+                class="app-vehicle-contact-clear"
+                aria-label="Cancelar seleção">×</button>
       </div>
       <button type="button" class="app-vehicle-contact-card">
         <span class="app-vehicle-contact-avatar">A</span>
         <div><strong>Ademilson</strong><small>ademilson@example.com</small><small>Editor · Itajubá · São Paulo</small></div>
+        <span class="app-vehicle-contact-check" aria-hidden="true">✓</span>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
       </button>
     </section>
-    <section class="app-vehicle-linked-section app-vehicle-linked-clippings" role="tabpanel" data-vehicle-panel="clippings" hidden>
+    
+    <section class="app-vehicle-linked-section app-vehicle-linked-clippings"
+         role="tabpanel"
+         data-vehicle-panel="clippings"
+         hidden>
       <h5>CLIPPINGS VINCULADOS <span>3</span></h5>
       <p>Publicações deste veículo</p>
-      <label class="app-vehicle-year-label">ANO DOS CLIPPINGS</label>
-      <button type="button" class="app-vehicle-year-select"><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026</span><small>2 clippings</small><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-      <button type="button" class="app-vehicle-open-year" data-screen="clipping">ABRIR ANO 2026</button>
+
+      <label class="app-vehicle-year-label">Ano das publicações</label>
+
+      <button type="button"
+              class="app-vehicle-year-select"
+              data-vehicle-year-toggle
+              aria-expanded="false">
+        <span>
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+          <strong data-vehicle-year-label>2026</strong>
+        </span>
+        <small data-vehicle-year-count>2 clippings</small>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+    
+      <div class="app-vehicle-year-options" data-vehicle-year-options hidden>
+        <button type="button"
+                data-vehicle-year-option="2026"
+                aria-pressed="true"
+                class="selected">
+          <strong>2026</strong><small>2 clippings</small>
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+        </button>
+        <button type="button"
+                data-vehicle-year-option="2025"
+                aria-pressed="false">
+          <strong>2025</strong><small>1 clipping</small>
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+        </button>
+      </div>
+    
+      <button
+        type="button"
+        class="app-vehicle-open-year"
+        data-screen="clipping-clientes"
+        data-vehicle-open-year-screen
+        data-vehicle-clipping-year="2026">
+        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+        <span>ABRIR 2026</span>
+      </button>
+    
+      <button type="button"
+              class="app-vehicle-clippings-select"
+              data-vehicle-clippings-select>
+        <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+        SELECIONAR CLIPPINGS
+      </button>
+    
+      <div class="app-vehicle-clippings-selection"
+           data-vehicle-clippings-selection
+           hidden>
+        <div>
+          <strong>
+            <span data-vehicle-clippings-selected>0</span> de
+            <span data-vehicle-clippings-total>2</span> selecionado(s)
+          </strong>
+          <small>Escolha os clippings desta página.</small>
+        </div>
+        <button type="button" data-vehicle-clippings-all>TODOS</button>
+        <button type="button"
+                class="app-vehicle-clippings-delete"
+                aria-label="Excluir clippings selecionados">
+          <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+        </button>
+        <button type="button"
+                class="app-vehicle-clippings-cancel"
+                aria-label="Cancelar seleção de clippings">×</button>
+      </div>
+    
+      <div class="app-vehicle-clipping-groups">
+        <section class="app-vehicle-clipping-group"
+                 data-vehicle-year-group="2026">
+          <button
+            type="button"
+            class="app-vehicle-clipping-client"
+            data-screen="clipping-cliente"
+            data-vehicle-open-client
+            data-vehicle-client-name="Cleiton"
+            data-vehicle-clipping-year="2026"
+          >
+            <i class="fa-regular fa-folder" aria-hidden="true"></i>
+            <span class="app-clipping-client-info"><strong>Cleiton</strong></span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <div id="vehicle-clippings-cleiton"
+               data-vehicle-client-content>
+            <button type="button"
+                    class="app-vehicle-linked-clipping-card"
+                    data-vehicle-clipping-card
+                    data-clipping-id="vehicle-cleiton-2026"
+                    data-screen="detalhes-clipping"
+                    data-vehicle-client-name="Cleiton"
+                    data-vehicle-clipping-year="2026"
+                    aria-pressed="false">
+              <span class="app-vehicle-clipping-date">25/11</span>
+              <strong class="app-vehicle-clipping-vehicle">LOGOS</strong>
+              <span class="app-vehicle-clipping-tier">Tier 1</span>
+              <strong class="app-vehicle-clipping-subject">Varejo</strong>
+              <small>Site, TV +1 · LOGOS</small>
+              <span class="app-vehicle-clipping-duration">Trecho: 00:40</span>
+              <i class="fa-solid fa-chevron-right app-vehicle-clipping-arrow"
+                 aria-hidden="true"></i>
+              <span class="app-vehicle-clipping-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        
+          <button
+            type="button"
+            class="app-vehicle-clipping-client"
+            data-screen="clipping-cliente"
+            data-vehicle-open-client
+            data-vehicle-client-name="Maria"
+            data-vehicle-clipping-year="2026"
+          >
+            <i class="fa-regular fa-folder" aria-hidden="true"></i>
+            <span class="app-clipping-client-info"><strong>Maria</strong></span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <div id="vehicle-clippings-maria"
+               data-vehicle-client-content>
+            <button type="button"
+                    class="app-vehicle-linked-clipping-card"
+                    data-vehicle-clipping-card
+                    data-clipping-id="vehicle-maria-2026"
+                    data-screen="detalhes-clipping"
+                    data-vehicle-client-name="Maria"
+                    data-vehicle-clipping-year="2026"
+                    aria-pressed="false">
+              <span class="app-vehicle-clipping-date">23/11</span>
+              <strong class="app-vehicle-clipping-vehicle">LOGOS</strong>
+              <span class="app-vehicle-clipping-tier">Tier 2</span>
+              <strong class="app-vehicle-clipping-subject">Saúde</strong>
+              <small>Jornal, TV +1 · LOGOS</small>
+              <span class="app-vehicle-clipping-duration">Trecho: 01:37</span>
+              <i class="fa-solid fa-chevron-right app-vehicle-clipping-arrow"
+                 aria-hidden="true"></i>
+              <span class="app-vehicle-clipping-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </section>
+      
+        <section class="app-vehicle-clipping-group"
+                 data-vehicle-year-group="2025"
+                 hidden>
+          <button
+            type="button"
+            class="app-vehicle-clipping-client"
+            data-screen="clipping-cliente"
+            data-vehicle-open-client
+            data-vehicle-client-name="João"
+            data-vehicle-clipping-year="2025"
+          >
+            <i class="fa-regular fa-folder" aria-hidden="true"></i>
+            <span class="app-clipping-client-info"><strong>João</strong></span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <div id="vehicle-clippings-joao"
+               data-vehicle-client-content>
+            <button type="button"
+                    class="app-vehicle-linked-clipping-card"
+                    data-vehicle-clipping-card
+                    data-clipping-id="vehicle-joao-2025"
+                    data-screen="detalhes-clipping"
+                    data-vehicle-client-name="João"
+                    data-vehicle-clipping-year="2025"
+                    aria-pressed="false">
+              <span class="app-vehicle-clipping-date">24/11</span>
+              <strong class="app-vehicle-clipping-vehicle">LOGOS</strong>
+              <span class="app-vehicle-clipping-tier">Tier 3</span>
+              <strong class="app-vehicle-clipping-subject">Tecnologia</strong>
+              <small>Redes sociais, Revista · LOGOS</small>
+              <span class="app-vehicle-clipping-duration">Trecho: 04:22</span>
+              <i class="fa-solid fa-chevron-right app-vehicle-clipping-arrow"
+                 aria-hidden="true"></i>
+              <span class="app-vehicle-clipping-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </section>
+      </div>
     </section>
   </section>
 </section>
 
 <section class="app-vehicle-form" data-view="novo-veiculo" hidden>
   <div class="app-vehicle-form-heading">
-    <h4>CADASTRAR VEÍCULO</h4>
-    <p>Cadastre o veículo que poderá ser vinculado aos contatos do mailing. Campos marcados com * são obrigatórios.</p>
+    <p>Cadastre um veículo para vincular aos contatos e clippings. Campos com * são obrigatórios.</p>
   </div>
-  <article class="app-vehicle-form-identity" hidden>
-    <span class="app-vehicle-identity-icon"><i class="fa-regular fa-newspaper" aria-hidden="true"></i></span>
-    <div><h4>LOGOS</h4><p>500 mil leitores</p><strong>ATIVO</strong></div>
-  </article>
-  <h5>DADOS DO VEÍCULO</h5>
+
   <form id="app-vehicle-form" autocomplete="off">
-    <label>NOME *<input name="name" type="text" placeholder="Ex.: Jornal LOGOS"></label>
-    <label>DESCRIÇÃO<textarea name="description" placeholder="Ex.: Portal de notícias regional"></textarea></label>
-    <label>ALCANCE<textarea name="reach" placeholder="Ex.: Nacional, 250 mil leitores/mês"></textarea></label>
-    <fieldset><legend>TIER</legend><div class="app-vehicle-tier-options">
-      <label><input type="radio" name="tier" value="" checked> Não definido</label><label><input type="radio" name="tier" value="1"> Tier 1</label><label><input type="radio" name="tier" value="2"> Tier 2</label><label><input type="radio" name="tier" value="3"> Tier 3</label>
-    </div><small>Tier 1: mais conhecidos · Tier 2: intermediários · Tier 3: menos conhecidos.</small></fieldset>
-    <fieldset class="app-vehicle-logo-field"><legend>LOGO</legend><button type="button" class="app-vehicle-logo-pick"><i class="fa-regular fa-image" aria-hidden="true"></i><span><strong>SELECIONAR LOGO</strong><small>JPG, PNG ou WEBP · até 2 MB</small></span></button><input type="file" name="logo" accept="image/jpeg,image/png,image/webp" hidden></fieldset>
+    <section class="app-vehicle-form-section app-vehicle-form-data">
+      <h5>Dados do veículo</h5>
+
+      <label>Nome *
+        <input name="name" type="text" placeholder="Ex.: Jornal LOGOS">
+      </label>
+
+      <label>Descrição
+        <textarea name="description" placeholder="Ex.: Portal de notícias regional"></textarea>
+      </label>
+
+      <label>Alcance
+        <textarea name="reach" placeholder="Ex.: Nacional, 250 mil leitores/mês"></textarea>
+      </label>
+
+      <fieldset>
+        <legend>TIER</legend>
+        <div class="app-vehicle-tier-options">
+          <label><input type="radio" name="tier" value="" checked> Não definido</label>
+          <label><input type="radio" name="tier" value="1"> Tier 1</label>
+          <label><input type="radio" name="tier" value="2"> Tier 2</label>
+          <label><input type="radio" name="tier" value="3"> Tier 3</label>
+        </div>
+        <small>Tier 1: mais conhecidos · Tier 2: intermediários · Tier 3: menos conhecidos.</small>
+      </fieldset>
+    </section>
+
+    <section class="app-vehicle-form-section app-vehicle-form-visual">
+      <h5>Identidade visual</h5>
+
+      <fieldset class="app-vehicle-logo-field">
+        <legend>LOGO</legend>
+        <button type="button" class="app-vehicle-logo-pick">
+          <i class="fa-regular fa-image" aria-hidden="true"></i>
+          <span>
+            <strong>SELECIONAR LOGO</strong>
+            <small>JPG, PNG ou WEBP · até 2 MB</small>
+          </span>
+        </button>
+        <input type="file" name="logo" accept="image/jpeg,image/png,image/webp" hidden>
+      </fieldset>
+    </section>
+
     <fieldset class="app-vehicle-address-form">
-      <h4>ENDEREÇOS DO SITE (opcional)</h4>
-      <p>Ajuda a reconhecer este veículo. Se o site usar apenas HTTP, informe http:// antes do domínio.</p>
+      <div class="app-vehicle-address-heading">
+        <span class="app-vehicle-address-icon">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+        </span>
+        <div>
+          <h4>Endereços do site</h4>
+          <p>As mudanças serão salvas junto com o veículo.</p>
+        </div>
+        <span class="app-vehicle-address-count">1/20</span>
+      </div>
+
       <div class="app-vehicle-address-list" aria-live="polite"></div>
-      <label>DOMÍNIO<input name="domain" type="text" placeholder="Ex.: nomesite.com"></label>
-      <label>SEÇÃO DO SITE (OPCIONAL)<input name="section" type="text" placeholder="Ex.: /agro"></label>
-      <label class="app-vehicle-subdomains"><span><strong>Incluir subdomínios</strong><small>Ex.: portal.exemplo.com para exemplo.com</small></span><input name="includeSubdomains" type="checkbox"><i aria-hidden="true"></i></label>
-      <button type="button" class="app-vehicle-add-address">ADICIONAR ENDEREÇO</button>
+
+      <div class="app-vehicle-address-draft">
+        <div class="app-vehicle-address-draft-heading">
+          <div>
+            <strong>Novo endereço</strong>
+            <small>Endereço 1</small>
+          </div>
+          <span class="app-vehicle-address-draft-icons">
+            <button
+              type="button"
+              class="app-vehicle-address-toggle"
+              aria-expanded="true"
+              aria-controls="app-vehicle-address-draft-content"
+              aria-label="Recolher endereço">
+              <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+            </button>
+            <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </span>
+        </div>
+
+        <div class="app-vehicle-address-draft-content" id="app-vehicle-address-draft-content">
+          <label>Domínio
+            <input name="domain" type="text" placeholder="Ex.: nomesite.com">
+          </label>
+
+          <label>Seção do site (opcional)
+            <input name="section" type="text" placeholder="Ex.: /agro">
+          </label>
+
+          <label class="app-vehicle-subdomains">
+            <span>
+              <strong>Incluir subdomínios</strong>
+              <small>Ex.: portal.exemplo.com para exemplo.com</small>
+            </span>
+            <input name="includeSubdomains" type="checkbox">
+            <i aria-hidden="true"></i>
+          </label>
+
+          <button type="button" class="app-vehicle-add-address">✓ CONCLUIR</button>
+        </div>
+      </div>
+
+      <button type="button" class="app-vehicle-add-address-more">
+        ＋ ADICIONAR ENDEREÇO
+      </button>
     </fieldset>
-    <label class="app-vehicle-status-card"><span><strong>STATUS</strong><small>Veículo disponível para vinculação no mailing</small></span><input name="active" type="checkbox" checked><i aria-hidden="true"></i></label>
-    <div class="app-vehicle-form-actions"><button type="button" data-screen="veiculos">CANCELAR</button><button type="submit">CADASTRAR</button></div>
+
+    <section class="app-vehicle-availability">
+      <h4>Disponibilidade</h4>
+
+      <label class="app-vehicle-status-card">
+        <span>
+          <strong>STATUS</strong>
+          <small>Veículo disponível para vinculação no mailing</small>
+        </span>
+        <input name="active" type="checkbox" checked>
+        <i aria-hidden="true"></i>
+      </label>
+    </section>
+
+    <div class="app-vehicle-form-actions">
+      <button type="button" data-screen="veiculos">CANCELAR</button>
+      <button type="submit">CADASTRAR</button>
+    </div>
   </form>
 </section>
 
