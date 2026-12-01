@@ -4224,3 +4224,13 @@ vehicleToggle?.addEventListener('click', () => {
  showReleaseStep(1);
 })();
 
+
+function toggleFAQ() {
+    const painel = document.getElementById("faq-panel");
+
+    if (painel.style.display === "block") {
+        painel.style.display = "none";
+    } else {
+        painel.style.display = "block";
+    }
+}

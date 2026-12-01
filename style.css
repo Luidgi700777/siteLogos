@@ -13048,3 +13048,78 @@ footer .social a:hover {
   font-size: 11px;
   font-weight: 700;
 }
+
+#faq-button {
+    position: fixed;
+    bottom: 45px;
+    right: 55px;
+    background: #25356B;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.3s ease;
+}
+
+#faq-button:hover {
+    transform: scale(1.08);
+}
+
+#faq-panel {
+    display: none;
+    position: fixed;
+    bottom: 90px;
+    right: 25px;
+    width: 380px;
+    max-width: calc(100vw - 50px);
+    max-height: 65vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 25px #00000030;
+    z-index: 9999;
+    color: #101c3a;
+}
+
+.faq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.faq-header h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.faq-header button {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#faq-panel details {
+    padding: 18px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+#faq-panel summary {
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#faq-panel p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #555555;
+}
+
