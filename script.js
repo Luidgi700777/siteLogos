@@ -216,6 +216,7 @@ const appIconPaths = {
     'fa-gear': '<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/>',
     'fa-sliders': '<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3"/><circle cx="12" cy="4" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="14" cy="20" r="2"/>',
     'fa-house': '<path d="m3 10 9-7 9 7"/><path d="M5 9v11h5v-6h4v6h5V9"/>',
+    'fa-table-cells-large': '<rect x="3" y="3" width="7" height="7" rx=".8"/><rect x="14" y="3" width="7" height="7" rx=".8"/><rect x="3" y="14" width="7" height="7" rx=".8"/><rect x="14" y="14" width="7" height="7" rx=".8"/>',
     'fa-file': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/>',
     'fa-file-lines': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/>',
     'fa-users': '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
@@ -459,6 +460,9 @@ if (appSimulator) {
         'preview-template': {
             titulo: 'Prévia do template', aba: null, voltar: true
         },
+        'preview-release-template': {
+            titulo: 'Prévia do template', aba: 'releases', voltar: true
+        },
         'novo-template': {
             titulo: 'Novo template', aba: null, voltar: true
         },
@@ -496,7 +500,7 @@ if (appSimulator) {
 
         configuracoes: {
             titulo: 'Configurações',
-            aba: null,
+            aba: 'mais',
             voltar: true
         },
 
@@ -571,7 +575,7 @@ if (appSimulator) {
     convites: ['Convites', 'Acessos para novos funcionários', 'fa-regular fa-envelope']
 };
 
-const navDefaults = ['clipping', 'releases'];
+const navDefaults = ['mailing', 'relatorios'];
 const navStorageKey = 'logos-demo-assessor-barra-v1';
 const navEditor = appContent.querySelector('[data-view="barra-navegacao"]');
 const navPreview = navEditor.querySelector('[data-nav-preview]');
@@ -594,7 +598,9 @@ try {
         stored[0] !== stored[1] &&
         stored.every((key) => Object.hasOwn(navModules, key))
     ) {
-        navSaved = stored;
+        // Atualiza o padrão antigo sem perder os atalhos personalizados.
+        const previousDefaults = stored[0] === 'clipping' && stored[1] === 'releases';
+        navSaved = previousDefaults ? [...navDefaults] : stored;
     }
 } catch {
     // Usa a configuração padrão se o armazenamento estiver indisponível.
@@ -767,6 +773,9 @@ applySavedNavigation();
         }
 
         appCurrentScreen = screenName;
+        const referenceScreen = !['inicio', 'mais', 'configuracoes', 'barra-navegacao'].includes(screenName);
+        appScreen.classList.toggle('app-screen-reference', referenceScreen);
+        appScreen.classList.toggle('app-screen-releases', ['releases', 'detalhes-release'].includes(screenName));
         appScreen.classList.toggle(
             'app-screen-preferences',
             ['configuracoes', 'barra-navegacao'].includes(screenName)
@@ -832,18 +841,23 @@ applySavedNavigation();
             }
         });
 
-        // Ocultar menu inferior nas Configurações
+        // Telas com seleção ou edição em toda a área do aplicativo.
         appScreen.classList.toggle(
             'app-screen-no-nav',
-            ['configuracoes', 'barra-navegacao', 'selecionar-contatos', 'preview-template'].includes(screenName)
+            ['configuracoes', 'barra-navegacao', 'selecionar-contatos', 'preview-template', 'preview-release-template'].includes(screenName)
         );
         appScreen.classList.toggle(
             'app-screen-no-settings',
-            ['configuracoes', 'barra-navegacao', 'selecionar-contatos', 'preview-template', 'novo-template', 'editar-copia-template'].includes(screenName)
+            ['configuracoes', 'barra-navegacao', 'selecionar-contatos', 'preview-template', 'preview-release-template', 'novo-template', 'editar-copia-template'].includes(screenName)
         );
 
         // Voltar ao início da rolagem interna
         appContent.scrollTop = 0;
+        if (screenName === 'configuracoes') {
+            requestAnimationFrame(() => {
+                if (appCurrentScreen === 'configuracoes') appContent.scrollTop = 0;
+            });
+        }
     };
 
     // Abrir uma tela
@@ -3749,11 +3763,11 @@ vehicleToggle?.addEventListener('click', () => {
    if(!q('[data-date-clear]',wrapper)){const clear=document.createElement('button');clear.type='button';clear.className='demo-date-clear';clear.dataset.dateClear='';clear.setAttribute('aria-label','Limpar data');clear.textContent='×';clear.hidden=!slideDateInput.value;wrapper.append(clear)}
  }
  sim.addEventListener('input',e=>{const input=e.target.closest('.demo-date input');if(input){const clear=q('[data-date-clear]',input.closest('.demo-date'));if(clear)clear.hidden=!input.value}});
- let releaseStep=1, releaseTemplate='', releaseTemplateData=null, releaseTemplateTab='all', releaseBlockChoice='';
+ let releaseStep=1, releaseTemplate='', releaseTemplateData=null, releaseTemplateTab='all', releaseBlockChoice='', previewTemplate='';
  let quickClientOrigin='report-client';
  const returnFromQuickClient=()=>{setPanel('quick-client',false);if(quickClientOrigin==='clipping-client'){const picker=q('.app-clipping-client-picker');if(picker)picker.hidden=false;return;}setPanel(quickClientOrigin,true);};
  const createdReleaseTemplates=new Map();
- const releaseBlockDefaults={Título:'Título da matéria','Linha fina':'Uma apresentação breve da matéria.',Texto:'Escreva aqui o conteúdo da matéria.','Contato de imprensa':'Nome, telefone e e-mail da assessoria.','Imagem / logo':'Imagem da matéria','Botão com link':'Acessar conteúdo',Arquivo:'Baixar arquivo'};
+ const releaseBlockDefaults={Título:'Título da matéria','Linha fina':'Uma apresentação breve da matéria.',Texto:'Escreva aqui o conteúdo da matéria.',Divisor:'Bloco de separação',Espaçamento:'Respiro entre blocos','Contato de imprensa':'Nome, telefone e e-mail da assessoria.','Imagem / logo':'Imagem da matéria','Botão com link':'Acessar conteúdo',Arquivo:'Baixar arquivo'};
  const initialReleaseBlocks=q('[data-release-editor]',release)?.innerHTML||'';
  const syncReleaseEmail=()=>{
    const fields=qa('[data-release-step="4"] label input',release),subject=fields[0]?.value.trim(),firstLine=fields[1]?.value.trim(),sender=fields[2]?.value.trim(),reply=fields[3]?.value.trim();
@@ -3761,11 +3775,12 @@ vehicleToggle?.addEventListener('click', () => {
    const values={
      '[data-email-subject]':subject||'Assunto do e-mail',
      '[data-email-preview]':firstLine||'A primeira linha aparecerá aqui',
-     '[data-email-sender-preview]':sender||'luidgi',
+     '[data-email-sender-preview]':sender||'logos',
      '[data-email-subject-review]':subject||'A definir',
-     '[data-email-first-line-review]':firstLine||'Sem primeira linha',
-     '[data-email-sender-review]':sender||'luidgi',
-     '[data-email-reply-review]':reply||'luidgi@gmail.com'
+     '[data-email-first-line-review]':firstLine||'A definir',
+     '[data-email-sender-review]':sender||'logos',
+     '[data-email-reply-review]':'Padrão do LOGOS',
+     '[data-email-response-review]':reply||'A definir'
    };
    Object.entries(values).forEach(([selector,value])=>{const target=q(selector,release);if(target)target.textContent=value});
  };
@@ -3796,6 +3811,7 @@ vehicleToggle?.addEventListener('click', () => {
    const title=document.createElement('strong');title.textContent=item.name;
    const label=document.createElement('small');label.textContent='Da assessoria';
    const previewButton=document.createElement('button');previewButton.type='button';previewButton.textContent='VER PRÉVIA';
+   previewButton.dataset.screen='preview-release-template';
    const radio=document.createElement('input');radio.type='radio';radio.name='release-template';radio.setAttribute('aria-label','Selecionar '+item.name);
    card.append(icon,title,label,previewButton,radio);step.insertBefore(card,empty||null);filterReleaseTemplates();
  });
@@ -3808,71 +3824,86 @@ vehicleToggle?.addEventListener('click', () => {
      el.classList.toggle('completed',i<releaseStep-1);
      const number=q('b',el);if(number)number.textContent=i<releaseStep-1?'✓':String(i+1);
    });
+   q('#app-content').scrollTop=0;
  };
- const renderCustomReleaseTemplate=item=>{
-   if(!item||!release)return;
-   const list=q('[data-release-editor]',release),preview=q('.demo-release-preview-card',release),review=q('[data-release-step="5"] .demo-content-preview',release);
-   const blocks=(item.blocks||[]).map(block=>typeof block==='string'?{type:block}:block);
-   if(!list)return;
-   list.replaceChildren();
-   blocks.forEach(block=>{
-     const type=block.type||'Texto',row=document.createElement('article');row.className='demo-release-block';row.dataset.releaseBlock=type;
-     if(block.value)row.dataset.value=block.value;
-     const label=document.createElement('span'),title=document.createElement('strong'),hint=document.createElement('small'),order=document.createElement('span');
-     title.textContent=type;hint.textContent='Toque para editar';label.append(title,hint);order.className='demo-block-order';
-     [['up','Mover para cima','↑'],['down','Mover para baixo','↓']].forEach(([direction,aria,text])=>{const button=document.createElement('button');button.type='button';button.dataset.releaseMove=direction;button.setAttribute('aria-label',aria);button.textContent=text;order.appendChild(button)});
-     row.append(label,order);list.appendChild(row);
+ const releaseTemplateContent = name => {
+   if (createdReleaseTemplates.has(name)) return createdReleaseTemplates.get(name);
+   const blocks = name === 'Release com imagem'
+     ? ['Imagem / logo', 'Título', 'Linha fina', 'Texto', 'Divisor', 'Contato de imprensa']
+     : name === 'Aviso de pauta'
+       ? [{type:'Título',value:'Título do aviso de pauta'}, {type:'Texto',value:'Apresente o evento e os destaques para a imprensa.'}, {type:'Texto',value:'Serviço\nData e horário\nLocal e endereço\nInformações para participação'}, 'Divisor', 'Contato de imprensa']
+       : ['Título', 'Linha fina', 'Texto', 'Divisor', 'Contato de imprensa'];
+   return { name, blocks: blocks.map(block => typeof block === 'string' ? {type:block,value:releaseBlockDefaults[block]} : block) };
+ };
+ const renderReleaseCard = (card, blocks, editable = false) => {
+   if (!card) return;
+   card.replaceChildren();
+   blocks.forEach((block, index) => {
+     const type = block.type, value = block.value ?? releaseBlockDefaults[type] ?? '';
+     if (type === 'Divisor') { card.appendChild(document.createElement('hr')); return; }
+     if (type === 'Espaçamento') { const gap=document.createElement('div');gap.className='demo-release-preview-space';card.appendChild(gap);return; }
+     let node;
+     if (type === 'Imagem / logo') {
+       node=document.createElement('div');node.className='demo-release-preview-media';
+       if (block.imageUrl) {const image=document.createElement('img');image.src=block.imageUrl;image.alt=block.caption||'Imagem da matéria';node.appendChild(image);}
+       else node.textContent='▧ '+(block.description||'Imagem da matéria');
+     } else if (type === 'Contato de imprensa') {
+       node=document.createElement('div');const title=document.createElement('strong'),text=document.createElement('p');title.textContent=type;text.textContent=value;node.append(title,text);
+     } else {
+       node=document.createElement(type === 'Título' ? 'h2' : 'p');node.textContent=value;
+       if (type === 'Linha fina') node.className='muted';
+     }
+     if (editable && !['Imagem / logo','Arquivo','Botão com link'].includes(type)) {
+       const wrapper=document.createElement('div'),pencil=document.createElement('button');wrapper.className='demo-release-preview-editable';pencil.type='button';pencil.dataset.action='release-edit-preview';pencil.dataset.releaseIndex=index;pencil.setAttribute('aria-label','Editar '+type);pencil.textContent='✎';wrapper.append(node,pencil);card.appendChild(wrapper);
+     } else card.appendChild(node);
+   });
+   if (!blocks.length) card.textContent='O conteúdo ainda está vazio.';
+ };
+ const syncReleaseContent = () => {
+   const rows=qa('.demo-release-block',q('[data-release-editor]',release));
+   const blocks=rows.map((row,index)=>{
+     const type=row.dataset.releaseBlock,value=row.dataset.value??releaseBlockDefaults[type]??'';
+     const hint=q('small',row);if(hint)hint.textContent=type==='Contato de imprensa'?'Contato de imprensa '+value:value;
+     q('[data-release-move="up"]',row).disabled=index===0;
+     q('[data-release-move="down"]',row).disabled=index===rows.length-1;
+     return {...row.releaseBlock,type,value};
    });
    const count=q('.demo-block-count',release);if(count)count.textContent=blocks.length+' de 100 blocos';
-   const renderCard=(card,{editable=false}={})=>{
-     if(!card)return;card.replaceChildren();
-     blocks.forEach(block=>{
-       const type=block.type||'Texto',value=block.value||releaseBlockDefaults[type]||'Toque para editar';
-       if(type==='Divisor'){card.appendChild(document.createElement('hr'));return}
-       if(type==='Espaçamento'){const gap=document.createElement('div');gap.className='demo-release-preview-space';card.appendChild(gap);return}
-       let node;
-       if(type==='Título'){node=document.createElement('h2');node.textContent=value;node.dataset.releasePreviewBlock=type}
-       else if(type==='Linha fina'||type==='Texto'){node=document.createElement('p');node.textContent=value;node.dataset.releasePreviewBlock=type;if(type==='Linha fina')node.className='muted'}
-       else if(type==='Contato de imprensa'){const wrapper=document.createElement('div');wrapper.dataset.releasePreviewBlock=type;const heading=document.createElement('strong');heading.textContent='Contato de imprensa';const contact=document.createElement('p');contact.textContent=value;wrapper.append(heading,contact);node=wrapper}
-       else if(type==='Imagem / logo'){
-         node=document.createElement('div');node.className='demo-release-preview-media';node.dataset.releasePreviewBlock=type;
-         if(block.imageUrl){const image=document.createElement('img');image.src=block.imageUrl;image.alt=block.caption||block.description||'Imagem do release';node.appendChild(image)}else node.textContent=block.description||'Adicionar imagem';
-         if(block.caption){const caption=document.createElement('small');caption.textContent=block.caption;node.appendChild(caption)}
-       }else if(type==='Arquivo'||type==='Botão com link'){
-         node=document.createElement('a');node.className='demo-release-preview-link';node.textContent=value;node.href=block.url||'#';node.dataset.releasePreviewBlock=type;node.addEventListener('click',event=>event.preventDefault());
-       }else {node=document.createElement('p');node.textContent=value;node.dataset.releasePreviewBlock=type}
-       if(editable&&['Título','Linha fina','Texto','Contato de imprensa'].includes(type)){
-         const pencil=document.createElement('button');pencil.type='button';pencil.dataset.action='release-edit-preview';pencil.dataset.releaseEditType=type;pencil.textContent='✎';
-         if(type==='Contato de imprensa'){const wrapper=node;const editWrap=document.createElement('div');editWrap.className='demo-release-preview-editable';editWrap.append(wrapper,pencil);card.appendChild(editWrap)}else{const wrapper=document.createElement('div');wrapper.className='demo-release-preview-editable';wrapper.append(node,pencil);card.appendChild(wrapper)}
-       }else card.appendChild(node);
-     });
-     if(!blocks.length)card.textContent='O conteúdo ainda está vazio.';
-   };
-   renderCard(preview,{editable:true});renderCard(review);
+   renderReleaseCard(q('.demo-release-preview-card',release),blocks,true);
+   renderReleaseCard(q('[data-release-step="5"] .demo-content-preview',release),blocks);
  };
- const releaseNext=()=>{
+ const appendReleaseBlock = block => {
+   const list=q('[data-release-editor]',release);
+   if(!list||list.querySelectorAll('.demo-release-block').length>=100)return;
+   if(typeof block==='string')block={type:block};
+   const row=document.createElement('article');row.className='demo-release-block';row.dataset.releaseBlock=block.type;row.dataset.value=block.value??releaseBlockDefaults[block.type]??'';row.releaseBlock={...block};
+   row.innerHTML='<span><strong></strong><small></small></span><span class="demo-block-order"><button type="button" data-release-move="up" aria-label="Mover para cima">↑</button><button type="button" data-release-move="down" aria-label="Mover para baixo">↓</button></span>';
+   q('strong',row).textContent=block.type;list.appendChild(row);
+ };
+ const renderCustomReleaseTemplate = item => {
+   const list=q('[data-release-editor]',release);if(!list)return;
+   list.replaceChildren();
+   (item.blocks||[]).forEach(appendReleaseBlock);
+   syncReleaseContent();
+ };
+ let contentTemplate = '';
+ const releaseNext = () => {
    if(releaseStep===2){
      if(!releaseTemplate)return;
-     const standards={
-       'Release simples':['Título','Linha fina','Texto','Divisor','Contato de imprensa'],
-       'Release com imagem':['Imagem / logo','Título','Linha fina','Texto','Divisor','Contato de imprensa'],
-       'Aviso de pauta':['Título','Texto','Texto','Divisor','Contato de imprensa']
-     };
-     const content=releaseTemplateData||{name:releaseTemplate,blocks:standards[releaseTemplate]||standards['Release simples']};
-     renderCustomReleaseTemplate(content);
-     const name=q('[data-release-template-name]',release);if(name)name.textContent=releaseTemplate;
+     if(contentTemplate!==releaseTemplate){renderCustomReleaseTemplate(releaseTemplateData||releaseTemplateContent(releaseTemplate));contentTemplate=releaseTemplate;}
+     q('[data-release-template-name]',release).textContent=releaseTemplate;
    }
    showReleaseStep(releaseStep+1);
  };
  const releaseBack=()=>showReleaseStep(releaseStep-1);
- const appendReleaseBlock=type=>{
-   const list=q('[data-release-editor]',release);
-   if(!list||list.querySelectorAll('.demo-release-block').length>=100)return;
-   const block=document.createElement('article');block.className='demo-release-block';block.dataset.releaseBlock=type;
-   block.innerHTML='<span><strong></strong><small>Toque para editar</small></span><span class="demo-block-order"><button type="button" data-release-move="up" aria-label="Mover para cima">↑</button><button type="button" data-release-move="down" aria-label="Mover para baixo">↓</button></span>';
-   block.querySelector('strong').textContent=type;list.appendChild(block);
-   const count=q('.demo-block-count',release);if(count)count.textContent=list.querySelectorAll('.demo-release-block').length+' de 100 blocos';
+ const selectReleaseTemplate = name => {
+   releaseTemplate=name;releaseTemplateData=createdReleaseTemplates.get(name)||null;
+   qa('.demo-template-choice',release).forEach(card=>{const selected=card.dataset.releaseTemplate===name;card.classList.toggle('selected',selected);q('input',card).checked=selected;});
+   const notice=q('[data-template-selected]',release);notice.textContent='Modelo selecionado — '+name;notice.hidden=false;
+   q('[data-release-step="2"] [data-action="release-next"]',release).disabled=false;
+   q('[data-release-template-name]',release).textContent=name;
  };
+ qa('[data-release-template] > button',release).forEach(button=>button.dataset.screen='preview-release-template');
  const recipients=q('.demo-recipients');
  let calendarYear=2026,calendarMonth=10,calendarTarget=null;
  const renderCalendar=()=>{
@@ -3891,6 +3922,17 @@ vehicleToggle?.addEventListener('click', () => {
    }
  };
  sim.addEventListener('click',e=>{
+   const action=e.target.closest('[data-action]')?.dataset.action;
+   if(action==='release-next'){releaseNext();return;}
+   if(action==='release-back'){releaseBack();return;}
+   if(/^release-step-[134]$/.test(action||'')){showReleaseStep(Number(action.at(-1)));return;}
+   if(action==='release-add-block'){releaseBlockChoice='';qa('[data-insert-release-block]',release).forEach(button=>button.classList.remove('selected'));q('[data-action="release-insert-block"]',release).disabled=true;setPanel('release-block-picker',true);return;}
+   if(action==='release-insert-block'){if(releaseBlockChoice){appendReleaseBlock(releaseBlockChoice);syncReleaseContent();}setPanel('release-block-picker',false);return;}
+   if(action==='release-toggle-pencils'){const hidden=q('.demo-release-preview-card',release).classList.toggle('hide-pencils');e.target.closest('button').textContent=hidden?'◉ MOSTRAR LÁPIS':'◉ OCULTAR LÁPIS';return;}
+   if(action==='release-edit-preview'){const index=Number(e.target.closest('button').dataset.releaseIndex);q('[data-release-content-tab="edit"]',release).click();qa('.demo-release-block',release)[index]?.click();return;}
+   if(action==='release-use-preview'||action==='release-select-preview'){selectReleaseTemplate(previewTemplate);showReleaseStep(2);if(action==='release-use-preview')releaseNext();return;}
+   const templatePreview=e.target.closest('[data-release-template] > button');
+   if(templatePreview){previewTemplate=templatePreview.closest('[data-release-template]').dataset.releaseTemplate;const view=q('.demo-release-template-preview');q('[data-release-preview-name]',view).textContent=previewTemplate;renderReleaseCard(q('[data-release-template-card]',view),releaseTemplateContent(previewTemplate).blocks);return;}
    const dateClear=e.target.closest('[data-date-clear]');
    if(dateClear){const input=dateClear.closest('.demo-date')?.querySelector('input');if(input){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}))}return}
    const clearField=e.target.closest('.demo-clear');
@@ -4005,14 +4047,14 @@ vehicleToggle?.addEventListener('click', () => {
      const selected=!!q('.demo-recipient input',recipients)?.checked;
      const label=q('[data-recipients-summary]',release),review=q('[data-release-recipient-summary]',release);
      if(label)label.textContent=selected?'1 contato selecionado':'Selecionar contatos';
-     if(review)review.textContent=selected?'1 contato selecionado':'Nenhum contato selecionado';
+     if(review)review.textContent=selected?'1 contato selecionado':'Selecionar contatos';
      q('.app-back-btn')?.click();return;
    }
    if(e.target.closest('[data-release-new]')){
-     releaseTemplate='';releaseTemplateData=null;releaseTemplateTab='all';releaseBlockChoice='';
+     releaseTemplate='';releaseTemplateData=null;releaseTemplateTab='all';releaseBlockChoice='';contentTemplate='';
      const wizard=q('.demo-release-wizard');
      qa('[data-release-step="1"] input',wizard).forEach(input=>input.value='');
-     qa('[data-release-step="4"] label input',wizard).forEach((input,index)=>{input.value=index===2?'luidgi':index===3?'luidgi@gmail.com':''});
+     qa('[data-release-step="4"] label input',wizard).forEach((input,index)=>{input.value=index===2?'logos':index===3?'logos1@gmail.com':''});
      const editor=q('[data-release-editor]',wizard);if(editor)editor.innerHTML=initialReleaseBlocks;
      const title=q('[data-release-preview-title]',wizard);if(title)title.textContent='Título da matéria';
      const lead=q('[data-release-preview-lead]',wizard);if(lead)lead.textContent='Uma apresentação breve da matéria.';
@@ -4027,8 +4069,8 @@ vehicleToggle?.addEventListener('click', () => {
      const clientRow=q('[data-open="release-client"]',wizard),clientAction=q('b',clientRow);if(clientAction)clientAction.textContent='Selecionar';
      qa('[data-release-client]',wizard).forEach(option=>{option.classList.remove('selected');option.textContent=option.dataset.releaseClient+'　○'});
      const recipientLabel=q('[data-recipients-summary]',wizard);if(recipientLabel)recipientLabel.textContent='Selecionar contatos';
-     const recipientReview=q('[data-release-recipient-summary]',wizard);if(recipientReview)recipientReview.textContent='Nenhum contato selecionado';
-     const empty=q('[data-recipient-empty]',recipients),list=q('[data-recipient-list]',recipients);if(empty)empty.hidden=false;if(list)list.hidden=true;
+     const recipientReview=q('[data-release-recipient-summary]',wizard);if(recipientReview)recipientReview.textContent='Selecionar contatos';
+     const empty=q('[data-recipient-empty]',recipients),list=q('[data-recipient-list]',recipients);if(empty)empty.hidden=true;if(list)list.hidden=false;
      const recipientCheckbox=q('.demo-recipient input',recipients);if(recipientCheckbox)recipientCheckbox.checked=false;
      const controls=q('[data-recipient-controls]',recipients),mailing=q('[data-recipient-mailing]',recipients),result=q('[data-recipient-count]',recipients),done=q('[data-action="recipient-done"]',recipients);
      if(controls)controls.hidden=false;if(mailing)mailing.hidden=true;if(result)result.textContent='Exibindo 1–1 de 1 jornalistas encontrados';if(done)done.textContent='CONCLUIR (0)';
@@ -4037,7 +4079,8 @@ vehicleToggle?.addEventListener('click', () => {
      const next=q('[data-release-step="2"] [data-action="release-next"]',wizard);if(next)next.disabled=true;
      const search=q('[data-release-step="2"] .demo-search input',wizard);if(search)search.value='';
      qa('[data-release-template-tab]',wizard).forEach((tab,index)=>tab.classList.toggle('selected',index===0));
-     filterReleaseTemplates();showReleaseStep(1);return;
+     const reviewClient=q('[data-release-review-client]',wizard);if(reviewClient)reviewClient.textContent='A definir';
+     filterReleaseTemplates();syncReleaseContent();showReleaseStep(1);return;
    }
    const reportClient=e.target.closest('[data-report-client]');
    if(reportClient){const form=q('.demo-report-form'),label=q('[data-report-client-label]',form);if(label)label.textContent=reportClient.dataset.reportClient;const clientRow=q('[data-open="report-client"]',form),clientAction=q('b',clientRow);if(clientAction)clientAction.textContent='Alterar';qa('[data-report-client]',form).forEach(option=>{const selected=option===reportClient;option.classList.toggle('selected',selected);option.textContent=option.dataset.reportClient+(selected?'　✓':'　○')});setPanel('report-client',false);return}
@@ -4118,45 +4161,30 @@ vehicleToggle?.addEventListener('click', () => {
    }
    const move=e.target.closest('[data-release-move]');
    if(move){
-     const block=move.closest('.demo-release-block'),list=block?.parentElement;
-     if(block&&list){if(move.dataset.releaseMove==='up'&&block.previousElementSibling)list.insertBefore(block,block.previousElementSibling);else if(move.dataset.releaseMove==='down'&&block.nextElementSibling)list.insertBefore(block.nextElementSibling,block);}
-     return;
+     const row=move.closest('.demo-release-block'),list=row.parentElement;
+     qa('.demo-release-inline-editor',release).forEach(editor=>editor.remove());
+     if(move.dataset.releaseMove==='up'&&row.previousElementSibling)list.insertBefore(row,row.previousElementSibling);
+     else if(move.dataset.releaseMove==='down'&&row.nextElementSibling)list.insertBefore(row.nextElementSibling,row);
+     syncReleaseContent();return;
    }
    const inlineAction=e.target.closest('[data-release-inline-action]');
    if(inlineAction){
-     const editor=inlineAction.closest('.demo-release-inline-editor'),block=editor?.previousElementSibling,type=block?.dataset.releaseBlock,field=editor?.querySelector('textarea');
-     if(inlineAction.dataset.releaseInlineAction==='remove'){
-       const type=block?.dataset.releaseBlock;editor?.remove();block?.remove();if(type){qa('[data-release-preview-block="'+type+'"]',release).forEach(node=>node.closest('.demo-release-preview-editable')?.remove()||node.remove());qa('[data-release-step="5"] [data-release-preview-block="'+type+'"]').forEach(node=>node.remove())}const list=q('[data-release-editor]',release),count=q('.demo-block-count',release);if(count&&list)count.textContent=list.querySelectorAll('.demo-release-block').length+' de 100 blocos';return;
-     }
-     if(block&&field){
-       block.dataset.value=field.value;
-       qa('[data-release-preview-block="'+block.dataset.releaseBlock+'"]',release).forEach(node=>{if(block.dataset.releaseBlock==='Contato de imprensa'){const p=q('p',node);if(p)p.textContent=field.value}else node.textContent=field.value});
-       const previewMap={'Título':'[data-release-preview-title]','Linha fina':'[data-release-preview-lead]','Texto':'[data-release-preview-body]'};
-       const preview=previewMap[type]?q(previewMap[type],release):null;if(preview)preview.textContent=field.value;
-       const reviewMap={'Título':'[data-release-review-title]','Linha fina':'[data-release-review-lead]','Texto':'[data-release-review-body]'};
-       const review=reviewMap[type]?q(reviewMap[type],release):null;if(review)review.textContent=field.value;
-       if(type==='Contato de imprensa'&&!qa('[data-release-preview-block="Contato de imprensa"]',release).length){
-         const contactPreview=q('.demo-release-preview-card hr',release)?.nextElementSibling?.querySelector('p');
-         const contactReview=qa('[data-release-step="5"] .demo-content-preview p',release).at(-1);
-         if(contactPreview){contactPreview.textContent='Contato de imprensa\n'+field.value;contactPreview.style.whiteSpace='pre-line'}
-         if(contactReview){contactReview.textContent='Contato de imprensa\n'+field.value;contactReview.style.whiteSpace='pre-line'}
-       }
-       editor.remove();
-     }
-     return;
+     const editor=inlineAction.closest('.demo-release-inline-editor'),row=editor.previousElementSibling;
+     if(inlineAction.dataset.releaseInlineAction==='remove')row.remove();
+     else row.dataset.value=q('textarea',editor).value;
+     editor.remove();syncReleaseContent();return;
    }
    const releaseBlock=e.target.closest('.demo-release-block');
    if(releaseBlock){
      const current=releaseBlock.nextElementSibling;
      if(current?.classList.contains('demo-release-inline-editor')){current.remove();return;}
-     qa('.demo-release-inline-editor',release).forEach(x=>x.remove());
-     const type=releaseBlock.dataset.releaseBlock,defaults={'Título':'Título da matéria','Linha fina':'Uma apresentação breve da matéria.','Texto':'Escreva aqui o conteúdo da matéria.','Contato de imprensa':'Nome, telefone e e-mail da assessoria.'};
-     const editor=document.createElement('div');editor.className='demo-release-inline-editor';
+     qa('.demo-release-inline-editor',release).forEach(editor=>editor.remove());
+     const type=releaseBlock.dataset.releaseBlock,editor=document.createElement('div');editor.className='demo-release-inline-editor';
      const label=document.createElement('label');label.textContent=type.toLocaleUpperCase('pt-BR');
-     const field=document.createElement('textarea');field.value=releaseBlock.dataset.value||defaults[type]||'';label.appendChild(field);
+     const field=document.createElement('textarea');field.value=releaseBlock.dataset.value??releaseBlockDefaults[type]??'';label.appendChild(field);
      const actions=document.createElement('div');actions.className='demo-two-actions';
-     const remove=document.createElement('button');remove.type='button';remove.dataset.releaseInlineAction='remove';remove.textContent='▤　REMOVER';
-     const done=document.createElement('button');done.type='button';done.dataset.releaseInlineAction='done';done.textContent='✓　CONCLUIR';
+     const remove=document.createElement('button');remove.type='button';remove.dataset.releaseInlineAction='remove';remove.textContent='▤ REMOVER';
+     const done=document.createElement('button');done.type='button';done.dataset.releaseInlineAction='done';done.textContent='✓ CONCLUIR';
      actions.append(remove,done);editor.append(label,actions);releaseBlock.after(editor);return;
    }
    if(e.target.closest('[data-action="mailing-export"]')){const modal=q('.app-mailing-export-modal');if(modal)modal.hidden=false;return}
@@ -4197,7 +4225,66 @@ vehicleToggle?.addEventListener('click', () => {
             }
         });
     }
- qa('.demo-search input').forEach(input=>input.addEventListener('input',()=>{
+ const releaseList=q('.demo-releases');
+ const releaseCards=qa('.demo-release-card',releaseList);
+ let releaseStatus='todos';
+ const normalizeReleaseText=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+ const filterReleases=()=>{
+   const query=normalizeReleaseText(q('.demo-search input',releaseList).value.trim());
+   let count=0;
+   releaseCards.forEach(card=>{
+     const matchesText=normalizeReleaseText(card.textContent+' '+card.dataset.releaseSubject).includes(query);
+     card.hidden=!matchesText||(releaseStatus!=='todos'&&card.dataset.releaseStatus!==releaseStatus);
+     if(!card.hidden)count++;
+   });
+   q('[data-release-count]',releaseList).textContent=count+' '+(count===1?'release':'releases');
+   q('.demo-release-empty',releaseList).hidden=count>0;
+ };
+ q('.demo-search input',releaseList).addEventListener('input',filterReleases);
+ q('.demo-search button',releaseList).addEventListener('click',filterReleases);
+ const releaseFilter=q('[data-panel="release-filter"]',releaseList);
+ q('.app-scale').appendChild(releaseFilter);
+ const releaseFilterTrigger=q('[data-open="release-filter"]',releaseList);
+ const releaseFilterBackground=[q('.app-header'),q('.app-content'),q('.app-bottom-nav')];
+ const setReleaseFilterOpen=open=>{
+   releaseFilter.hidden=!open;
+   releaseFilterTrigger.setAttribute('aria-expanded',String(open));
+   releaseFilterBackground.forEach(element=>element.inert=open);
+   if(open){
+     q('.demo-sheet-body',releaseFilter).scrollTop=0;
+     q('[data-close="release-filter"]',releaseFilter).focus();
+   }else releaseFilterTrigger.focus();
+ };
+ const selectReleaseStatus=status=>{
+   qa('[data-release-filter]',releaseFilter).forEach(button=>{
+     const selected=button.dataset.releaseFilter===status;
+     button.classList.toggle('selected',selected);
+     button.setAttribute('aria-pressed',String(selected));
+   });
+ };
+ qa('[data-release-filter]',releaseFilter).forEach(button=>button.addEventListener('click',()=>selectReleaseStatus(button.dataset.releaseFilter)));
+ q('[data-close="release-filter"]',releaseFilter.querySelector('footer')).addEventListener('click',()=>{
+   releaseStatus=q('[data-release-filter].selected',releaseFilter).dataset.releaseFilter;
+   filterReleases();
+   setReleaseFilterOpen(false);
+ });
+ releaseFilterTrigger.addEventListener('click',()=>{
+   selectReleaseStatus(releaseStatus);
+   setReleaseFilterOpen(true);
+ });
+ q('header [data-close="release-filter"]',releaseFilter).addEventListener('click',()=>setReleaseFilterOpen(false));
+ releaseFilter.addEventListener('click',event=>{if(event.target===releaseFilter)setReleaseFilterOpen(false)});
+ releaseFilter.addEventListener('keydown',event=>{
+   if(event.key==='Escape'){event.preventDefault();setReleaseFilterOpen(false);return;}
+   if(event.key!=='Tab')return;
+   const buttons=qa('button',releaseFilter),first=buttons[0],last=buttons.at(-1);
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ });
+ q('[data-clear="release-filter"]',releaseFilter).addEventListener('click',()=>{
+   releaseStatus='todos';selectReleaseStatus(releaseStatus);filterReleases();
+ });
+ qa('.demo-search input').filter(input=>!releaseList.contains(input)).forEach(input=>input.addEventListener('input',()=>{
    const value=input.value.trim().toLocaleLowerCase('pt-BR');
    const scope=input.closest('.demo-page')||sim;
    scope.querySelectorAll('.demo-release-card,.demo-report-card,.demo-recipient,.demo-slide,[data-article-card],[data-release-client],[data-report-client]').forEach(card=>card.hidden=value&&!card.textContent.toLocaleLowerCase('pt-BR').includes(value));
