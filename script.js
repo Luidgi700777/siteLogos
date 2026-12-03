@@ -33,172 +33,171 @@ if (menu && nav) {
     });
 }
 
-// Formulário Minimizado
+// Central de Suporte
 const openFormBtn = document.querySelector('#open-form');
 const formModal = document.querySelector('#form-modal');
-const closeFormBtn = document.querySelector('.close-form');
+const closeFormBtn = formModal?.querySelector('.close-form');
 
-if (openFormBtn && formModal) {
-    let elementoAnterior = null;
+if (openFormBtn && formModal && closeFormBtn) {
+    const supportForm = formModal.querySelector('.support-form');
+    const requiredFields = [...supportForm.querySelectorAll('[required]')];
+    const fileInput = supportForm.querySelector('#support-attachments');
+    const dropZone = supportForm.querySelector('.support-upload-zone');
+    const fileList = supportForm.querySelector('[data-support-files]');
+    const fileError = supportForm.querySelector('[data-support-file-error]');
+    const status = supportForm.querySelector('[data-support-status]');
+    let previousFocus = null;
+    let previousOverflow = '';
+    let backgroundState = [];
+    let attachments = [];
 
-    const fecharModal = () => {
+    document.body.append(formModal);
+
+    const closeSupportForm = () => {
         formModal.classList.remove('active');
-        document.body.style.overflow = '';
-
-        if (elementoAnterior) {
-            elementoAnterior.focus();
-        }
+        formModal.hidden = true;
+        openFormBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = previousOverflow;
+        backgroundState.forEach(([element, wasInert]) => { element.inert = wasInert; });
+        previousFocus?.focus();
     };
 
-    // Abrir formulário
-    openFormBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-
-        elementoAnterior = document.activeElement;
-
+    openFormBtn.addEventListener('click', event => {
+        event.preventDefault();
+        if (formModal.classList.contains('active')) return;
+        previousFocus = document.activeElement;
+        previousOverflow = document.body.style.overflow;
+        backgroundState = [...document.body.children]
+            .filter(element => element !== formModal && !['SCRIPT', 'STYLE', 'LINK'].includes(element.tagName))
+            .map(element => [element, element.inert]);
+        backgroundState.forEach(([element]) => { element.inert = true; });
+        formModal.hidden = false;
         formModal.classList.add('active');
+        openFormBtn.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
-
-        closeFormBtn.focus();
+        requiredFields[0].focus();
     });
 
-    // Fechar formulário pelo botão X
-    closeFormBtn.addEventListener('click', fecharModal);
-
-    // Fechar formulário ao clicar fora dele
-    formModal.addEventListener('click', (e) => {
-        if (e.target === formModal) {
-            fecharModal();
+    closeFormBtn.addEventListener('click', closeSupportForm);
+    formModal.addEventListener('click', event => {
+        if (event.target === formModal) closeSupportForm();
+    });
+    formModal.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            closeSupportForm();
+            return;
+        }
+        if (event.key !== 'Tab') return;
+        const controls = [...formModal.querySelectorAll('button, input, select, textarea, a[href]')]
+            .filter(element => !element.disabled && element.getClientRects().length);
+        const first = controls[0], last = controls.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
         }
     });
 
-    // Fechar formulário com a tecla Esc
-    document.addEventListener('keydown', (e) => {
-        if (
-            e.key === 'Escape' &&
-            formModal.classList.contains('active')
-        ) {
-            fecharModal();
-        }
+    const clearFieldError = field => {
+        field.classList.remove('input-error');
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+        field.closest('.form-group').querySelector('[data-support-field-error]')?.remove();
+    };
+    requiredFields.forEach(field => {
+        const clear = () => { clearFieldError(field); status.hidden = true; };
+        field.addEventListener('input', clear);
+        field.addEventListener('change', clear);
     });
 
-    // Enviar formulário
-    const demoForm = document.querySelector('.demo-form');
-
-    if (demoForm) {
-            const name = document.querySelector('#name');
-            const email = document.querySelector('#email');
-            const cnpj = document.querySelector('#cnpj');
-            const phone = document.querySelector('#phone');
-        
-            // Máscara do CNPJ
-            cnpj.addEventListener('input', () => {
-                let valor = cnpj.value.replace(/\D/g, '');
-            
-                valor = valor.substring(0, 14);
-            
-                valor = valor.replace(/^(\d{2})(\d)/, '$1.$2');
-                valor = valor.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
-                valor = valor.replace(/\.(\d{3})(\d)/, '.$1/$2');
-                valor = valor.replace(/(\d{4})(\d)/, '$1-$2');
-            
-                cnpj.value = valor;
-            });
-            
-            // Máscara do telefone
-            phone.addEventListener('input', () => {
-                let valor = phone.value.replace(/\D/g, '');
-            
-                valor = valor.substring(0, 11);
-            
-                if (valor.length <= 10) {
-                    valor = valor.replace(/^(\d{2})(\d)/, '($1) $2');
-                    valor = valor.replace(/(\d{4})(\d)/, '$1-$2');
-                } else {
-                    valor = valor.replace(/^(\d{2})(\d)/, '($1) $2');
-                    valor = valor.replace(/(\d{5})(\d)/, '$1-$2');
-                }
-            
-                phone.value = valor;
-            });
-
-        demoForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const fields = [name, email, cnpj, phone];
-
-            fields.forEach((field) => {
-                field.classList.remove('input-error');
-
-                const error = field.parentElement.querySelector('.form-error');
-
-                if (error) {
-                    error.remove();
-                }
-            });
-
-            const oldStatus = demoForm.querySelector('.form-status');
-
-            if (oldStatus) {
-                oldStatus.remove();
-            }
-
-            let formularioValido = true;
-
-            const mostrarErro = (campo, mensagem) => {
-                campo.classList.add('input-error');
-
-                const error = document.createElement('span');
-
-                error.className = 'form-error';
-                error.textContent = mensagem;
-
-                campo.parentElement.appendChild(error);
-
-                formularioValido = false;
-            };
-
-            if (name.value.trim().length < 3) {
-                mostrarErro(
-                    name,
-                    'Digite seu nome completo.'
-                );
-            }
-
-            if (!email.validity.valid) {
-                mostrarErro(
-                    email,
-                    'Digite um e-mail válido.'
-                );
-            }
-
-            const cnpjNumeros = cnpj.value.replace(/\D/g, '');
-
-            if (cnpjNumeros.length !== 14) {
-                mostrarErro(
-                    cnpj,
-                    'Digite um CNPJ válido com 14 números.'
-                );
-            }
-
-            if (!formularioValido) {
-                return;
-            }
-
-            const status = document.createElement('div');
-
-            status.className = 'form-status';
-
-            status.textContent =
-                'Dados validados com sucesso. O envio para o servidor será conectado em uma etapa futura.';
-
-            demoForm.appendChild(status);
-            demoForm.reset();
+    const renderFiles = () => {
+        fileList.replaceChildren(...attachments.map((file, index) => {
+            const item = document.createElement('li');
+            const name = document.createElement('span');
+            name.textContent = file.name;
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.dataset.supportRemove = String(index);
+            remove.setAttribute('aria-label', 'Remover anexo ' + file.name);
+            remove.textContent = '×';
+            item.append(name, remove);
+            return item;
+        }));
+        fileList.hidden = attachments.length === 0;
+    };
+    const addFiles = files => {
+        let rejected = false;
+        Array.from(files).forEach(file => {
+            const allowed = ['image/png', 'image/jpeg', 'application/pdf'].includes(file.type) ||
+                (!file.type && /\.(png|jpe?g|pdf)$/i.test(file.name));
+            if (!allowed) { rejected = true; return; }
+            if (!attachments.some(existing => existing.name === file.name && existing.size === file.size && existing.lastModified === file.lastModified)) attachments.push(file);
         });
-    }
-    }
+        fileError.hidden = !rejected;
+        fileError.textContent = rejected ? 'Arquivos de outros formatos não foram adicionados. Selecione PNG, JPG ou PDF.' : '';
+        status.hidden = true;
+        renderFiles();
+    };
+    fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
+    fileList.addEventListener('click', event => {
+        const button = event.target.closest('[data-support-remove]');
+        if (!button) return;
+        const index = Number(button.dataset.supportRemove);
+        attachments.splice(index, 1);
+        renderFiles();
+        status.hidden = true;
+        (fileList.querySelector(`[data-support-remove="${index}"]`) || fileList.querySelector('button') || fileInput).focus();
+    });
+    dropZone.addEventListener('dragover', event => {
+        event.preventDefault();
+        dropZone.classList.add('is-dragging');
+    });
+    dropZone.addEventListener('dragleave', event => {
+        if (!dropZone.contains(event.relatedTarget)) dropZone.classList.remove('is-dragging');
+    });
+    dropZone.addEventListener('drop', event => {
+        event.preventDefault();
+        dropZone.classList.remove('is-dragging');
+        addFiles(event.dataTransfer?.files || []);
+    });
 
-    // app demonstrativo
+    supportForm.addEventListener('submit', event => {
+        event.preventDefault();
+        status.hidden = true;
+        const messages = {
+            name: 'Digite seu nome completo.',
+            email: 'Digite um e-mail válido.',
+            category: 'Selecione uma categoria de atendimento.',
+            subject: 'Informe o assunto da solicitação.',
+            message: 'Descreva como podemos ajudar.'
+        };
+        let firstInvalid = null;
+        requiredFields.forEach(field => {
+            clearFieldError(field);
+            if (field.value.trim() && field.validity.valid) return;
+            const error = document.createElement('span');
+            error.id = field.id + '-error';
+            error.className = 'form-error';
+            error.dataset.supportFieldError = '';
+            error.textContent = messages[field.name];
+            field.classList.add('input-error');
+            field.setAttribute('aria-invalid', 'true');
+            field.setAttribute('aria-describedby', error.id);
+            field.closest('.form-group').append(error);
+            firstInvalid ||= field;
+        });
+        if (firstInvalid) { firstInvalid.focus(); return; }
+        status.textContent = 'Solicitação validada. O envio ao suporte ainda não está conectado; sua mensagem e os anexos permanecem neste formulário.';
+        status.hidden = false;
+        status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+}
+
+// app demonstrativo
 
 // Simulador LOGOS - Navegação
 
@@ -487,7 +486,7 @@ if (appSimulator) {
         },
 
         funcionarios: {
-            titulo: 'Funcionários',
+            titulo: 'Equipe',
             aba: null,
             voltar: true
         },
@@ -500,6 +499,12 @@ if (appSimulator) {
 
         configuracoes: {
             titulo: 'Configurações',
+            aba: 'mais',
+            voltar: true
+        },
+
+        'minha-assessoria': {
+            titulo: 'Minha assessoria',
             aba: 'mais',
             voltar: true
         },
@@ -542,11 +547,11 @@ if (appSimulator) {
 
         'editar-slide': { titulo: 'Editar slide', aba: null, voltar: true },
 
-        'novo-funcionario': { titulo: 'Novo funcionário', aba: null, voltar: true },
+        'novo-funcionario': { titulo: 'Novo colaborador', aba: null, voltar: true },
 
-        'detalhes-funcionario': { titulo: 'Funcionário', aba: null, voltar: true },
+        'detalhes-funcionario': { titulo: 'Colaborador', aba: null, voltar: true },
 
-        'editar-funcionario': { titulo: 'Editar funcionário', aba: null, voltar: true },
+        'editar-funcionario': { titulo: 'Editar colaborador', aba: null, voltar: true },
 
         'editar-convite': { titulo: 'Convites', aba: null, voltar: true },
 
@@ -571,8 +576,8 @@ if (appSimulator) {
     relatorios: ['Relatórios', 'Slides e acompanhamento', 'fa-solid fa-chart-column'],
     clientes: ['Clientes', 'Clientes da assessoria', 'fa-regular fa-building'],
     veiculos: ['Veículos', 'Veículos de comunicação', 'fa-solid fa-tower-broadcast'],
-    funcionarios: ['Funcionários', 'Pessoas e permissões', 'fa-regular fa-circle-user'],
-    convites: ['Convites', 'Acessos para novos funcionários', 'fa-regular fa-envelope']
+    funcionarios: ['Colaboradores', 'Pessoas e permissões', 'fa-regular fa-circle-user'],
+    convites: ['Convites', 'Acessos para novos colaboradores', 'fa-regular fa-envelope']
 };
 
 const navDefaults = ['mailing', 'relatorios'];
@@ -775,7 +780,10 @@ applySavedNavigation();
         appCurrentScreen = screenName;
         const referenceScreen = !['inicio', 'mais', 'configuracoes', 'barra-navegacao'].includes(screenName);
         appScreen.classList.toggle('app-screen-reference', referenceScreen);
-        appScreen.classList.toggle('app-screen-releases', ['releases', 'detalhes-release'].includes(screenName));
+        appScreen.classList.toggle('app-screen-releases', ['releases', 'detalhes-release', 'novo-release', 'editar-release'].includes(screenName));
+        appScreen.classList.toggle('app-screen-mailing', ['mailing', 'detalhes-contato'].includes(screenName));
+        appScreen.classList.toggle('app-screen-team', screenName === 'funcionarios');
+        appScreen.classList.toggle('app-screen-agency', screenName === 'minha-assessoria');
         appScreen.classList.toggle(
             'app-screen-preferences',
             ['configuracoes', 'barra-navegacao'].includes(screenName)
@@ -844,7 +852,7 @@ applySavedNavigation();
         // Telas com seleção ou edição em toda a área do aplicativo.
         appScreen.classList.toggle(
             'app-screen-no-nav',
-            ['configuracoes', 'barra-navegacao', 'selecionar-contatos', 'preview-template', 'preview-release-template'].includes(screenName)
+            ['configuracoes', 'minha-assessoria', 'barra-navegacao', 'selecionar-contatos', 'preview-template', 'preview-release-template'].includes(screenName)
         );
         appScreen.classList.toggle(
             'app-screen-no-settings',
@@ -3717,28 +3725,233 @@ vehicleToggle?.addEventListener('click', () => {
 (()=>{
  const sim=document.querySelector('.app-simulator'), view=sim?.querySelector('.app-mailing-list');
  if(!sim||!view)return;
- const q=view.querySelector('.app-mailing-search input'), card=view.querySelector('.app-mailing-contact-card');
+ const q=view.querySelector('.app-mailing-search input'), cards=[...view.querySelectorAll('.app-mailing-contact-card')];
  const count=view.querySelector('.app-mailing-list-heading>span'), filter=view.querySelector('.app-mailing-filter-backdrop');
  const trigger=view.querySelector('.app-mailing-select-trigger'), bar=view.querySelector('.app-mailing-selection-bar');
- const selectedCount=bar?.querySelector('strong'), checkbox=card?.querySelector('.app-mailing-checkbox');
+ const selectedCount=bar?.querySelector('strong'), filterOpen=view.querySelector('.app-mailing-filter-open');
  const form=sim.querySelector('.app-contact-form'), details=sim.querySelector('.app-contact-details');
- const demo={name:'Ademilson',email:'ademilson@example.com',phone:'',job:'Editor',state:'São Paulo',city:'Itajubá',notes:'',vehicle:'LOGOS'};
- let selecting=false, selected=false;
- const applySearch=()=>{const hit=!q?.value||Object.values(demo).join(' ').toLowerCase().includes(q.value.toLowerCase());if(card)card.hidden=!hit;if(count)count.textContent=hit?'1 contato':'0 contatos'};
+ sim.querySelector('.app-scale').append(filter);
+ const linkedRelease=sim.querySelector('.demo-releases .demo-release-card[data-release-subject="Varejo em 2026"]');
+ const linkedReleaseList=details.querySelector('[data-contact-releases]');
+ if(linkedRelease){
+   const releaseCard=linkedRelease.cloneNode(true);
+   releaseCard.classList.add('app-contact-release-card');releaseCard.hidden=false;
+   linkedReleaseList.append(releaseCard);
+ }
+ const linkedReleaseCount=details.querySelector('[data-contact-release-count]');
+ linkedReleaseCount.textContent=String(linkedReleaseList.children.length);
+ linkedReleaseCount.setAttribute('aria-label',`${linkedReleaseList.children.length} release vinculado`);
+ const contacts=new Map(cards.map(card=>[card,{
+   name:card.querySelector('strong').textContent,
+   email:card.querySelector('small').textContent,
+   phone:'',job:card.dataset.job||'',state:card.dataset.state||'',
+   city:card.dataset.city||'',notes:'',vehicle:card.dataset.vehicle||'',status:'active'
+ }]));
+ let demo=contacts.get(cards[0]), selecting=false, appliedFilters={}, appliedStatus='active';
+ const selected=new Set();
+ const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+ const updateSelection=()=>{
+   trigger.hidden=selecting;bar.hidden=!selecting;
+   selectedCount.textContent=`${selected.size} de ${cards.length} selecionados`;
+   cards.forEach(card=>{
+     const checked=selected.has(card), contact=contacts.get(card);
+     card.classList.toggle('is-selected',checked);
+     card.querySelector('.app-mailing-checkbox').hidden=!selecting;
+     card.querySelector('.app-mailing-chevron').hidden=selecting;
+     card.setAttribute('aria-label',`${selecting?'Selecionar':'Abrir'} contato ${contact.name}`);
+     if(selecting)card.setAttribute('aria-pressed',String(checked));else card.removeAttribute('aria-pressed');
+   });
+ };
+ const applySearch=()=>{
+   const query=normalize(q.value);
+   cards.forEach(card=>{
+     const contact=contacts.get(card);
+     const matchesSearch=normalize(Object.values(contact).join(' ')).includes(query);
+     const matchesFilters=Object.entries(appliedFilters).every(([field,value])=>{
+       const fieldValue=field==='state'&&contact.state==='SP'?'SP São Paulo':contact[field];
+       return normalize(fieldValue).includes(value);
+     });
+     card.hidden=!(matchesSearch&&matchesFilters&&(appliedStatus==='all'||contact.status===appliedStatus));
+   });
+   const visibleCount=cards.filter(card=>!card.hidden).length;
+   count.textContent=`${visibleCount} ${visibleCount===1?'contato':'contatos'}`;
+   view.querySelector('.app-mailing-empty').hidden=visibleCount>0;
+ };
+ const setFilterOpen=open=>{
+   filter.hidden=!open;filterOpen.setAttribute('aria-expanded',String(open));
+   sim.classList.toggle('app-mailing-filter-visible',open);
+   (open?filter.querySelector('.app-mailing-filter-close'):filterOpen).focus();
+ };
  q?.addEventListener('input',applySearch); view.querySelector('.app-mailing-search button')?.addEventListener('click',applySearch);
- view.querySelector('.app-mailing-filter-open')?.addEventListener('click',()=>filter.hidden=false);
- view.querySelectorAll('.app-mailing-filter-close').forEach(b=>b.addEventListener('click',()=>filter.hidden=true));
- filter?.addEventListener('click',e=>{if(e.target===filter)filter.hidden=true});
- filter?.querySelectorAll('.app-mailing-status-options button').forEach(b=>b.addEventListener('click',()=>{filter.querySelectorAll('.app-mailing-status-options button').forEach(x=>x.classList.toggle('selected',x===b))}));
- filter?.querySelector('.app-mailing-filter-clear')?.addEventListener('click',()=>{filter.querySelectorAll('input').forEach(i=>i.value='');filter.querySelectorAll('.app-mailing-status-options button').forEach((b,i)=>b.classList.toggle('selected',i===0));applySearch()});
- filter?.querySelector('.app-mailing-filter-apply')?.addEventListener('click',()=>{const vals=[...filter.querySelectorAll('.app-mailing-filter-body input')].map(i=>i.value.trim().toLowerCase()).filter(Boolean);const match=vals.every(v=>Object.values(demo).join(' ').toLowerCase().includes(v));if(card)card.hidden=!match;if(count)count.textContent=match?'1 contato':'0 contatos';filter.hidden=true});
- trigger?.addEventListener('click',()=>{selecting=!selecting;selected=false;trigger.hidden=selecting;if(bar)bar.hidden=!selecting;if(checkbox)checkbox.hidden=!selecting;if(selectedCount)selectedCount.textContent='0 de 100 selecionado(s)'});
- view.querySelector('.app-mailing-selection-close')?.addEventListener('click',()=>{selecting=false;selected=false;trigger.hidden=false;bar.hidden=true;if(checkbox)checkbox.hidden=true;card?.classList.remove('is-selected')});
- card?.addEventListener('click',e=>{if(!selecting)return;e.preventDefault();e.stopImmediatePropagation();selected=!selected;card.classList.toggle('is-selected',selected);if(selectedCount)selectedCount.textContent=(selected?'1':'0')+' de 100 selecionado(s)'},true);
- const startEdit=()=>{if(!form)return;form.querySelector('.app-contact-form-heading h4').textContent='EDITAR CONTATO';form.querySelector('.app-contact-save').textContent='SALVAR';form.classList.add('is-editing');for(const [name,val] of Object.entries(demo)){const field=form.querySelector('[name='+name+']');if(field)field.value=val}const p=form.querySelector('.app-contact-edit-profile');if(p){p.hidden=false;p.querySelector('span').textContent='A';p.querySelector('strong').textContent=demo.name;p.querySelector('small').textContent=demo.email}};
+ filterOpen.addEventListener('click',()=>setFilterOpen(true));
+ filter.querySelectorAll('.app-mailing-filter-close').forEach(b=>b.addEventListener('click',()=>setFilterOpen(false)));
+ filter.addEventListener('click',e=>{if(e.target===filter)setFilterOpen(false)});
+ filter.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();setFilterOpen(false)}
+   if(e.key==='Tab'){
+     const controls=[...filter.querySelectorAll('button,input')],first=controls[0],last=controls.at(-1);
+     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+   }
+ });
+ const selectStatus=button=>filter.querySelectorAll('.app-mailing-status-options button').forEach(b=>{
+   b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));
+ });
+ filter.querySelectorAll('.app-mailing-status-options button').forEach(b=>b.addEventListener('click',()=>selectStatus(b)));
+ filter.querySelector('.app-mailing-filter-clear').addEventListener('click',()=>{
+   filter.querySelectorAll('input').forEach(i=>i.value='');
+   selectStatus(filter.querySelector('[data-status="active"]'));
+   appliedFilters={};appliedStatus='active';applySearch();
+ });
+ filter.querySelector('.app-mailing-filter-apply').addEventListener('click',()=>{
+   appliedFilters=Object.fromEntries([...filter.querySelectorAll('input')].map(i=>[i.name,normalize(i.value)]).filter(([,value])=>value));
+   appliedStatus=filter.querySelector('.app-mailing-status-options .selected').dataset.status;
+   applySearch();setFilterOpen(false);
+ });
+ trigger.addEventListener('click',()=>{selecting=true;selected.clear();updateSelection();bar.querySelector('button').focus()});
+ view.querySelector('.app-mailing-selection-close').addEventListener('click',()=>{selecting=false;selected.clear();updateSelection();trigger.focus()});
+ view.querySelector('.app-mailing-select-all').addEventListener('click',()=>{
+   const visible=cards.filter(card=>!card.hidden),allSelected=visible.every(card=>selected.has(card));
+   visible.forEach(card=>{if(allSelected)selected.delete(card);else selected.add(card)});updateSelection();
+ });
+ cards.forEach(card=>card.addEventListener('click',e=>{
+   if(selecting){
+     e.preventDefault();e.stopImmediatePropagation();
+     if(selected.has(card))selected.delete(card);else selected.add(card);
+     updateSelection();return;
+   }
+   demo=contacts.get(card);
+   const profile=details.querySelector('.app-contact-profile');
+   profile.querySelector('span').textContent=demo.name[0];
+   profile.querySelector('h4').textContent=demo.name;
+   const emailAction=details.querySelector('[data-contact-email]');
+   emailAction.href=`mailto:${demo.email}`;
+   emailAction.setAttribute('aria-label',`Enviar e-mail para ${demo.name}`);
+   const vehicleAction=details.querySelector('[data-contact-vehicle]');
+   vehicleAction.hidden=!demo.vehicle;
+   vehicleAction.setAttribute('aria-label',`Abrir veículo ${demo.vehicle}`);
+   details.querySelectorAll('[data-contact-field]').forEach(field=>{
+     const key=field.dataset.contactField;
+     field.textContent=(key==='location'?[demo.city,demo.state].filter(Boolean).join(' - '):demo[key])||'Não informado';
+   });
+ },true));
+ const startEdit=()=>{if(!form)return;form.querySelector('.app-contact-form-heading h4').textContent='EDITAR CONTATO';form.querySelector('.app-contact-save').textContent='SALVAR';form.classList.add('is-editing');for(const [name,val] of Object.entries(demo)){const field=form.querySelector('[name='+name+']');if(field)field.value=val}const p=form.querySelector('.app-contact-edit-profile');if(p){p.hidden=false;p.querySelector('span').textContent=demo.name[0];p.querySelector('strong').textContent=demo.name;p.querySelector('small').textContent=demo.email}};
  sim.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.screen==='editar-contato')startEdit();if(b.classList.contains('app-contact-save')){e.preventDefault()}if(b.classList.contains('app-contact-delete'))e.preventDefault();if(b.classList.contains('app-contact-vehicle-open'))form.querySelector('.app-contact-vehicle-picker').hidden=false;if(b.classList.contains('app-contact-vehicle-close'))form.querySelector('.app-contact-vehicle-picker').hidden=true;if(b.classList.contains('app-contact-pick-vehicle')){const field=form.querySelector('[name=vehicle]');if(field)field.value='LOGOS';form.querySelector('.app-contact-vehicle-picker').hidden=true}},true);
- form?.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',()=>{}));
- applySearch();
+ updateSelection();applySearch();
+})();
+/* Equipe: abas e filtros sobre os integrantes já cadastrados na demonstração. */
+(()=>{
+ const sim=document.querySelector('.app-simulator'),view=sim?.querySelector('.demo-employees');
+ if(!view)return;
+ const tabs=[...view.querySelectorAll('[data-team-tab]')],search=view.querySelector('.demo-search input');
+ const members=[...view.querySelectorAll('[data-team-member]')],list=view.querySelector('[data-team-list]');
+ const count=view.querySelector('[data-team-count]'),empty=view.querySelector('[data-team-empty]');
+ const filter=view.querySelector('[data-team-filter]'),filterOpen=view.querySelector('[data-team-filter-open]');
+ const filterClose=filter.querySelector('[data-team-filter-close]'),statuses=[...filter.querySelectorAll('[data-team-status]')];
+ const background=[sim.querySelector('.app-header'),sim.querySelector('.app-content'),sim.querySelector('.app-bottom-nav')];
+ sim.querySelector('.app-scale').append(filter);
+ let role='colaborador',status='all';
+ const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+ const render=()=>{
+   const query=normalize(search.value);
+   members.forEach(member=>{
+     member.hidden=member.dataset.teamRole!==role||
+       (status!=='all'&&member.dataset.teamStatus!==status)||!normalize(member.textContent).includes(query);
+   });
+   const visible=members.filter(member=>!member.hidden).length;
+   count.textContent=`${visible} ${role==='socio'?(visible===1?'sócio':'sócios'):(visible===1?'colaborador':'colaboradores')}`;
+   list.hidden=visible===0;empty.hidden=visible>0;
+   empty.querySelector('strong').textContent=role==='socio'?'Nenhum sócio encontrado':'Nenhum colaborador encontrado';
+   tabs.forEach(tab=>{
+     const selected=tab.dataset.teamTab===role;
+     tab.classList.toggle('selected',selected);tab.setAttribute('aria-pressed',String(selected));
+   });
+ };
+ const chooseStatus=value=>statuses.forEach(button=>{
+   const selected=button.dataset.teamStatus===value;
+   button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
+ });
+ const setFilterOpen=open=>{
+   filter.hidden=!open;filterOpen.setAttribute('aria-expanded',String(open));
+   background.forEach(element=>element.inert=open);
+   if(open){chooseStatus(status);filterClose.focus()}else filterOpen.focus();
+ };
+ tabs.forEach(tab=>tab.addEventListener('click',()=>{role=tab.dataset.teamTab;render()}));
+ search.addEventListener('input',render);view.querySelector('.demo-search button').addEventListener('click',render);
+ filterOpen.addEventListener('click',()=>setFilterOpen(true));
+ filterClose.addEventListener('click',()=>setFilterOpen(false));
+ statuses.forEach(button=>button.addEventListener('click',()=>chooseStatus(button.dataset.teamStatus)));
+ filter.querySelector('[data-team-filter-clear]').addEventListener('click',()=>{status='all';chooseStatus(status);render()});
+ filter.querySelector('[data-team-filter-apply]').addEventListener('click',()=>{
+   status=filter.querySelector('[data-team-status].selected').dataset.teamStatus;render();setFilterOpen(false);
+ });
+ filter.addEventListener('click',event=>{if(event.target===filter)setFilterOpen(false)});
+ filter.addEventListener('keydown',event=>{
+   if(event.key==='Escape'){event.preventDefault();setFilterOpen(false);return}
+   if(event.key!=='Tab')return;
+   const buttons=[...filter.querySelectorAll('button')],first=buttons[0],last=buttons.at(-1);
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+ });
+ render();
+})();
+/* Minha assessoria: visualização e edição dos dados nesta demonstração. */
+(()=>{
+ const sim=document.querySelector('.app-simulator'),view=sim?.querySelector('.app-agency-details');
+ if(!view)return;
+ const editor=view.querySelector('[data-agency-editor]'),form=editor.querySelector('[data-agency-form]');
+ const trigger=view.querySelector('[data-agency-edit-open]'),feedback=view.querySelector('[data-agency-save-feedback]');
+ const storageKey='logos-demo-agency-v1',fields=['name','cnpj','email','phone'];
+ const defaults={name:'Assessoria',cnpj:'12.EM5.E6K/0001-87',email:'assessoriacontato@gmail.com',phone:'11961180594'};
+ let agency={...defaults};
+ try{
+   const saved=JSON.parse(localStorage.getItem(storageKey));
+   if(saved&&typeof saved==='object')fields.forEach(field=>{if(typeof saved[field]==='string')agency[field]=saved[field]});
+   if(!agency.name.trim())agency.name=defaults.name;
+ }catch{}
+ const render=()=>{
+   view.querySelectorAll('[data-agency-value]').forEach(element=>element.textContent=agency[element.dataset.agencyValue]||'Não informado');
+   sim.querySelector('[data-agency-name]').textContent=agency.name;
+   const email=view.querySelector('[data-agency-email]');
+   email.hidden=!agency.email;email.href='mailto:'+agency.email;
+   const whatsapp=view.querySelector('[data-agency-whatsapp]'),digits=agency.phone.replace(/\D/g,'');
+   const number=digits.length===10||digits.length===11?'55'+digits:digits;
+   whatsapp.hidden=number.length<12||number.length>15;
+   whatsapp.href='https://wa.me/'+number;
+ };
+ sim.querySelector('.app-scale').append(editor);
+ const background=[sim.querySelector('.app-header'),sim.querySelector('.app-content')];
+ const setEditorOpen=open=>{
+   editor.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
+   background.forEach(element=>element.inert=open);
+   if(open){
+     fields.forEach(field=>form.elements.namedItem(field).value=agency[field]);
+     form.elements.namedItem('name').setCustomValidity('');
+     editor.querySelector('[data-agency-edit-close]').focus();
+   }else trigger.focus();
+ };
+ trigger.addEventListener('click',()=>setEditorOpen(true));
+ editor.querySelectorAll('[data-agency-edit-close]').forEach(button=>button.addEventListener('click',()=>setEditorOpen(false)));
+ editor.addEventListener('click',event=>{if(event.target===editor)setEditorOpen(false)});
+ editor.addEventListener('keydown',event=>{
+   if(event.key==='Escape'){event.preventDefault();setEditorOpen(false);return}
+   if(event.key!=='Tab')return;
+   const controls=[...editor.querySelectorAll('button,input')],first=controls[0],last=controls.at(-1);
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+ });
+ form.elements.namedItem('name').addEventListener('input',event=>event.target.setCustomValidity(''));
+ form.addEventListener('submit',event=>{
+   event.preventDefault();
+   const name=form.elements.namedItem('name');
+   name.setCustomValidity(name.value.trim()?'':'Informe o nome da assessoria.');
+   if(!form.reportValidity())return;
+   agency=Object.fromEntries(fields.map(field=>[field,form.elements.namedItem(field).value.trim()]));
+   let saved=false;try{localStorage.setItem(storageKey,JSON.stringify(agency));saved=true}catch{}
+   render();setEditorOpen(false);feedback.hidden=false;
+   feedback.textContent=saved?'Dados salvos neste navegador.':'Dados atualizados nesta visita.';
+ });
+ render();
 })();
 /* Navegação local dos módulos pendentes; ações finais permanecem demonstrativas. */
 (()=> {
@@ -3769,24 +3982,81 @@ vehicleToggle?.addEventListener('click', () => {
  const createdReleaseTemplates=new Map();
  const releaseBlockDefaults={Título:'Título da matéria','Linha fina':'Uma apresentação breve da matéria.',Texto:'Escreva aqui o conteúdo da matéria.',Divisor:'Bloco de separação',Espaçamento:'Respiro entre blocos','Contato de imprensa':'Nome, telefone e e-mail da assessoria.','Imagem / logo':'Imagem da matéria','Botão com link':'Acessar conteúdo',Arquivo:'Baixar arquivo'};
  const initialReleaseBlocks=q('[data-release-editor]',release)?.innerHTML||'';
+ const releaseWorkflow=window.LogosReleaseWorkflow;
+ const releaseSenderDefaults={
+   sender:q('.app-preferences-profile strong')?.textContent.trim()||'Assessor',
+   reply:q('.app-preferences-profile small')?.textContent.trim()||''
+ };
+ let updateReleaseReview=()=>{},queueReleaseAutosave=()=>{};
+ const releaseSteps=qa('[data-release-step]',release);
+ qa('[data-step-indicator]',release).forEach(indicator=>{
+   const button=document.createElement('button');button.type='button';
+   button.dataset.stepIndicator=indicator.dataset.stepIndicator;
+   button.setAttribute('aria-label',`Etapa ${indicator.dataset.stepIndicator}: ${q('small',indicator).textContent}`);
+   button.append(...indicator.childNodes);indicator.replaceWith(button);
+ });
+ const firstActions=q('[data-release-step="1"] .demo-two-actions',release);
+ firstActions.append(q('[data-action="release-next"]',firstActions));
+ const draftBanner=document.createElement('div');draftBanner.className='demo-release-draft-banner';draftBanner.hidden=true;
+ draftBanner.innerHTML='<span>Rascunho recuperado deste navegador.</span><button type="button" data-action="release-reset">COMEÇAR OUTRO</button>';
+ q('[data-release-step="1"]',release).prepend(draftBanner);
+ releaseSteps.forEach(step=>{
+   let note=q(':scope > .demo-note:last-child',step);
+   if(!note){note=document.createElement('p');note.className='demo-note';step.append(note)}
+   note.dataset.releaseSaveStatus='';note.setAttribute('role','status');
+   note.textContent=step.dataset.releaseStep==='1'?'O preenchimento será salvo automaticamente, mesmo incompleto.':'O preenchimento será salvo automaticamente.';
+ });
+ const templateInstruction=document.createElement('p');templateInstruction.className='demo-note demo-template-instruction';
+ templateInstruction.textContent='Escolha a estrutura para escrever a matéria.';
+ q('[data-release-step="2"]',release).insertBefore(templateInstruction,q('[data-release-template]',release));
+ qa('[data-release-template] > span',release).forEach(thumb=>{thumb.className='demo-template-thumb';thumb.replaceChildren()});
+ const emailFields=qa('[data-release-step="4"] label input',release);
+ ['subject','firstLine','sender','reply'].forEach((name,index)=>emailFields[index].name=name);
+ emailFields[2].value=releaseSenderDefaults.sender;emailFields[3].value=releaseSenderDefaults.reply;emailFields[3].type='email';
+ q('[data-release-step="1"] input',release).name='title';
+ const review=q('[data-release-step="5"]',release);
+ q('[data-email-subject-review]',review).closest('article').innerHTML='<dl class="demo-release-review-fields"><dt>Assunto</dt><dd data-email-subject-review>A definir</dd><dt>Primeira linha</dt><dd data-email-first-line-review>Sem primeira linha</dd><dt>Nome do remetente</dt><dd data-email-sender-review></dd><dt>Endereço remetente</dt><dd data-email-reply-review>Padrão do LOGOS</dd><dt>Responder para</dt><dd data-email-response-review></dd></dl>';
+ q('[data-release-title-review]',review).closest('article').innerHTML='<dl class="demo-release-review-fields"><dt>Título interno</dt><dd data-release-title-review>A definir</dd><dt>Cliente</dt><dd data-release-review-client>A definir</dd></dl>';
+ const reviewTemplate=document.createElement('p');reviewTemplate.className='demo-note';reviewTemplate.dataset.releaseReviewTemplate='';
+ q('.demo-content-preview',review).before(reviewTemplate);
+ const recipientHeading=document.createElement('label');recipientHeading.textContent='DESTINATÁRIOS';
+ q('.demo-release-recipient-row',review).before(recipientHeading);
+ const readiness=document.createElement('div');readiness.className='demo-release-requirements';readiness.dataset.releaseRequirements='';readiness.setAttribute('role','status');
+ readiness.innerHTML='<strong>Para enviar ou agendar, falta:</strong><ul></ul>';
+ const deliveryActions=document.createElement('div');deliveryActions.className='demo-release-delivery-actions';
+ deliveryActions.innerHTML='<button type="button" class="demo-primary demo-wide" data-action="release-send" disabled><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> ENVIAR RELEASE</button><button type="button" class="demo-wide" data-action="release-schedule" disabled><i class="fa-regular fa-calendar" aria-hidden="true"></i> AGENDAR RELEASE</button>';
+ q('.demo-two-actions',review).before(readiness,deliveryActions);
+ const schedule=document.createElement('div');schedule.className='demo-modal-overlay';schedule.dataset.panel='release-schedule';schedule.hidden=true;
+ schedule.innerHTML='<section class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="release-schedule-title"><h3 id="release-schedule-title">Agendar release</h3><p>Confira uma data de envio nesta demonstração.</p><label>DATA E HORÁRIO<input type="datetime-local" data-release-schedule-date></label><p data-release-schedule-error role="status" hidden></p><div class="demo-two-actions"><button type="button" data-close="release-schedule">CANCELAR</button><button type="button" class="demo-primary" data-action="release-schedule-confirm">CONFIRMAR</button></div></section>';
+ const outcome=document.createElement('div');outcome.className='demo-modal-overlay';outcome.dataset.panel='release-outcome';outcome.hidden=true;
+ outcome.innerHTML='<section class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="release-outcome-title"><h3 id="release-outcome-title">Envio de demonstração</h3><p data-release-outcome-message></p><p>Esta demonstração não dispara e-mails nem agenda envios reais.</p><button type="button" class="demo-primary demo-wide" data-close="release-outcome">ENTENDI</button></section>';
+ release.append(schedule,outcome);
+ const testPanel=q('[data-panel="send-test"]',release),testInput=q('input',testPanel);
+ testInput.type='email';testInput.value=releaseSenderDefaults.reply;testInput.required=true;
+ q('p',testPanel).textContent='Confira um envio de teste. Esta demonstração não dispara e-mails.';
+ const testSubmit=qa('button',testPanel).at(-1);testSubmit.removeAttribute('data-close');testSubmit.dataset.action='release-test-submit';
+ const testResult=document.createElement('p');testResult.dataset.releaseTestResult='';testResult.hidden=true;testResult.setAttribute('role','status');testPanel.querySelector('.demo-modal').append(testResult);
  const syncReleaseEmail=()=>{
    const fields=qa('[data-release-step="4"] label input',release),subject=fields[0]?.value.trim(),firstLine=fields[1]?.value.trim(),sender=fields[2]?.value.trim(),reply=fields[3]?.value.trim();
    qa('.demo-input-clear',release).forEach(wrapper=>{const input=q('input',wrapper),clear=q('.demo-clear',wrapper);if(clear)clear.hidden=!input?.value});
    const values={
      '[data-email-subject]':subject||'Assunto do e-mail',
      '[data-email-preview]':firstLine||'A primeira linha aparecerá aqui',
-     '[data-email-sender-preview]':sender||'logos',
+     '[data-email-sender-preview]':sender||'Nome do remetente',
      '[data-email-subject-review]':subject||'A definir',
-     '[data-email-first-line-review]':firstLine||'A definir',
-     '[data-email-sender-review]':sender||'logos',
+     '[data-email-first-line-review]':firstLine||'Sem primeira linha',
+     '[data-email-sender-review]':sender||'A definir',
      '[data-email-reply-review]':'Padrão do LOGOS',
      '[data-email-response-review]':reply||'A definir'
    };
    Object.entries(values).forEach(([selector,value])=>{const target=q(selector,release);if(target)target.textContent=value});
+   q('[data-release-step="4"] > .demo-note:not([data-release-save-status])',release).textContent=reply?'As respostas dos contatos serão direcionadas a este endereço.':'Sem endereço de resposta personalizado.';
+   updateReleaseReview();
  };
  const syncReleaseTitle=()=>{
    const title=qa('[data-release-step="1"] input',release)[0]?.value.trim()||'A definir';
    const target=q('[data-release-title-review]',release);if(target)target.textContent=title;
+   updateReleaseReview();
  };
  qa('[data-release-step="4"] label input',release).forEach(input=>input.addEventListener('input',syncReleaseEmail));
  qa('[data-release-step="1"] input',release).forEach(input=>input.addEventListener('input',syncReleaseTitle));
@@ -3807,7 +4077,7 @@ vehicleToggle?.addEventListener('click', () => {
    if(!item||!step)return;
    createdReleaseTemplates.set(item.name,item);
    const card=document.createElement('article');card.className='demo-template-choice';card.dataset.releaseTemplate=item.name;card.dataset.releaseTemplateOrigin='created';
-   const icon=document.createElement('span');icon.textContent='▤';
+   const icon=document.createElement('span');icon.className='demo-template-thumb';
    const title=document.createElement('strong');title.textContent=item.name;
    const label=document.createElement('small');label.textContent='Da assessoria';
    const previewButton=document.createElement('button');previewButton.type='button';previewButton.textContent='VER PRÉVIA';
@@ -3819,12 +4089,15 @@ vehicleToggle?.addEventListener('click', () => {
    if(!release)return;
    releaseStep=Math.max(1,Math.min(5,n));
    qa('[data-release-step]',release).forEach(el=>el.hidden=Number(el.dataset.releaseStep)!==releaseStep);
-   qa('.demo-steps span',release).forEach((el,i)=>{
+   qa('.demo-steps [data-step-indicator]',release).forEach((el,i)=>{
      el.classList.toggle('current',i===releaseStep-1);
      el.classList.toggle('completed',i<releaseStep-1);
      const number=q('b',el);if(number)number.textContent=i<releaseStep-1?'✓':String(i+1);
+     el.disabled=i>1&&!releaseTemplate;
+     if(i===releaseStep-1)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
    });
    q('#app-content').scrollTop=0;
+   updateReleaseReview();queueReleaseAutosave();
  };
  const releaseTemplateContent = name => {
    if (createdReleaseTemplates.has(name)) return createdReleaseTemplates.get(name);
@@ -3846,7 +4119,7 @@ vehicleToggle?.addEventListener('click', () => {
      if (type === 'Imagem / logo') {
        node=document.createElement('div');node.className='demo-release-preview-media';
        if (block.imageUrl) {const image=document.createElement('img');image.src=block.imageUrl;image.alt=block.caption||'Imagem da matéria';node.appendChild(image);}
-       else node.textContent='▧ '+(block.description||'Imagem da matéria');
+       else{const icon=document.createElement('i');icon.className='fa-regular fa-image';icon.setAttribute('aria-hidden','true');const caption=document.createElement('span');caption.textContent=block.description||'Imagem da matéria';node.append(icon,caption)}
      } else if (type === 'Contato de imprensa') {
        node=document.createElement('div');const title=document.createElement('strong'),text=document.createElement('p');title.textContent=type;text.textContent=value;node.append(title,text);
      } else {
@@ -3863,7 +4136,8 @@ vehicleToggle?.addEventListener('click', () => {
    const rows=qa('.demo-release-block',q('[data-release-editor]',release));
    const blocks=rows.map((row,index)=>{
      const type=row.dataset.releaseBlock,value=row.dataset.value??releaseBlockDefaults[type]??'';
-     const hint=q('small',row);if(hint)hint.textContent=type==='Contato de imprensa'?'Contato de imprensa '+value:value;
+     const hint=q('small',row);if(hint){hint.textContent='Toque para editar';hint.title=value}
+     row.tabIndex=0;row.setAttribute('aria-label','Editar bloco '+type);
      q('[data-release-move="up"]',row).disabled=index===0;
      q('[data-release-move="down"]',row).disabled=index===rows.length-1;
      return {...row.releaseBlock,type,value};
@@ -3871,6 +4145,7 @@ vehicleToggle?.addEventListener('click', () => {
    const count=q('.demo-block-count',release);if(count)count.textContent=blocks.length+' de 100 blocos';
    renderReleaseCard(q('.demo-release-preview-card',release),blocks,true);
    renderReleaseCard(q('[data-release-step="5"] .demo-content-preview',release),blocks);
+   updateReleaseReview();queueReleaseAutosave();
  };
  const appendReleaseBlock = block => {
    const list=q('[data-release-editor]',release);
@@ -3902,9 +4177,119 @@ vehicleToggle?.addEventListener('click', () => {
    const notice=q('[data-template-selected]',release);notice.textContent='Modelo selecionado — '+name;notice.hidden=false;
    q('[data-release-step="2"] [data-action="release-next"]',release).disabled=false;
    q('[data-release-template-name]',release).textContent=name;
+   updateReleaseReview();queueReleaseAutosave();
  };
  qa('[data-release-template] > button',release).forEach(button=>button.dataset.screen='preview-release-template');
  const recipients=q('.demo-recipients');
+ q('[data-recipient-mailing]',recipients).dataset.screen='mailing';
+ const mailingContact=q('.app-mailing-contact-card');
+ if(mailingContact){
+   const recipient=q('.demo-recipient',recipients),checkbox=q('input',recipient),copy=q('span',recipient);
+   const name=document.createElement('strong'),email=document.createElement('span'),vehicle=document.createElement('small');
+   name.textContent=q('strong',mailingContact).textContent;email.textContent=q('small',mailingContact).textContent;
+   vehicle.textContent=mailingContact.dataset.vehicle||'Veículo não informado';copy.replaceChildren(name,email,vehicle);
+   checkbox.dataset.email=email.textContent;checkbox.setAttribute('aria-label','Selecionar '+name.textContent);
+ }
+ const releaseDraftKey='logos-demo-release-draft-v1';
+ let releaseSaveTimer=null,releaseEdited=false;
+ const releaseSnapshot=()=>({
+   version:1,step:releaseStep,title:q('[name="title"]',release).value,
+   client:q('[data-release-client-label]',release).textContent==='Selecione o cliente'?'':q('[data-release-client-label]',release).textContent,
+   subject:emailFields[0].value,firstLine:emailFields[1].value,sender:emailFields[2].value,reply:emailFields[3].value,
+   template:releaseTemplate,templateData:releaseTemplateData,
+   recipients:qa('.demo-recipient input:checked',recipients).map(input=>input.dataset.email),
+   blocks:qa('.demo-release-block',q('[data-release-editor]',release)).map(row=>({...row.releaseBlock,type:row.dataset.releaseBlock,value:row.dataset.value??releaseBlockDefaults[row.dataset.releaseBlock]??''}))
+ });
+ updateReleaseReview=()=>{
+   const issues=releaseWorkflow.validationIssues(releaseSnapshot()),list=q('ul',readiness);
+   list.replaceChildren(...issues.map(message=>{const item=document.createElement('li');item.textContent=message;return item}));
+   readiness.hidden=issues.length===0;
+   qa('[data-action="release-send"],[data-action="release-schedule"]',release).forEach(button=>button.disabled=issues.length>0);
+   reviewTemplate.textContent=releaseTemplate||'Selecione um template';
+   qa('[data-email-subject-review],[data-release-title-review],[data-release-review-client]',release).forEach(field=>field.classList.toggle('is-placeholder',field.textContent==='A definir'));
+   qa('.demo-steps [data-step-indicator]',release).forEach((button,index)=>button.disabled=index>1&&!releaseTemplate);
+ };
+ const persistReleaseDraft=(manual=false)=>{
+   clearTimeout(releaseSaveTimer);
+   let saved=false;
+   try{saved=releaseWorkflow.writeDraft(localStorage,releaseDraftKey,releaseSnapshot())}catch{}
+   qa('[data-release-save-status]',release).forEach(note=>{
+     note.textContent=saved?(manual?'Rascunho salvo neste navegador.':'Salvo automaticamente neste navegador.'):'O rascunho permanece nesta página; o navegador não permitiu salvá-lo.';
+   });
+   return saved;
+ };
+ queueReleaseAutosave=()=>{
+   if(release.hidden)return;
+   releaseEdited=true;clearTimeout(releaseSaveTimer);
+   releaseSaveTimer=setTimeout(()=>persistReleaseDraft(),350);
+ };
+ const syncReleaseRecipients=()=>{
+   const count=qa('.demo-recipient input:checked',recipients).length;
+   qa('[data-recipients-summary],[data-release-recipient-summary]',release).forEach(label=>label.textContent=count===1?'1 contato selecionado':count?`${count} contatos selecionados`:'Selecionar contatos');
+   updateReleaseReview();
+ };
+ const resetReleaseWizard=()=>{
+   clearTimeout(releaseSaveTimer);releaseTemplate='';releaseTemplateData=null;releaseTemplateTab='all';releaseBlockChoice='';contentTemplate='';
+   q('[name="title"]',release).value='';
+   emailFields.forEach((input,index)=>input.value=index===2?releaseSenderDefaults.sender:index===3?releaseSenderDefaults.reply:'');
+   q('[data-release-editor]',release).innerHTML=initialReleaseBlocks;
+   q('[data-release-editor]',release).hidden=false;q('[data-release-preview]',release).hidden=true;
+   q('[data-action="release-add-block"]',release).hidden=false;q('.demo-block-count',release).hidden=false;
+   qa('[data-release-content-tab]',release).forEach(button=>button.classList.toggle('selected',button.dataset.releaseContentTab==='edit'));
+   q('[data-release-client-label]',release).textContent='Selecione o cliente';q('[data-release-review-client]',release).textContent='A definir';
+   q('b',q('[data-open="release-client"]',release)).textContent='Selecionar';
+   qa('[data-release-client]',release).forEach(button=>{button.classList.remove('selected');button.textContent=button.dataset.releaseClient+'　○'});
+   qa('.demo-recipient input',recipients).forEach(input=>{input.checked=false;input.closest('.demo-recipient').classList.remove('selected')});
+   qa('.demo-search input',recipients).forEach(input=>input.value='');
+   qa('[data-release-template]',release).forEach(card=>{card.classList.remove('selected');q('input[type="radio"]',card).checked=false});
+   q('[data-template-selected]',release).hidden=true;q('[data-release-template-name]',release).textContent='Release simples';
+   q('[data-release-step="2"] [data-action="release-next"]',release).disabled=true;
+   q('[data-release-step="2"] .demo-search input',release).value='';
+   qa('[data-release-template-tab]',release).forEach((button,index)=>button.classList.toggle('selected',index===0));
+   q('.demo-recipient input',recipients).dispatchEvent(new Event('change',{bubbles:true}));
+   draftBanner.hidden=true;filterReleaseTemplates();syncReleaseEmail();syncReleaseTitle();syncReleaseRecipients();syncReleaseContent();showReleaseStep(1);
+ };
+ const restoreReleaseDraft=()=>{
+   let draft=null;try{draft=releaseWorkflow.readDraft(localStorage,releaseDraftKey)}catch{}
+   if(!draft)return false;
+   clearTimeout(releaseSaveTimer);
+   q('[name="title"]',release).value=draft.title;
+   emailFields.forEach((input,index)=>input.value=[draft.subject,draft.firstLine,draft.sender,draft.reply][index]);
+   q('[data-release-client-label]',release).textContent=draft.client||'Selecione o cliente';
+   q('[data-release-review-client]',release).textContent=draft.client||'A definir';
+   q('b',q('[data-open="release-client"]',release)).textContent=draft.client?'Alterar':'Selecionar';
+   qa('[data-release-client]',release).forEach(button=>{const selected=button.dataset.releaseClient===draft.client;button.classList.toggle('selected',selected);button.textContent=button.dataset.releaseClient+(selected?'　✓':'　○')});
+   if(draft.templateData)window.dispatchEvent(new CustomEvent('logos-demo-template-saved',{detail:draft.templateData}));
+   if(draft.template)selectReleaseTemplate(draft.template);
+   renderCustomReleaseTemplate({blocks:draft.blocks});contentTemplate=draft.template;
+   qa('.demo-recipient input',recipients).forEach(input=>input.checked=draft.recipients.includes(input.dataset.email));
+   q('.demo-recipient input',recipients).dispatchEvent(new Event('change',{bubbles:true}));
+   syncReleaseEmail();syncReleaseTitle();syncReleaseRecipients();
+   showReleaseStep(draft.template?draft.step:Math.min(2,draft.step));draftBanner.hidden=false;
+   qa('[data-release-save-status]',release).forEach(note=>note.textContent='Rascunho recuperado deste navegador.');
+   return true;
+ };
+ const showReleaseOutcome=message=>{
+   persistReleaseDraft();q('[data-release-outcome-message]',release).textContent=message;
+   setPanel('release-outcome',true);q('button',outcome).focus();
+ };
+ release.addEventListener('input',event=>{
+   const editor=event.target.closest('.demo-release-inline-editor');
+   if(editor&&event.target.matches('textarea')){editor.previousElementSibling.dataset.value=event.target.value;syncReleaseContent()}
+   syncReleaseEmail();syncReleaseTitle();queueReleaseAutosave();
+ });
+ release.addEventListener('click',()=>setTimeout(()=>{updateReleaseReview();queueReleaseAutosave()},0));
+ release.addEventListener('keydown',event=>{
+   if(event.target.matches('.demo-release-block')&&['Enter',' '].includes(event.key)){event.preventDefault();event.target.click()}
+   const panel=event.target.closest('.demo-sheet-overlay:not([hidden]),.demo-modal-overlay:not([hidden])');
+   if(!panel)return;
+   if(event.key==='Escape'){event.preventDefault();setPanel(panel.dataset.panel,false);q('.demo-steps [aria-current="step"]',release)?.focus();return}
+   if(event.key!=='Tab')return;
+   const controls=qa('button,input,textarea',panel).filter(control=>!control.disabled),first=controls[0],last=controls.at(-1);
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+ });
+ window.addEventListener('pagehide',()=>{if(releaseEdited)persistReleaseDraft()});
  let calendarYear=2026,calendarMonth=10,calendarTarget=null;
  const renderCalendar=()=>{
    const title=q('[data-calendar-title]'),days=q('[data-calendar-days]');
@@ -3923,6 +4308,35 @@ vehicleToggle?.addEventListener('click', () => {
  };
  sim.addEventListener('click',e=>{
    const action=e.target.closest('[data-action]')?.dataset.action;
+   const stepIndicator=e.target.closest('[data-step-indicator]');
+   if(stepIndicator){
+     const step=Number(stepIndicator.dataset.stepIndicator);
+     if(step>=3&&!releaseTemplate)return;
+     if(step>=3&&contentTemplate!==releaseTemplate){renderCustomReleaseTemplate(releaseTemplateData||releaseTemplateContent(releaseTemplate));contentTemplate=releaseTemplate;}
+     showReleaseStep(step);return;
+   }
+   if(action==='release-draft'){persistReleaseDraft(true);return}
+   if(action==='release-reset'){try{localStorage.removeItem(releaseDraftKey)}catch{}resetReleaseWizard();return}
+   if(action==='release-test-submit'){
+     testResult.hidden=false;
+     testResult.textContent=releaseWorkflow.isEmail(testInput.value)?`Teste conferido para ${testInput.value.trim()}. Nenhum e-mail foi enviado.`:'Informe um e-mail de teste válido.';
+     if(!releaseWorkflow.isEmail(testInput.value))testInput.focus();return;
+   }
+   if(action==='release-send'){
+     if(releaseWorkflow.validationIssues(releaseSnapshot()).length)return;
+     showReleaseOutcome('Os dados do release foram conferidos e o rascunho foi preservado.');return;
+   }
+   if(action==='release-schedule'){
+     if(releaseWorkflow.validationIssues(releaseSnapshot()).length)return;
+     const date=q('[data-release-schedule-date]',release),now=new Date();
+     date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
+     q('[data-release-schedule-error]',release).hidden=true;setPanel('release-schedule',true);date.focus();return;
+   }
+   if(action==='release-schedule-confirm'){
+     const date=new Date(q('[data-release-schedule-date]',release).value),error=q('[data-release-schedule-error]',release);
+     if(!Number.isFinite(date.getTime())||date<=new Date()){error.hidden=false;error.textContent='Escolha uma data e um horário futuros.';return}
+     setPanel('release-schedule',false);showReleaseOutcome(`Simulação de agendamento para ${date.toLocaleString('pt-BR')}. O rascunho foi preservado.`);return;
+   }
    if(action==='release-next'){releaseNext();return;}
    if(action==='release-back'){releaseBack();return;}
    if(/^release-step-[134]$/.test(action||'')){showReleaseStep(Number(action.at(-1)));return;}
@@ -4009,12 +4423,7 @@ vehicleToggle?.addEventListener('click', () => {
      qa('[data-release-client]',release).forEach(option=>{const selected=option===client;option.classList.toggle('selected',selected);option.textContent=option.dataset.releaseClient+(selected?'　✓':'　○')});
      const review=q('[data-release-review-client]',release);
      if(review)review.textContent=client.dataset.releaseClient;
-     const empty=q('[data-recipient-empty]',recipients),list=q('[data-recipient-list]',recipients);
-     if(empty)empty.hidden=true;if(list)list.hidden=false;
-     const controls=q('[data-recipient-controls]',recipients),mailing=q('[data-recipient-mailing]',recipients),result=q('[data-recipient-count]',recipients),done=q('[data-action="recipient-done"]',recipients);
-     if(controls)controls.hidden=false;if(mailing)mailing.hidden=true;
-     if(result)result.textContent='Exibindo 1–1 de 1 jornalistas encontrados';if(done)done.textContent='CONCLUIR (0)';
-     const recipientCheckbox=q('.demo-recipient input',recipients);if(recipientCheckbox){recipientCheckbox.checked=false;recipientCheckbox.closest('.demo-recipient')?.classList.remove('selected')}
+     syncReleaseRecipients();queueReleaseAutosave();
      setPanel('release-client',false);return;
    }
    const template=e.target.closest('[data-release-template]');
@@ -4044,43 +4453,10 @@ vehicleToggle?.addEventListener('click', () => {
      return;
    }
    if(e.target.closest('[data-action="recipient-done"]')){
-     const selected=!!q('.demo-recipient input',recipients)?.checked;
-     const label=q('[data-recipients-summary]',release),review=q('[data-release-recipient-summary]',release);
-     if(label)label.textContent=selected?'1 contato selecionado':'Selecionar contatos';
-     if(review)review.textContent=selected?'1 contato selecionado':'Selecionar contatos';
-     q('.app-back-btn')?.click();return;
+     syncReleaseRecipients();q('.app-back-btn')?.click();queueReleaseAutosave();return;
    }
    if(e.target.closest('[data-release-new]')){
-     releaseTemplate='';releaseTemplateData=null;releaseTemplateTab='all';releaseBlockChoice='';contentTemplate='';
-     const wizard=q('.demo-release-wizard');
-     qa('[data-release-step="1"] input',wizard).forEach(input=>input.value='');
-     qa('[data-release-step="4"] label input',wizard).forEach((input,index)=>{input.value=index===2?'logos':index===3?'logos1@gmail.com':''});
-     const editor=q('[data-release-editor]',wizard);if(editor)editor.innerHTML=initialReleaseBlocks;
-     const title=q('[data-release-preview-title]',wizard);if(title)title.textContent='Título da matéria';
-     const lead=q('[data-release-preview-lead]',wizard);if(lead)lead.textContent='Uma apresentação breve da matéria.';
-     const body=q('[data-release-preview-body]',wizard);if(body)body.textContent='Escreva aqui o conteúdo da matéria.';
-     const reviewTitle=q('[data-release-review-title]',wizard);if(reviewTitle)reviewTitle.textContent='Título da matéria';
-     const reviewLead=q('[data-release-review-lead]',wizard);if(reviewLead)reviewLead.textContent='Uma apresentação breve da matéria.';
-     const reviewBody=q('[data-release-review-body]',wizard);if(reviewBody)reviewBody.textContent='Escreva aqui o conteúdo da matéria.';
-     const contactPreview=q('.demo-release-preview-card hr',wizard)?.nextElementSibling?.querySelector('p');if(contactPreview){contactPreview.innerHTML='Contato de imprensa<br>Nome, telefone e e-mail da assessoria.';contactPreview.style.whiteSpace=''}
-     const contactReview=qa('[data-release-step="5"] .demo-content-preview p',wizard).at(-1);if(contactReview){contactReview.innerHTML='Contato de imprensa<br>Nome, telefone e e-mail da assessoria.';contactReview.style.whiteSpace=''}
-     syncReleaseEmail();syncReleaseTitle();
-     const client=q('[data-release-client-label]',wizard);if(client)client.textContent='Selecione o cliente';
-     const clientRow=q('[data-open="release-client"]',wizard),clientAction=q('b',clientRow);if(clientAction)clientAction.textContent='Selecionar';
-     qa('[data-release-client]',wizard).forEach(option=>{option.classList.remove('selected');option.textContent=option.dataset.releaseClient+'　○'});
-     const recipientLabel=q('[data-recipients-summary]',wizard);if(recipientLabel)recipientLabel.textContent='Selecionar contatos';
-     const recipientReview=q('[data-release-recipient-summary]',wizard);if(recipientReview)recipientReview.textContent='Selecionar contatos';
-     const empty=q('[data-recipient-empty]',recipients),list=q('[data-recipient-list]',recipients);if(empty)empty.hidden=true;if(list)list.hidden=false;
-     const recipientCheckbox=q('.demo-recipient input',recipients);if(recipientCheckbox)recipientCheckbox.checked=false;
-     const controls=q('[data-recipient-controls]',recipients),mailing=q('[data-recipient-mailing]',recipients),result=q('[data-recipient-count]',recipients),done=q('[data-action="recipient-done"]',recipients);
-     if(controls)controls.hidden=false;if(mailing)mailing.hidden=true;if(result)result.textContent='Exibindo 1–1 de 1 jornalistas encontrados';if(done)done.textContent='CONCLUIR (0)';
-     qa('[data-release-template]',wizard).forEach(card=>{card.classList.remove('selected');const radio=q('input[type="radio"]',card);if(radio)radio.checked=false});
-     const notice=q('[data-template-selected]',wizard);if(notice)notice.hidden=true;
-     const next=q('[data-release-step="2"] [data-action="release-next"]',wizard);if(next)next.disabled=true;
-     const search=q('[data-release-step="2"] .demo-search input',wizard);if(search)search.value='';
-     qa('[data-release-template-tab]',wizard).forEach((tab,index)=>tab.classList.toggle('selected',index===0));
-     const reviewClient=q('[data-release-review-client]',wizard);if(reviewClient)reviewClient.textContent='A definir';
-     filterReleaseTemplates();syncReleaseContent();showReleaseStep(1);return;
+     if(!restoreReleaseDraft())resetReleaseWizard();return;
    }
    const reportClient=e.target.closest('[data-report-client]');
    if(reportClient){const form=q('.demo-report-form'),label=q('[data-report-client-label]',form);if(label)label.textContent=reportClient.dataset.reportClient;const clientRow=q('[data-open="report-client"]',form),clientAction=q('b',clientRow);if(clientAction)clientAction.textContent='Alterar';qa('[data-report-client]',form).forEach(option=>{const selected=option===reportClient;option.classList.toggle('selected',selected);option.textContent=option.dataset.reportClient+(selected?'　✓':'　○')});setPanel('report-client',false);return}
@@ -4301,14 +4677,9 @@ vehicleToggle?.addEventListener('click', () => {
    const controls=q('[data-recipient-controls]',recipients),mailing=q('[data-recipient-mailing]',recipients),result=q('[data-recipient-count]',recipients);
    if(controls)controls.hidden=count>0;if(mailing)mailing.hidden=count===0;
    if(result)result.textContent=count?'Exibindo 1–1 de 1 jornalistas selecionados':'Exibindo 1–1 de 1 jornalistas encontrados';
+   syncReleaseRecipients();if(releaseEdited)persistReleaseDraft();
  }));
- qa('.demo-step[data-release-step="4"] input').forEach(input=>input.addEventListener('input',()=>{
-   const subject=q('[data-email-subject]');const first=q('[data-email-preview]');
-   const fields=qa('.demo-step[data-release-step="4"] input');
-   if(subject)subject.textContent=fields[0]?.value||'Assunto do e-mail';
-   if(first)first.textContent=fields[1]?.value||'A primeira linha aparecerá aqui';
- }));
- showReleaseStep(1);
+ if(!restoreReleaseDraft()){syncReleaseContent();showReleaseStep(1)}
 })();
 
 

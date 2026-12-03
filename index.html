@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="Logo-claro.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" href="Logo-escuro.png" media="(prefers-color-scheme: dark)">
+  <script src="release-workflow.js" defer></script>
   <script src="script.js" defer></script>
   <script src="https://kit.fontawesome.com/3ab5908453.js" crossorigin="anonymous"></script>
 </head>
@@ -407,7 +408,7 @@
                     <span
                         class="app-avatar"
                         aria-label="Usuário da demonstração"
-                    >L</span>
+                    >A</span>
 
                 </div>
 
@@ -823,7 +824,7 @@
     <h4 class="app-more-group-title">Equipe</h4>
     <div class="app-more-list app-more-list-group">
 
-        <!-- Funcionários -->
+        <!-- Colaboradores -->
         <button
             type="button"
             class="app-more-card"
@@ -834,7 +835,7 @@
             </span>
 
             <span class="app-more-info">
-                <strong>Funcionários</strong>
+                <strong>Colaboradores</strong>
                 <small>Pessoas e permissões</small>
             </span>
 
@@ -853,7 +854,7 @@
 
             <span class="app-more-info">
                 <strong>Convites</strong>
-                <small>Acessos para novos funcionários</small>
+                <small>Acessos para novos colaboradores</small>
             </span>
 
             <i class="fa-solid fa-arrow-right app-more-arrow" aria-hidden="true"></i>
@@ -2310,23 +2311,107 @@
 <section class="app-clipping-import" data-view="importar-clippings" hidden><h4>1. Escolha o arquivo</h4><p>O CSV pode conter vários clientes. Associe a coluna Cliente antes de abrir a prévia. Cada linha usa o ano identificado no CSV. O ano padrão abaixo vale somente quando ele não informar um.</p><label class="app-import-year">ANO PADRÃO DO ARQUIVO<input value="2026" inputmode="numeric"></label><label class="app-clipping-import-file"><span class="app-import-file-icon">▤</span><strong data-import-file-name>Nenhum CSV selecionado</strong><small>Até 5 MB e 1.000 registros. Você poderá conferir as linhas antes de importar.</small><input type="file" accept=".csv,text/csv" hidden><b>ESCOLHER CSV</b></label><small class="app-import-preview-status" data-import-preview-status hidden></small><div class="app-clipping-import-footer"><button type="button" data-import-preview disabled>VER PRÉVIA</button></div></section>
 <!-- Mailing -->
 <section class="app-mailing-list" data-view="mailing" hidden>
-  <div class="app-mailing-toolbar"><div class="app-mailing-search"><input type="search" placeholder="Buscar nome ou e-mail..." aria-label="Buscar jornalista"><button aria-label="Pesquisar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button></div><button class="app-mailing-filter-open" aria-label="Filtros"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button></div>
-  <div class="app-mailing-list-heading"><span>1 contato</span><div><button data-action="mailing-export" aria-label="Exportar contatos">⇩</button><button data-action="mailing-import" aria-label="Importar contatos">⇧</button><button data-screen="novo-contato">＋ CONTATO</button></div></div>
-  <button class="app-mailing-select-trigger">☑ SELECIONAR CONTATOS</button>
-  <div class="app-mailing-selection-bar" hidden><span><strong>0 de 100 selecionado(s)</strong><small>Escolha os contatos que deseja excluir.</small></span><button>TODOS</button><button>▤</button><button class="app-mailing-selection-close">×</button></div>
-  <div class="app-mailing-contact-list"><button class="app-mailing-contact-card" data-screen="detalhes-contato"><span class="app-mailing-avatar">A</span><span><strong>Ademilson</strong><small>ademilson@example.com</small><em>Editor · Itajubá · São Paulo · LOGOS</em></span><i>›</i><span class="app-mailing-checkbox">□</span></button></div>
-  <div class="app-mailing-filter-backdrop" hidden><section class="app-mailing-filter-panel"><header><div><h4>FILTROS</h4><p>Modifique os contatos exibidos</p></div><button class="app-mailing-filter-close">×</button></header><div class="app-mailing-filter-body"><label>STATUS</label><div class="app-mailing-status-options"><button class="selected">Ativos</button><button>Inativos</button><button>Todos</button></div><label>ESTADO<input placeholder="Ex.: São Paulo"></label><label>CIDADE<input placeholder="Ex.: Campinas"></label><label>CARGO<input placeholder="Ex.: Repórter"></label><label>VEÍCULO<input placeholder="Buscar veículo pelo nome"></label></div><footer><button class="app-mailing-filter-clear">LIMPAR</button><button class="app-mailing-filter-apply">APLICAR</button></footer></section></div>
+  <div class="app-mailing-toolbar">
+    <div class="app-mailing-search">
+      <input type="search" placeholder="Buscar contatos, e-mail..." aria-label="Buscar contatos por nome ou e-mail">
+      <button type="button" aria-label="Pesquisar contatos"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+    </div>
+    <button type="button" class="app-mailing-filter-open" aria-label="Filtrar contatos" aria-expanded="false" aria-controls="app-mailing-filter-dialog"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+  </div>
+  <div class="app-mailing-list-heading">
+    <span role="status">1 contato</span>
+    <div>
+      <button type="button" data-action="mailing-export" aria-label="Exportar contatos" title="Exportar contatos"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+      <button type="button" data-action="mailing-import" aria-label="Importar contatos" title="Importar contatos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18H5a4 4 0 0 1-.8-7.9 7 7 0 0 1 13.6-1.4A4.7 4.7 0 0 1 19 18h-2M12 21V10m-4 4 4-4 4 4"/></svg></button>
+      <button type="button" class="app-mailing-add" data-screen="novo-contato"><i class="fa-solid fa-plus" aria-hidden="true"></i> CONTATO</button>
+    </div>
+  </div>
+  <button type="button" class="app-mailing-select-trigger"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> SELECIONAR CONTATOS</button>
+  <div class="app-mailing-selection-bar" hidden><span><strong role="status">0 de 1 selecionados</strong><small>Escolha os contatos que deseja excluir.</small></span><button type="button" class="app-mailing-select-all" aria-label="Selecionar todos os contatos exibidos">TODOS</button><button type="button" aria-label="Excluir contatos selecionados">▤</button><button type="button" class="app-mailing-selection-close" aria-label="Cancelar seleção">×</button></div>
+  <div class="app-mailing-contact-list">
+    <button type="button" class="app-mailing-contact-card" data-screen="detalhes-contato" data-job="Editor" data-city="Itajubá" data-state="São Paulo" data-vehicle="LOGOS" aria-label="Abrir contato Ademilson">
+      <span class="app-mailing-avatar" aria-hidden="true">A</span>
+      <span class="app-mailing-contact-info"><strong>Ademilson</strong><small>ademilson@example.com</small><em>Editor · Itajubá · São Paulo · LOGOS</em></span>
+      <span class="app-mailing-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      <span class="app-mailing-checkbox" aria-hidden="true" hidden><i class="fa-solid fa-check"></i></span>
+    </button>
+  </div>
+  <p class="app-mailing-empty" role="status" hidden>Nenhum contato encontrado. Tente outra busca ou ajuste os filtros.</p>
+  <div class="app-mailing-filter-backdrop" hidden>
+    <section class="app-mailing-filter-panel" id="app-mailing-filter-dialog" role="dialog" aria-modal="true" aria-labelledby="app-mailing-filter-title" aria-describedby="app-mailing-filter-description">
+      <header>
+        <div>
+          <h4 id="app-mailing-filter-title">FILTROS</h4>
+          <p id="app-mailing-filter-description">Modifique os contatos exibidos</p>
+        </div>
+        <button type="button" class="app-mailing-filter-close" aria-label="Fechar filtros"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </header>
+      <div class="app-mailing-filter-body">
+        <div class="app-mailing-status-group">
+          <span id="app-mailing-status-label">STATUS</span>
+          <div class="app-mailing-status-options" role="group" aria-labelledby="app-mailing-status-label">
+            <button type="button" class="selected" data-status="active" aria-pressed="true">Ativos</button>
+            <button type="button" data-status="inactive" aria-pressed="false">Inativos</button>
+            <button type="button" data-status="all" aria-pressed="false">Todos</button>
+          </div>
+        </div>
+        <label>ESTADO<input name="state" placeholder="Ex.: São Paulo"></label>
+        <label>CIDADE<input name="city" placeholder="Ex.: Campinas"></label>
+        <label>CARGO<input name="job" placeholder="Ex.: Repórter"></label>
+        <label class="app-mailing-vehicle-filter">VEÍCULO<input name="vehicle" placeholder="Buscar veículo pelo nome"></label>
+      </div>
+      <footer>
+        <button type="button" class="app-mailing-filter-clear">LIMPAR</button>
+        <button type="button" class="app-mailing-filter-apply">APLICAR</button>
+      </footer>
+    </section>
+  </div>
 </section>
 <div class="app-mailing-export-modal" hidden><section><span>✓</span><h3>Exportação concluída</h3><p>Arquivo gerado: mailing-2026-11-21-134255.csv</p><p>1 contato(s) exportado(s) da assessoria.<br>O arquivo contém todos os contatos disponíveis.</p><button data-action="mailing-export-close">ENTENDI</button></section></div>
 <section class="app-contact-details" data-view="detalhes-contato" hidden>
-  <div class="app-contact-detail-actions"><button data-screen="editar-contato">✎ Editar</button><button class="app-contact-delete">▤ Excluir</button></div>
-  <article class="app-contact-profile"><span>A</span><div><h4>Ademilson</h4><p>ademilson@example.com</p><strong>ATIVO</strong></div></article>
-  <h5>INFORMAÇÕES</h5>
-  <article><small>E-MAIL</small><strong>ademilson@example.com</strong><button>✉</button></article>
-  <article><small>TELEFONE</small><strong>Não informado</strong></article>
-  <article><small>CARGO</small><strong>Editor</strong></article>
-  <article><small>LOCALIZAÇÃO</small><strong>Itajubá - São Paulo</strong></article>
-  <article><small>VEÍCULO</small><strong>LOGOS</strong></article>
+  <div class="app-contact-detail-actions">
+    <button type="button" data-screen="editar-contato"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> EDITAR</button>
+    <button type="button" class="app-contact-delete"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> EXCLUIR</button>
+  </div>
+  <article class="app-contact-profile">
+    <span class="app-contact-profile-avatar" aria-hidden="true">A</span>
+    <div><small>CONTATO DO MAILING</small><h4>Ademilson</h4><strong class="app-contact-active">Ativo</strong></div>
+  </article>
+  <article class="app-contact-info-card" aria-labelledby="app-contact-info-title">
+    <h4 id="app-contact-info-title">Contato</h4>
+    <div class="app-contact-field-row">
+      <span class="app-contact-field-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+      <div class="app-contact-field-copy"><small>E-mail</small><strong data-contact-field="email">ademilson@example.com</strong></div>
+      <a class="app-contact-field-action" data-contact-email href="mailto:ademilson@example.com" aria-label="Enviar e-mail para Ademilson"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+    </div>
+    <div class="app-contact-field-row">
+      <span class="app-contact-field-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+      <div class="app-contact-field-copy"><small>Telefone</small><strong data-contact-field="phone">Não informado</strong></div>
+    </div>
+  </article>
+  <article class="app-contact-info-card" aria-labelledby="app-contact-professional-title">
+    <h4 id="app-contact-professional-title">Perfil profissional</h4>
+    <div class="app-contact-field-row">
+      <span class="app-contact-field-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+      <div class="app-contact-field-copy"><small>Cargo</small><strong data-contact-field="job">Editor</strong></div>
+    </div>
+    <div class="app-contact-field-row">
+      <span class="app-contact-field-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+      <div class="app-contact-field-copy"><small>Localização</small><strong data-contact-field="location">Itajubá - São Paulo</strong></div>
+    </div>
+    <div class="app-contact-field-row">
+      <span class="app-contact-field-icon"><i class="fa-regular fa-building" aria-hidden="true"></i></span>
+      <div class="app-contact-field-copy"><small>Veículo</small><strong class="app-contact-vehicle-value" data-contact-field="vehicle">LOGOS</strong></div>
+      <button type="button" class="app-contact-field-action" data-screen="detalhes-veiculo" data-contact-vehicle aria-label="Abrir veículo LOGOS"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </article>
+  <section class="app-contact-releases" aria-labelledby="app-contact-releases-title">
+    <header>
+      <div><h4 id="app-contact-releases-title">Releases vinculados</h4><p>Releases que incluem este contato entre os destinatários.</p></div>
+      <span class="app-contact-release-count" data-contact-release-count aria-label="1 release vinculado">1</span>
+    </header>
+    <div class="app-contact-release-list" data-contact-releases></div>
+  </section>
 </section>
 <section class="app-contact-form" data-view="novo-contato" hidden>
   <article class="app-contact-form-heading"><h4>CADASTRAR CONTATO</h4><p>Adicione um novo contato ao mailing da assessoria. Nome e telefone OU e-mail são obrigatórios.</p></article>
@@ -2534,52 +2619,56 @@
 </section>
 
 <section class="demo-page demo-employees" data-view="funcionarios" hidden>
+  <div class="app-team-tabs" role="group" aria-label="Tipo de integrante da equipe">
+    <button type="button" class="selected" data-team-tab="colaborador" aria-pressed="true">COLABORADORES</button>
+    <button type="button" data-team-tab="socio" aria-pressed="false">SÓCIO</button>
+  </div>
   <div class="demo-search-row">
-    <div class="demo-search"><input placeholder="Buscar funcionários...">
-      <button>
+    <div class="demo-search"><input type="search" placeholder="Buscar nome, e-mail..." aria-label="Buscar integrantes da equipe por nome ou e-mail">
+      <button type="button" aria-label="Pesquisar integrantes da equipe">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
       </button>
     </div>
 
-    <button class="demo-filter-open" data-open="employee-filter">
+    <button type="button" class="demo-filter-open" data-team-filter-open aria-label="Filtrar integrantes da equipe" aria-haspopup="dialog" aria-expanded="false" aria-controls="app-team-filter-dialog">
       <i class="fa-solid fa-sliders" aria-hidden="true"></i>
     </button>
   </div>
 
   <div class="demo-list-heading">
-    <span>0 funcionários</span>
-    <button class="demo-primary" data-screen="convites">✉ CONVITES</button>
+    <span data-team-count role="status">0 colaboradores</span>
+    <button type="button" class="demo-primary" data-screen="convites"><i class="fa-regular fa-envelope" aria-hidden="true"></i> CONVITES</button>
   </div>
 
-  <div class="demo-empty">
-    <strong>Nenhum funcionário encontrado</strong>
+  <div class="app-team-list" data-team-list hidden></div>
+  <div class="demo-empty" data-team-empty role="status">
+    <strong>Nenhum colaborador encontrado</strong>
     <p>Tente alterar a busca ou os filtros.</p>
   </div>
 
-  <div class="demo-sheet-overlay" data-panel="employee-filter" hidden><section class="demo-sheet">
+  <div class="demo-sheet-overlay" data-team-filter hidden><section class="demo-sheet" id="app-team-filter-dialog" role="dialog" aria-modal="true" aria-labelledby="app-team-filter-title">
     <header>
       <div>
-        <h3>FILTROS</h3>
-        <p>Refine os funcionários exibidos</p>
+        <h3 id="app-team-filter-title">FILTROS</h3>
+        <p>Refine os integrantes exibidos</p>
       </div>
 
-      <button data-close="employee-filter">×</button>
+      <button type="button" data-team-filter-close aria-label="Fechar filtros">×</button>
     </header>
 
     <div class="demo-sheet-body">
-      <strong>STATUS</strong>
-      <div class="demo-pills">
-        <button>Ativos</button>
-        <button>Inativos</button>
-        <button class="selected">Todos</button>
+      <strong id="app-team-status-label">STATUS</strong>
+      <div class="demo-pills" role="group" aria-labelledby="app-team-status-label">
+        <button type="button" data-team-status="active" aria-pressed="false">Ativos</button>
+        <button type="button" data-team-status="inactive" aria-pressed="false">Inativos</button>
+        <button type="button" class="selected" data-team-status="all" aria-pressed="true">Todos</button>
       </div>
     </div>
 
     <footer>
-      <button data-close="employee-filter">LIMPAR</button>
-      <button data-close="employee-filter">APLICAR</button>
-    </footer
-    ></section>
+      <button type="button" data-team-filter-clear>LIMPAR</button>
+      <button type="button" data-team-filter-apply>APLICAR</button>
+    </footer></section>
   </div>
 </section>
 
@@ -2591,12 +2680,12 @@
   
   <article class="demo-card">
     <strong>♧　Convide alguém para a equipe</strong>
-    <p>Gere um código para um funcionário se cadastrar. Ele é válido por 7 dias e pode ser usado uma vez.</p>
+    <p>Gere um código para um colaborador se cadastrar. Ele é válido por 7 dias e pode ser usado uma vez.</p>
   </article>
   
   <article class="demo-card demo-invite-ready">
     <h3>✓　Convite pronto</h3>
-    <p>Compartilhe este código com o funcionário:</p>
+    <p>Compartilhe este código com o colaborador:</p>
     <strong>LOGOS-V2FE-86RB　▢</strong>
     <small>Válido até 28/11/2026 às 18:00</small>
   </article>
@@ -2627,7 +2716,7 @@
 
     <div class="app-preferences-account">
     <button type="button" class="app-preferences-profile" aria-label="Perfil de Lucas">
-        <span class="app-preferences-avatar" aria-hidden="true">L</span>
+        <span class="app-preferences-avatar" aria-hidden="true">A</span>
         <div class="app-preferences-copy">
             <strong>Lucas</strong>
             <small>aulaonlinemp3@gmail.com</small>
@@ -2635,9 +2724,9 @@
         </div>
         <i class="fa-solid fa-chevron-right app-preferences-chevron" aria-hidden="true"></i>
     </button>
-    <button type="button" class="app-preferences-row app-preferences-account-row">
+    <button type="button" class="app-preferences-row app-preferences-account-row" data-screen="minha-assessoria">
         <span class="app-preferences-icon" aria-hidden="true"><i class="fa-regular fa-building"></i></span>
-        <span class="app-preferences-copy"><strong>Minha assessoria</strong><small>Assessoria</small></span>
+        <span class="app-preferences-copy"><strong>Minha assessoria</strong><small data-agency-name>Assessoria</small></span>
         <i class="fa-solid fa-chevron-right app-preferences-chevron" aria-hidden="true"></i>
     </button>
     <button type="button" class="app-preferences-row app-preferences-account-row">
@@ -2697,6 +2786,51 @@
                aria-hidden="true"></i>
         </button>
     </section>
+</section>
+
+<section class="app-contact-details app-agency-details" data-view="minha-assessoria" hidden>
+    <article class="app-agency-profile">
+        <span class="app-agency-profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="12" height="20" rx="1"/><path d="M15 9h6v13H3M7 6h1m3 0h1M7 10h1m3 0h1M7 14h1m3 0h1M7 18h1m3 0h1M18 13h.01M18 17h.01M18 20h.01"/></svg></span>
+        <div><small>SUA ASSESSORIA</small><h2 data-agency-value="name">Assessoria</h2></div>
+    </article>
+    <button type="button" class="app-agency-edit-open" data-agency-edit-open aria-haspopup="dialog" aria-expanded="false" aria-controls="app-agency-editor-dialog"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> EDITAR ASSESSORIA</button>
+    <article class="app-contact-info-card app-agency-data" aria-labelledby="app-agency-data-title">
+        <h4 id="app-agency-data-title">Dados da assessoria</h4>
+        <div class="app-contact-field-row">
+            <span class="app-contact-field-icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span>
+            <div class="app-contact-field-copy"><small>CNPJ</small><strong data-agency-value="cnpj">12.EM5.E6K/0001-87</strong></div>
+        </div>
+        <div class="app-contact-field-row">
+            <span class="app-contact-field-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>
+            <div class="app-contact-field-copy"><small>No LOGOS desde</small><strong><time datetime="2026-11-30">30/11/2026</time></strong></div>
+        </div>
+    </article>
+    <article class="app-contact-info-card app-agency-contact" aria-labelledby="app-agency-contact-title">
+        <h4 id="app-agency-contact-title">Contato</h4>
+        <div class="app-contact-field-row">
+            <span class="app-contact-field-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+            <div class="app-contact-field-copy"><small>E-mail da assessoria</small><strong data-agency-value="email">assessoriacontato@gmail.com</strong></div>
+            <a class="app-contact-field-action" data-agency-email href="mailto:assessoriacontato@gmail.com" aria-label="Enviar e-mail para a assessoria"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+        </div>
+        <div class="app-contact-field-row">
+            <span class="app-contact-field-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+            <div class="app-contact-field-copy"><small>Telefone</small><strong data-agency-value="phone">11961180594</strong></div>
+            <a class="app-contact-field-action" data-agency-whatsapp href="https://wa.me/5511961180594" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp da assessoria"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+        </div>
+    </article>
+    <p class="app-agency-save-feedback" data-agency-save-feedback role="status" hidden></p>
+    <div class="demo-modal-overlay" data-agency-editor hidden>
+        <section class="demo-modal app-agency-editor-dialog" id="app-agency-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="app-agency-editor-title">
+            <header><h3 id="app-agency-editor-title">Editar assessoria</h3><button type="button" data-agency-edit-close aria-label="Fechar edição"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></header>
+            <form data-agency-form>
+                <label>NOME DA ASSESSORIA *<input name="name" required maxlength="120" autocomplete="organization" value="Assessoria"></label>
+                <label>CNPJ<input name="cnpj" maxlength="18" value="12.EM5.E6K/0001-87"></label>
+                <label>E-MAIL DA ASSESSORIA<input name="email" type="email" autocomplete="email" value="assessoriacontato@gmail.com"></label>
+                <label>TELEFONE<input name="phone" type="tel" autocomplete="tel" value="11961180594"></label>
+                <footer><button type="button" data-agency-edit-close>CANCELAR</button><button type="submit">SALVAR</button></footer>
+            </form>
+        </section>
+    </div>
 </section>
 
 <section class="app-nav-preferences" data-view="barra-navegacao" hidden>
@@ -3111,39 +3245,71 @@ moderna e coerente com a proposta do LOGOS.</p>
         <p>Conheça o LOGOS e descubra como centralizar sua operação.</p>
       </div>
 
-      <a class="btn light" href="#" id="open-form">Solicitar demonstração →</a>
+      <a class="btn light" href="#form-modal" id="open-form" aria-haspopup="dialog" aria-expanded="false" aria-controls="form-modal">Central de Suporte →</a>
       </section>
 
-    <div id="form-modal" class="form-modal" role="dialog" aria-modal="true" aria-labelledby="form-title">
-      <div class="form-container">
+    <div id="form-modal" class="form-modal support-modal" hidden>
+      <div class="form-container" role="dialog" aria-modal="true" aria-labelledby="form-title" aria-describedby="support-description">
 
         <div class="form-header">
-          <h3 id="form-title">Solicitar Demonstração</h3>
-          <button class="close-form" aria-label="Fechar formulário">&times;</button>
+          <div>
+            <h3 id="form-title">Central de Suporte</h3>
+            <p id="support-description">Nossa equipe está preparada para ajudar você. Envie sua solicitação abaixo.</p>
+          </div>
+          <button type="button" class="close-form" aria-label="Fechar formulário">&times;</button>
         </div>
 
-        <form class="demo-form">
+        <form class="demo-form support-form" novalidate>
           <div class="form-group">
-            <label for="name">Nome completo</label>
-            <input type="text" id="name" name="name" required>
+            <label for="support-name">Nome completo <span aria-hidden="true">*</span></label>
+            <input type="text" id="support-name" name="name" placeholder="Digite seu nome" autocomplete="name" required>
           </div>
 
           <div class="form-group">
-            <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" required>
+            <label for="support-email">E-mail <span aria-hidden="true">*</span></label>
+            <input type="email" id="support-email" name="email" placeholder="exemplo@empresa.com.br" autocomplete="email" required>
           </div>
 
           <div class="form-group">
-            <label for="cnpj">CNPJ</label>
-            <input type="text" id="cnpj" name="cnpj" inputmode="numeric" autocomplete="organization" required>
+            <label for="support-category">Categoria do atendimento <span aria-hidden="true">*</span></label>
+            <div class="support-select-field">
+              <select id="support-category" name="category" required>
+                <option value="" disabled selected>Selecione uma categoria</option>
+                <option value="duvida">Dúvida sobre a plataforma</option>
+                <option value="problema-tecnico">Problema técnico</option>
+                <option value="acesso-conta">Acesso e conta</option>
+                <option value="planos-pagamentos">Planos e pagamentos</option>
+                <option value="sugestao">Sugestão ou feedback</option>
+                <option value="outros">Outros</option>
+              </select>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="phone">Telefone</label>
-            <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(Opcional)">
+            <label for="support-subject">Assunto <span aria-hidden="true">*</span></label>
+            <input type="text" id="support-subject" name="subject" placeholder="Resuma sua solicitação" required>
           </div>
 
-          <button type="submit" class="btn primary">Enviar Solicitação</button>
+          <div class="form-group">
+            <label for="support-message">Descrição <span aria-hidden="true">*</span></label>
+            <textarea id="support-message" name="message" placeholder="Descreva detalhadamente como podemos ajudar..." required></textarea>
+          </div>
+
+          <div class="form-group support-attachments">
+            <span id="support-attachments-label" class="support-field-label">Anexos (opcional)</span>
+            <label class="support-upload-zone" for="support-attachments">
+              <input type="file" id="support-attachments" name="attachments" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" multiple aria-labelledby="support-attachments-label support-attachments-action" aria-describedby="support-attachments-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17H5a4 4 0 0 1-.8-7.9A7 7 0 0 1 17.8 8a4.5 4.5 0 0 1 1.2 9h-2M12 21V11m-4 4 4-4 4 4"/></svg>
+              <span id="support-attachments-action">Anexar arquivo ou captura de tela</span>
+              <small id="support-attachments-hint">PNG, JPG ou PDF</small>
+            </label>
+            <p class="form-error" data-support-file-error role="alert" hidden></p>
+            <ul class="support-attachment-list" data-support-files aria-label="Anexos selecionados" hidden></ul>
+          </div>
+
+          <button type="submit" class="btn primary support-submit">Enviar solicitação</button>
+          <p class="form-status" data-support-status role="status" hidden></p>
         </form>
 
       </div>

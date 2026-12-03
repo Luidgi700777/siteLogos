@@ -13232,16 +13232,16 @@ footer .social a:hover {
     .app-simulator { padding: 8px; }
 }
 
-/* Visual da lista de releases, mantendo a proporção comum do simulador. */
+/* Cabeçalhos dos módulos na proporção comum do simulador. */
 .app-simulator .app-releases-settings-icon { display: none; }
 
-.app-simulator > .app-screen.app-screen-releases {
+.app-simulator > .app-screen:is(.app-screen-releases, .app-screen-mailing, .app-screen-team) {
     --release-blue: #536cff;
     --release-muted: #898989;
     --release-line: #dedbff;
 }
 
-.app-simulator .app-screen.app-screen-releases > .app-scale > .app-header {
+.app-simulator .app-screen:is(.app-screen-releases, .app-screen-mailing, .app-screen-team) > .app-scale > .app-header {
     height: 19.55cqw !important;
     min-height: 19.55cqw !important;
     flex-basis: 19.55cqw !important;
@@ -13250,7 +13250,7 @@ footer .social a:hover {
     border-bottom: 1px solid #ece8ff;
 }
 
-.app-simulator .app-screen.app-screen-releases > .app-scale > .app-header .app-back-btn:not([hidden]) {
+.app-simulator .app-screen:is(.app-screen-releases, .app-screen-mailing, .app-screen-team) > .app-scale > .app-header .app-back-btn:not([hidden]) {
     flex: 0 0 12.29cqw;
     width: 12.29cqw;
     height: 12.29cqw;
@@ -13259,28 +13259,28 @@ footer .social a:hover {
     font-size: 4.47cqw;
 }
 
-.app-simulator .app-screen.app-screen-releases > .app-scale > .app-header .app-brand {
+.app-simulator .app-screen:is(.app-screen-releases, .app-screen-mailing, .app-screen-team) > .app-scale > .app-header .app-brand {
     color: #777477;
     font-size: 2.79cqw !important;
     font-weight: 500;
     letter-spacing: .56cqw;
 }
 
-.app-simulator .app-screen.app-screen-releases > .app-scale > .app-header .app-screen-title {
+.app-simulator .app-screen:is(.app-screen-releases, .app-screen-mailing, .app-screen-team) > .app-scale > .app-header .app-screen-title {
     color: var(--release-blue);
     font-size: 5.59cqw !important;
     font-weight: 750;
 }
 
-.app-simulator .app-screen-releases .app-header-actions { gap: 2.23cqw; }
+.app-simulator :is(.app-screen-releases, .app-screen-mailing, .app-screen-team) .app-header-actions { gap: 2.23cqw; }
 
-.app-simulator .app-screen.app-screen-releases > .app-scale > .app-header :is(.app-settings-btn, .app-avatar) {
+.app-simulator .app-screen:is(.app-screen-releases, .app-screen-mailing, .app-screen-team) > .app-scale > .app-header :is(.app-settings-btn, .app-avatar) {
     flex: 0 0 12.29cqw !important;
     width: 12.29cqw !important;
     height: 12.29cqw !important;
 }
 
-.app-simulator .app-screen.app-screen-releases > .app-scale > .app-header .app-settings-btn {
+.app-simulator .app-screen:is(.app-screen-releases, .app-screen-mailing, .app-screen-team) > .app-scale > .app-header .app-settings-btn {
     display: grid;
     place-items: center;
     padding: 0;
@@ -13290,10 +13290,10 @@ footer .social a:hover {
     color: var(--release-blue);
 }
 
-.app-simulator .app-screen-releases .app-settings-btn > :not(.app-releases-settings-icon) { display: none; }
-.app-simulator .app-screen-releases .app-releases-settings-icon { display: block; width: 6.15cqw; height: 6.15cqw; }
+.app-simulator :is(.app-screen-releases, .app-screen-mailing, .app-screen-team) .app-settings-btn > :not(.app-releases-settings-icon) { display: none; }
+.app-simulator :is(.app-screen-releases, .app-screen-mailing, .app-screen-team) .app-releases-settings-icon { display: block; width: 6.15cqw; height: 6.15cqw; }
 
-.app-simulator .app-screen-releases .app-avatar {
+.app-simulator :is(.app-screen-releases, .app-screen-mailing, .app-screen-team) .app-avatar {
     border: 2px solid #354790;
     background: #283570;
     font-size: 3.63cqw;
@@ -13306,23 +13306,23 @@ footer .social a:hover {
     background: #fffafa;
 }
 
-.app-simulator .demo-releases > .demo-search-row { gap: 2.23cqw; }
-.app-simulator .demo-releases .demo-search {
+.app-simulator :is(.demo-releases, .demo-employees) > .demo-search-row { gap: 2.23cqw; }
+.app-simulator :is(.demo-releases, .demo-employees) .demo-search {
     height: 13.97cqw;
     padding: 1.4cqw;
     border: 1px solid #9ba7ff;
     border-radius: 3.63cqw;
     background: #f7f7f7;
 }
-.app-simulator .demo-releases .demo-search input {
+.app-simulator :is(.demo-releases, .demo-employees) .demo-search input {
     width: 0;
     min-width: 0;
     padding-inline: 2.79cqw !important;
     font-family: inherit;
     font-size: 3.63cqw;
 }
-.app-simulator .demo-releases .demo-search input::placeholder { color: #858594; opacity: 1; }
-.app-simulator .demo-releases .demo-search button {
+.app-simulator :is(.demo-releases, .demo-employees) .demo-search input::placeholder { color: #858594; opacity: 1; }
+.app-simulator :is(.demo-releases, .demo-employees) .demo-search button {
     flex: 0 0 10.06cqw;
     width: 10.06cqw;
     height: 10.06cqw;
@@ -13331,7 +13331,7 @@ footer .social a:hover {
     background: #283570;
     font-size: 4.75cqw;
 }
-.app-simulator .demo-releases .demo-filter-open {
+.app-simulator :is(.demo-releases, .demo-employees) .demo-filter-open {
     flex: 0 0 13.97cqw;
     width: 13.97cqw;
     border: 1px solid #9ba7ff;
@@ -13339,8 +13339,8 @@ footer .social a:hover {
     background: #fffafa;
     font-size: 5.03cqw;
 }
-.app-simulator .demo-releases > .demo-list-heading { margin: 0; }
-.app-simulator .demo-releases [data-release-count] {
+.app-simulator :is(.demo-releases, .demo-employees) > .demo-list-heading { margin: 0; }
+.app-simulator :is(.demo-releases, .demo-employees) :is([data-release-count], [data-team-count]) {
     display: inline-flex;
     align-items: center;
     min-height: 9.78cqw;
@@ -13351,7 +13351,7 @@ footer .social a:hover {
     font-size: 3.35cqw;
     font-weight: 500;
 }
-.app-simulator .demo-releases > .demo-list-heading > .demo-primary {
+.app-simulator :is(.demo-releases, .demo-employees) > .demo-list-heading > .demo-primary {
     display: inline-flex;
     align-items: center;
     gap: 1.68cqw;
@@ -13367,7 +13367,7 @@ footer .social a:hover {
 }
 .app-simulator .demo-releases .demo-primary > span { font-size: 5.03cqw; font-weight: 500; line-height: 1; }
 
-.app-simulator .demo-releases .demo-release-card {
+.app-simulator :is(.demo-releases, .app-contact-releases) .demo-release-card {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -13380,7 +13380,7 @@ footer .social a:hover {
     font-family: inherit;
     cursor: pointer;
 }
-.app-simulator .demo-releases .demo-release-card svg {
+.app-simulator :is(.demo-releases, .app-contact-releases) .demo-release-card svg {
     flex-shrink: 0;
     width: 3.63cqw;
     height: 3.63cqw;
@@ -13421,7 +13421,7 @@ footer .social a:hover {
     white-space: nowrap;
 }
 .app-simulator .demo-release-title-row { gap: 2.79cqw; margin-top: 2.79cqw; }
-.app-simulator .demo-releases .demo-release-title-row strong { font-size: 4.47cqw; font-weight: 750; line-height: 1.4; }
+.app-simulator :is(.demo-releases, .app-contact-releases) .demo-release-title-row strong { font-size: 4.47cqw; font-weight: 750; line-height: 1.4; }
 .app-simulator .demo-release-chevron {
     display: grid;
     place-items: center;
@@ -13762,4 +13762,871 @@ footer .social a:hover {
 .app-simulator .release-content-preview figure { margin: 0; }
 .app-simulator .release-content-preview img { display: block; width: 100%; max-height: 67cqw; object-fit: contain; }
 .app-simulator .release-content-preview figcaption { margin-top: 1.68cqw; color: #898989; font-size: 3.63cqw; }
+
+/* Mailing: busca, ações compactas e cartões de contatos da referência. */
+.app-simulator .app-mailing-list {
+    padding: 5.59cqw 5.59cqw 8.38cqw;
+    background: #fffafa;
+    color: #161c29;
+    font-family: inherit;
+}
+.app-simulator .app-mailing-toolbar { gap: 2.23cqw; }
+.app-simulator .app-mailing-list .app-mailing-search {
+    box-sizing: border-box;
+    height: 13.97cqw;
+    padding: 1.4cqw;
+    border: 1px solid #9ba7ff;
+    border-radius: 3.63cqw;
+    background: #f7f7f7;
+}
+.app-simulator .app-mailing-list .app-mailing-search input {
+    width: 0;
+    padding-inline: 2.79cqw;
+    font-family: inherit;
+    font-size: 3.63cqw;
+}
+.app-simulator .app-mailing-list .app-mailing-search input::placeholder { color: #858594; opacity: 1; }
+.app-simulator .app-mailing-list .app-mailing-search button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 10.06cqw;
+    width: 10.06cqw;
+    height: 10.06cqw;
+    padding: 0;
+    border-radius: 2.79cqw;
+    background: #283570;
+}
+.app-simulator .app-mailing-search button svg { width: 6.15cqw; height: 6.15cqw; }
+.app-simulator .app-mailing-filter-open {
+    display: grid;
+    place-items: center;
+    flex: 0 0 13.97cqw;
+    width: 13.97cqw;
+    padding: 0;
+    border-color: #9ba7ff;
+    border-radius: 3.63cqw;
+    background: #fffafa;
+}
+.app-simulator .app-mailing-filter-open svg { width: 5.59cqw; height: 5.59cqw; }
+.app-simulator .app-mailing-list-heading { gap: 2.23cqw; margin: 3.35cqw 0; font-size: 3.35cqw; }
+.app-simulator .app-mailing-list-heading > span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 9.5cqw;
+    padding-inline: 3.35cqw;
+    border-radius: 3.35cqw;
+    background: #f7f3f9;
+    color: #898989;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.app-simulator .app-mailing-list-heading > div { align-items: center; gap: 1.68cqw; }
+.app-simulator .app-mailing-list-heading button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.12cqw;
+    box-sizing: border-box;
+    min-width: 11.17cqw;
+    min-height: 11.17cqw;
+    padding: 0;
+    border-color: #d6d2ff;
+    border-radius: 2.23cqw;
+    font-family: inherit;
+    font-size: 3.07cqw;
+    font-weight: 750;
+}
+.app-simulator .app-mailing-list-heading button:not(:last-child) { background: #fffafa; color: #161c29; }
+.app-simulator .app-mailing-list-heading button svg { width: 5.59cqw; height: 5.59cqw; }
+.app-simulator .app-mailing-list-heading .app-mailing-add {
+    min-width: 27.65cqw;
+    min-height: 10.06cqw;
+    border-color: #536cff;
+    border-radius: 3.63cqw;
+    background: #536cff;
+}
+.app-simulator .app-mailing-add svg { width: 4.47cqw; height: 4.47cqw; }
+.app-simulator .app-mailing-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.68cqw;
+    min-height: 11.17cqw;
+    margin-bottom: 3.35cqw;
+    padding: 2.23cqw;
+    border-color: #d6d2ff;
+    border-radius: 3.63cqw;
+    background: #fffafa;
+    font-family: inherit;
+    font-size: 3.07cqw;
+    font-weight: 600;
+}
+.app-simulator .app-mailing-select-trigger svg { width: 3.63cqw; height: 3.63cqw; }
+.app-simulator .app-mailing-contact-list { gap: 2.23cqw; }
+.app-simulator .app-mailing-contact-card {
+    box-sizing: border-box;
+    gap: 2.79cqw;
+    min-height: 22.91cqw;
+    padding: 3.35cqw;
+    border: 1px solid #dedbff;
+    border-radius: 4.47cqw;
+    background: #fffcfc;
+    font-family: inherit;
+    cursor: pointer;
+}
+.app-simulator .app-mailing-contact-card .app-mailing-avatar {
+    flex: 0 0 11.17cqw;
+    width: 11.17cqw;
+    height: 11.17cqw;
+    border-radius: 3.35cqw;
+    background: #f2f1fc;
+    color: #536cff;
+    font-size: 3.91cqw;
+    font-weight: 750;
+}
+.app-simulator .app-mailing-contact-card .app-mailing-contact-info { min-width: 0; gap: .56cqw; line-height: 1.35; }
+.app-simulator .app-mailing-contact-info strong { font-size: 3.91cqw; font-weight: 600; }
+.app-simulator .app-mailing-contact-info :is(small, em) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-simulator .app-mailing-contact-info small { color: #898989; font-size: 3.35cqw; }
+.app-simulator .app-mailing-contact-info em { color: #50515e; font-size: 3.07cqw; }
+.app-simulator .app-mailing-chevron {
+    display: grid;
+    place-items: center;
+    flex: 0 0 7.26cqw;
+    height: 7.26cqw;
+    border-radius: 2.51cqw;
+    background: #f7f3fc;
+    color: #536cff;
+}
+.app-simulator .app-mailing-chevron svg { width: 4.47cqw; height: 4.47cqw; }
+.app-simulator .app-mailing-checkbox {
+    display: grid;
+    place-items: center;
+    flex: 0 0 6.15cqw;
+    height: 6.15cqw;
+    border: 1px solid #9ba7ff;
+    border-radius: 1.68cqw;
+    color: transparent;
+}
+.app-simulator .app-mailing-checkbox svg { width: 4.47cqw; height: 4.47cqw; }
+.app-simulator .app-mailing-contact-card.is-selected { border-color: #536cff; background: #f2f1fc; color: #161c29; }
+.app-simulator .app-mailing-contact-card.is-selected .app-mailing-checkbox { border-color: #536cff; background: #536cff; color: white; }
+.app-simulator .app-mailing-selection-bar { margin-bottom: 3.35cqw; border-color: #d6d2ff; background: #fffafa; font-family: inherit; }
+.app-simulator .app-mailing-selection-bar span { min-width: 0; font-size: 3.07cqw; }
+.app-simulator .app-mailing-selection-bar small { font-size: 2.51cqw; line-height: 1.4; }
+.app-simulator .app-mailing-selection-bar button { padding: 1.12cqw; font-size: 3.07cqw; }
+.app-simulator .app-mailing-empty { margin: 0; padding: 5.59cqw 2.79cqw; color: #898989; font-size: 3.63cqw; line-height: 1.5; text-align: center; }
+.app-simulator .app-mailing-list [hidden] { display: none !important; }
+.app-simulator .app-mailing-list :is(button, input):focus-visible { outline: 2px solid #536cff; outline-offset: 2px; }
+
+/* Filtros do Mailing: painel abaixo da busca, com ações fixas no rodapé. */
+.app-simulator .app-mailing-filter-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 90;
+    background: transparent;
+    color: #161c29;
+    font-family: inherit;
+}
+.app-simulator .app-mailing-filter-backdrop[hidden] { display: none !important; }
+.app-simulator.app-mailing-filter-visible .app-content { overflow: hidden; }
+.app-simulator .app-mailing-filter-panel {
+    inset: 41.34cqw 0 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    padding: 0;
+    border: 1px solid #9ba7ff;
+    border-bottom: 0;
+    border-radius: 6.15cqw 6.15cqw 0 0;
+    background: #fffafa;
+    box-shadow: none;
+    overflow: hidden;
+}
+.app-simulator .app-mailing-filter-panel > header {
+    position: static;
+    flex: 0 0 auto;
+    align-items: flex-start;
+    gap: 2.79cqw;
+    padding: 6.15cqw 5.59cqw 5.03cqw;
+    border: 0;
+    background: #fffafa;
+}
+.app-simulator .app-mailing-filter-panel h4 {
+    margin: 0;
+    font-size: 5.03cqw;
+    font-weight: 750;
+    line-height: 1.2;
+}
+.app-simulator .app-mailing-filter-panel header p {
+    margin: .56cqw 0 0;
+    color: #898989;
+    font-size: 3.35cqw;
+    line-height: 1.3;
+}
+.app-simulator .app-mailing-filter-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 10.61cqw;
+    width: 10.61cqw;
+    height: 10.61cqw;
+    padding: 0;
+    border: 0;
+    border-radius: 3.35cqw;
+    background: #283570;
+    color: white;
+    cursor: pointer;
+}
+.app-simulator .app-mailing-filter-close svg { width: 5.59cqw; height: 5.59cqw; }
+.app-simulator .app-mailing-filter-body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 5.59cqw 7.82cqw;
+    gap: 6.15cqw;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #d6d2ff transparent;
+}
+.app-simulator .app-mailing-status-group { display: grid; flex-shrink: 0; gap: 2.79cqw; }
+.app-simulator .app-mailing-status-group > span { font-size: 3.63cqw; font-weight: 600; line-height: 1.2; }
+.app-simulator .app-mailing-status-options { gap: 2.23cqw; }
+.app-simulator .app-mailing-status-options button {
+    min-width: 0;
+    height: 12.29cqw;
+    padding: 0 1.68cqw;
+    border: 1px solid #8b98ff;
+    border-radius: 3.35cqw;
+    background: #fffafa;
+    color: #161c29;
+    font-family: inherit;
+    font-size: 3.91cqw;
+    font-weight: 400;
+    cursor: pointer;
+}
+.app-simulator .app-mailing-status-options .selected { background: #283570; color: white; font-weight: 600; }
+.app-simulator .app-mailing-filter-body > label {
+    display: grid;
+    flex-shrink: 0;
+    gap: 2.51cqw;
+    margin: 0;
+    color: #161c29;
+    font-size: 3.91cqw;
+    font-weight: 500;
+    line-height: 1.2;
+}
+.app-simulator .app-mailing-filter-body > .app-mailing-vehicle-filter { margin-top: 2.23cqw; font-size: 3.63cqw; font-weight: 600; }
+.app-simulator .app-mailing-filter-body input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 13.97cqw;
+    margin: 0;
+    padding: 0 4.19cqw;
+    border: 1px solid #8b98ff;
+    border-radius: 3.35cqw;
+    background: #f7f7f7;
+    color: #161c29;
+    font-family: inherit;
+    font-size: 3.35cqw;
+    font-weight: 400;
+}
+.app-simulator .app-mailing-filter-body input::placeholder { color: #858594; opacity: 1; }
+.app-simulator .app-mailing-filter-panel > footer {
+    position: static;
+    display: flex;
+    flex: 0 0 auto;
+    gap: 2.79cqw;
+    margin: 0;
+    padding: 5.59cqw;
+    border-top: 1px solid #b8c2ff;
+    background: #fffafa;
+}
+.app-simulator .app-mailing-filter-panel footer button {
+    flex: 1;
+    min-width: 0;
+    height: 11.73cqw;
+    padding: 0;
+    border: 1px solid #8b98ff;
+    border-radius: 2.23cqw;
+    background: #fffafa;
+    color: #07203c;
+    font-family: inherit;
+    font-size: 3.35cqw;
+    font-weight: 500;
+    cursor: pointer;
+}
+.app-simulator .app-mailing-filter-panel footer button:last-child { border-color: #536cff; background: #536cff; color: white; font-weight: 750; }
+.app-simulator .app-mailing-filter-panel :is(button, input):focus-visible { outline: 2px solid #536cff; outline-offset: 2px; }
+
+/* Detalhes do contato: resumo, informações agrupadas e releases vinculados. */
+.app-simulator .app-contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3.35cqw;
+    padding: 4.47cqw 4.47cqw 13.41cqw;
+    background: #fffafa;
+    color: #161c29;
+    font-family: inherit;
+}
+.app-simulator .app-contact-detail-actions { gap: 2.23cqw; margin: 0; }
+.app-simulator .app-contact-detail-actions button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 1.68cqw;
+    min-width: 0;
+    min-height: 11.73cqw;
+    padding: 2.23cqw;
+    border: 1px solid #9ba7ff;
+    border-radius: 2.23cqw;
+    background: #fffafa;
+    color: #161c29;
+    font-family: inherit;
+    font-size: 3.35cqw;
+    font-weight: 600;
+    cursor: pointer;
+}
+.app-simulator .app-contact-detail-actions .app-contact-delete { border-color: #f54043; background: #f54043; color: white; font-weight: 750; }
+.app-simulator .app-contact-detail-actions button svg { width: 4.47cqw; height: 4.47cqw; }
+.app-simulator .app-contact-details > .app-contact-profile {
+    box-sizing: border-box;
+    min-height: 26.26cqw;
+    gap: 3.35cqw;
+    margin: 0;
+    padding: 3.91cqw;
+    border: 1px solid #dedbff;
+    border-radius: 4.47cqw;
+    background: #fffcfc;
+}
+.app-simulator .app-contact-profile > .app-contact-profile-avatar {
+    flex: 0 0 13.41cqw;
+    width: 13.41cqw;
+    height: 13.41cqw;
+    border-radius: 4.47cqw;
+    background: #283570;
+    color: white;
+    font-size: 5.03cqw;
+    font-weight: 750;
+}
+.app-simulator .app-contact-profile > div { display: grid; min-width: 0; gap: 1.4cqw; }
+.app-simulator .app-contact-details .app-contact-profile small { color: #898989; font-size: 2.79cqw; font-weight: 500; line-height: 1.2; }
+.app-simulator .app-contact-profile h4 { margin: 0; font-size: 5.03cqw; font-weight: 750; line-height: 1.25; }
+.app-simulator .app-contact-profile .app-contact-active {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.12cqw;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #00885b;
+    font-size: 2.79cqw;
+    font-weight: 500;
+    line-height: 1.2;
+}
+.app-simulator .app-contact-active::before { width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: currentColor; content: ""; }
+.app-simulator .app-contact-details > article.app-contact-info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 3.91cqw 3.91cqw 0;
+    border: 1px solid #dedbff;
+    border-radius: 4.47cqw;
+    background: #fffcfc;
+}
+.app-simulator .app-contact-info-card > h4 { margin: 0 0 3.35cqw; font-size: 3.63cqw; font-weight: 600; line-height: 1.3; }
+.app-simulator .app-contact-field-row {
+    display: flex;
+    align-items: center;
+    gap: 2.79cqw;
+    box-sizing: border-box;
+    min-height: 17.04cqw;
+    padding-block: 2.23cqw;
+    border-bottom: 1px solid #eeebfc;
+}
+.app-simulator .app-contact-field-row:last-child { border-bottom: 0; }
+.app-simulator .app-contact-field-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 8.94cqw;
+    height: 8.94cqw;
+    border-radius: 2.79cqw;
+    background: #f7f3fc;
+    color: #536cff;
+}
+.app-simulator .app-contact-field-icon svg { width: 4.47cqw; height: 4.47cqw; }
+.app-simulator .app-contact-field-copy { display: grid; flex: 1; min-width: 0; gap: 1.4cqw; }
+.app-simulator .app-contact-details .app-contact-field-copy small { color: #898989; font-size: 2.79cqw; font-weight: 400; line-height: 1.2; }
+.app-simulator .app-contact-details .app-contact-field-copy strong { color: #343544; font-size: 3.63cqw; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
+.app-simulator .app-contact-details .app-contact-field-copy .app-contact-vehicle-value { color: #009688; }
+.app-simulator .app-contact-field-action {
+    display: grid;
+    place-items: center;
+    flex: 0 0 12.29cqw;
+    box-sizing: border-box;
+    width: 12.29cqw;
+    height: 12.29cqw;
+    padding: 0;
+    border: 1px solid #d6d2ff;
+    border-radius: 2.23cqw;
+    background: #f8f5fb;
+    color: #536cff;
+    text-decoration: none;
+    cursor: pointer;
+}
+.app-simulator .app-contact-field-action svg { width: 5.03cqw; height: 5.03cqw; }
+.app-simulator .app-contact-releases { margin-top: 1.12cqw; padding-top: 4.47cqw; border-top: 1px solid #eeebfc; }
+.app-simulator .app-contact-releases > header { display: flex; align-items: center; justify-content: space-between; gap: 2.23cqw; }
+.app-simulator .app-contact-releases header > div { min-width: 0; }
+.app-simulator .app-contact-releases h4 { margin: 0; font-size: 3.91cqw; font-weight: 600; line-height: 1.3; }
+.app-simulator .app-contact-releases header p { margin: 1.68cqw 0 0; color: #898989; font-size: 3.35cqw; font-weight: 400; line-height: 1.45; }
+.app-simulator .app-contact-release-count {
+    display: grid;
+    place-items: center;
+    flex: 0 0 8.94cqw;
+    min-height: 9.5cqw;
+    border-radius: 2.79cqw;
+    background: #f7f3f9;
+    color: #898989;
+    font-size: 3.35cqw;
+    font-weight: 500;
+}
+.app-simulator .app-contact-release-list { display: grid; gap: 0; margin-top: 3.91cqw; }
+.app-simulator .app-contact-details [hidden] { display: none !important; }
+.app-simulator .app-contact-details :is(button, a):focus-visible { outline: 2px solid #536cff; outline-offset: 2px; }
+
+/* Equipe: abas, busca e convites no mesmo padrão das demais listas. */
+.app-simulator .demo-employees { gap: 3.35cqw; padding: 5.59cqw 5.59cqw 8.38cqw; font-family: inherit; }
+.app-simulator .app-team-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.23cqw; margin-bottom: .56cqw; }
+.app-simulator .app-team-tabs button {
+    min-width: 0;
+    min-height: 9.78cqw;
+    padding: 1.68cqw;
+    border: 1px solid #8b98ff;
+    border-radius: 2.23cqw;
+    background: #fffafa;
+    color: #161c29;
+    font-family: inherit;
+    font-size: 3.07cqw;
+    font-weight: 600;
+    cursor: pointer;
+}
+.app-simulator .app-team-tabs button.selected { border-color: #536cff; background: #536cff; color: white; font-weight: 750; }
+.app-simulator .demo-employees .demo-search button,
+.app-simulator .demo-employees .demo-filter-open { display: grid; place-items: center; }
+.app-simulator .demo-employees .demo-search button svg { width: 6.15cqw; height: 6.15cqw; }
+.app-simulator .demo-employees .demo-filter-open svg { width: 5.59cqw; height: 5.59cqw; }
+.app-simulator .demo-employees [data-team-count] { min-height: 9.5cqw; border-radius: 3.35cqw; }
+.app-simulator .demo-employees .demo-list-heading .demo-primary { justify-content: center; }
+.app-simulator .demo-employees .demo-primary svg { width: 4.47cqw; height: 4.47cqw; }
+.app-simulator .app-team-list { display: grid; gap: 2.79cqw; }
+.app-simulator .demo-employees .demo-empty {
+    margin: 0;
+    padding: 6.15cqw 3.35cqw;
+    border: 1px solid #dedbff;
+    border-radius: 4.47cqw;
+    background: #fffcfc;
+}
+.app-simulator .demo-employees .demo-empty strong { font-size: 3.91cqw; font-weight: 600; }
+.app-simulator .demo-employees .demo-empty p { margin-top: 1.68cqw; color: #898989; font-size: 3.35cqw; line-height: 1.45; }
+.app-simulator .demo-employees [hidden] { display: none !important; }
+.app-simulator .demo-employees :is(button, input):focus-visible { outline: 2px solid #536cff; outline-offset: 2px; }
+.app-simulator [data-team-filter] { font-family: inherit; }
+.app-simulator [data-team-filter] button:focus-visible { outline: 2px solid #536cff; outline-offset: 2px; }
+
+/* Criação de releases: cinco etapas com progresso fixo e revisão completa. */
+.app-simulator .demo-release-wizard { gap: 0; padding: 2.79cqw 4.47cqw 8.38cqw; background: #fffafa; font-family: inherit; }
+.app-simulator .demo-release-wizard > .demo-steps {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    gap: 1.12cqw;
+    margin: 0 0 3.91cqw;
+    padding: 0 0 2.79cqw;
+    background: #fffafa;
+    box-shadow: 0 -3cqw 0 #fffafa;
+}
+.app-simulator .demo-steps [data-step-indicator] {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-top: 3px solid #dcdfff;
+    background: #fffafa;
+    color: #898989;
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    opacity: 1;
+}
+.app-simulator .demo-steps [data-step-indicator] > b {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 6.98cqw;
+    height: 6.98cqw;
+    margin: 2.23cqw auto 1.4cqw;
+    border: 1px solid #cbd2ff;
+    border-radius: 50%;
+    background: #fffafa;
+    color: #70798e;
+    font-size: 3.35cqw;
+    font-weight: 500;
+}
+.app-simulator .demo-steps [data-step-indicator] > small { display: block; color: inherit; font-size: 3.07cqw; font-weight: 400; line-height: 1.2; white-space: nowrap; }
+.app-simulator .demo-steps [data-step-indicator].current,
+.app-simulator .demo-steps [data-step-indicator].completed { border-top-color: #536cff; }
+.app-simulator .demo-steps [data-step-indicator].current > b { border-color: #536cff; background: #283570; color: white; font-weight: 700; }
+.app-simulator .demo-steps [data-step-indicator].current > small { color: #536cff; font-weight: 600; }
+.app-simulator .demo-steps [data-step-indicator].completed > b { border-color: #536cff; color: #536cff; }
+.app-simulator .demo-steps [data-step-indicator] b svg { width: 4.47cqw; height: 4.47cqw; }
+.app-simulator .demo-release-wizard > .demo-step { display: grid; gap: 3.35cqw; padding-inline: 1.12cqw; min-width: 0; }
+.app-simulator .demo-release-wizard .demo-step > h2 { margin: 0; font-size: 5.59cqw; font-weight: 750; line-height: 1.2; }
+.app-simulator .demo-release-wizard .demo-step > h2 + small { margin-top: -2.79cqw; color: #898989; font-size: 3.35cqw; line-height: 1.2; }
+.app-simulator .demo-release-wizard .demo-step > label { margin: 0; gap: 2.23cqw; font-size: 3.91cqw; font-weight: 400; line-height: 1.2; }
+.app-simulator .demo-release-wizard .demo-step > label:not(:has(input)) { font-size: 3.63cqw; font-weight: 600; }
+.app-simulator .demo-release-wizard input:not([type="radio"]):not([type="checkbox"]) {
+    min-width: 0;
+    height: 13.97cqw;
+    min-height: 13.97cqw;
+    padding-inline: 4.19cqw;
+    border: 1px solid #8b98ff;
+    border-radius: 3.35cqw;
+    background: #f7f7f7;
+    color: #161c29;
+    font-family: inherit;
+    font-size: 3.63cqw;
+}
+.app-simulator .demo-release-wizard input::placeholder { color: #858594; opacity: 1; }
+.app-simulator .demo-release-wizard .demo-note { margin: 0; color: #898989; font-size: 3.63cqw; font-weight: 400; line-height: 1.35; }
+.app-simulator .demo-release-wizard .demo-two-actions { gap: 2.23cqw; margin: 0; }
+.app-simulator .demo-release-wizard :is(.demo-wide, .demo-two-actions > button) {
+    box-sizing: border-box;
+    min-height: 11.73cqw;
+    padding: 2.23cqw;
+    border: 1px solid #8b98ff;
+    border-radius: 2.23cqw;
+    background: #fffafa;
+    color: #161c29;
+    font-family: inherit;
+    font-size: 3.07cqw;
+    font-weight: 600;
+    cursor: pointer;
+}
+.app-simulator .demo-release-wizard .demo-primary { border-color: #536cff; background: #536cff; color: white; font-size: 3.35cqw; font-weight: 750; }
+.app-simulator .demo-release-wizard .demo-primary:disabled { border-color: #aab3ff; background: #aab3ff; color: white; opacity: 1; cursor: default; }
+.app-simulator .demo-release-wizard .demo-wide:disabled:not(.demo-primary) { border-color: #d6d2ff; color: #898989; cursor: default; }
+.app-simulator .demo-release-wizard [data-release-step="1"] > .demo-select-row[data-open="release-client"] {
+    height: 18.16cqw;
+    margin: 0;
+    padding: 3.35cqw;
+    gap: 1.4cqw;
+    border-color: #8b98ff;
+    border-radius: 3.35cqw;
+    background: #fffafa;
+    font-family: inherit;
+}
+.app-simulator .demo-release-wizard .demo-select-row > small { color: #898989; font-size: 2.79cqw; }
+.app-simulator .demo-release-wizard .demo-select-row > strong { font-size: 3.91cqw; font-weight: 600; }
+.app-simulator .demo-release-wizard .demo-select-row > b { color: #536cff; font-size: 3.35cqw; font-weight: 600; }
+.app-simulator .demo-release-wizard .demo-step > .demo-select-row.demo-release-recipient-row {
+    display: flex;
+    align-items: center;
+    gap: 2.79cqw;
+    min-height: 20.11cqw;
+    height: auto;
+    margin: 0;
+    padding: 3.35cqw;
+    border: 1px solid #8b98ff;
+    border-radius: 3.35cqw;
+    background: #fffafa;
+    font-family: inherit;
+}
+.app-simulator .demo-release-wizard .demo-release-recipient-icon { flex: 0 0 10.61cqw; width: 10.61cqw; height: 10.61cqw; border-radius: 3.35cqw; background: #f2efff; color: #536cff; }
+.app-simulator .demo-release-wizard .demo-release-recipient-icon svg { width: 5.59cqw; height: 5.59cqw; }
+.app-simulator .demo-release-wizard .demo-release-recipient-copy { display: grid; flex: 1; min-width: 0; gap: 1.12cqw; }
+.app-simulator .demo-release-wizard .demo-release-recipient-copy strong { font-size: 3.63cqw; font-weight: 600; }
+.app-simulator .demo-release-wizard .demo-release-recipient-copy small { color: #898989; font-size: 3.35cqw; line-height: 1.3; }
+.app-simulator .demo-release-wizard .demo-release-recipient-row > span:last-child { margin-left: auto; color: #536cff; font-size: 5.03cqw; }
+.app-simulator .demo-release-wizard .demo-step > .demo-two-actions,
+.app-simulator .demo-release-wizard .demo-step > [data-release-save-status] { margin-top: 0; }
+.app-simulator .demo-release-wizard [data-release-step="1"] > .demo-two-actions button { height: auto; min-height: 11.73cqw; }
+.app-simulator .demo-release-wizard [data-release-step="1"] > .demo-two-actions .demo-primary { font-weight: 750; }
+.app-simulator .demo-release-wizard .demo-input-clear input { padding-right: 12.29cqw; }
+.app-simulator .demo-release-wizard [data-release-step="4"] .demo-card { border-color: #d6d2ff; border-radius: 2.79cqw; background: #fffcfc; }
+.app-simulator .demo-release-wizard [data-release-step="4"] .demo-sender-default { background: #f8f5fb; }
+.app-simulator .demo-release-wizard .demo-search { height: 13.97cqw; padding: 1.4cqw; border-color: #8b98ff; border-radius: 3.63cqw; background: #f7f7f7; }
+.app-simulator .demo-release-wizard .demo-search input { width: 0; min-height: 0; height: 100%; padding-inline: 2.79cqw !important; }
+.app-simulator .demo-release-wizard .demo-search button { display: grid; place-items: center; flex: 0 0 10.06cqw; width: 10.06cqw; height: 10.06cqw; padding: 0; border-radius: 2.79cqw; background: #283570; }
+.app-simulator .demo-release-wizard .demo-search button svg { width: 6.15cqw; height: 6.15cqw; }
+.app-simulator .demo-release-wizard .demo-pills { gap: 1.68cqw; }
+.app-simulator .demo-release-wizard .demo-pills button { min-height: 12.29cqw; padding: 2.23cqw 1.68cqw; border-color: #8b98ff; border-radius: 2.79cqw; font-family: inherit; font-size: 3.63cqw; font-weight: 600; }
+.app-simulator .demo-release-wizard .demo-pills button.selected { background: #283570; color: white; }
+.app-simulator .demo-release-wizard [data-template-selected] { display: none !important; }
+.app-simulator .demo-release-wizard .demo-template-choice {
+    grid-template-columns: 17.88cqw minmax(0, 1fr) 5.59cqw;
+    gap: 2.23cqw 2.79cqw;
+    margin: 0;
+    padding: 3.35cqw;
+    border-color: #c5caff;
+    border-radius: 4.47cqw;
+    background: #fffafa;
+    cursor: pointer;
+}
+.app-simulator .demo-release-wizard .demo-template-choice.selected { border-color: #6578ff; background: #f7f3fc; }
+.app-simulator .demo-release-wizard .demo-template-choice > strong { align-self: end; font-size: 3.91cqw; font-weight: 700; }
+.app-simulator .demo-release-wizard .demo-template-choice > small { align-self: start; color: #898989; font-size: 3.35cqw; line-height: 1.3; }
+.app-simulator .demo-release-wizard .demo-template-choice > .demo-template-thumb { position: relative; width: 17.88cqw; height: 22.35cqw; border: 1px solid #d6d2ff; border-radius: 1.12cqw; background: #fffcfc; }
+.app-simulator .demo-template-thumb::before { position: absolute; top: 2.23cqw; right: 2.23cqw; left: 2.23cqw; height: 1.68cqw; border-radius: .28cqw; background: #a7afff; content: ""; }
+.app-simulator .demo-template-thumb::after { position: absolute; top: 5.03cqw; right: 2.23cqw; bottom: 6.15cqw; left: 2.23cqw; background: repeating-linear-gradient(to bottom, #e5e2ff 0 1.12cqw, transparent 1.12cqw 2.51cqw); content: ""; }
+.app-simulator [data-release-template="Release com imagem"] > .demo-template-thumb::before { height: 6.15cqw; background: #e5e2ff; }
+.app-simulator [data-release-template="Release com imagem"] > .demo-template-thumb::after { top: 9.78cqw; bottom: 2.79cqw; }
+.app-simulator .demo-release-wizard .demo-template-choice > button { height: 9.78cqw; margin-top: .56cqw; padding: 1.68cqw; border-color: #8b98ff; border-radius: 2.23cqw; font-family: inherit; font-size: 3.07cqw; font-weight: 600; }
+.app-simulator .demo-release-wizard .demo-template-choice > input[type="radio"] { appearance: none; align-self: center; width: 5.03cqw; height: 5.03cqw; min-height: 0; margin: 0; padding: 0; border: 1.5px solid #536cff; border-radius: 50%; background: transparent; cursor: pointer; }
+.app-simulator .demo-release-wizard .demo-template-choice > input[type="radio"]:checked { background: radial-gradient(circle, #536cff 0 50%, transparent 55%); }
+.app-simulator .demo-release-wizard .demo-release-block-list { gap: 2.79cqw; }
+.app-simulator .demo-release-wizard .demo-release-block { min-height: 16.48cqw; padding: 2.51cqw 2.79cqw; border-color: #8b98ff; border-radius: 3.63cqw; background: #fffcfc; }
+.app-simulator .demo-release-wizard .demo-release-block strong { font-size: 3.91cqw; font-weight: 600; }
+.app-simulator .demo-release-wizard .demo-release-block small { color: #898989; font-size: 3.35cqw; }
+.app-simulator .demo-release-wizard .demo-block-order { gap: 3.35cqw; }
+.app-simulator .demo-release-wizard .demo-block-order button { display: grid; place-items: center; width: 8.94cqw; height: 8.94cqw; padding: 0; color: #536cff; font-size: 5.03cqw; }
+.app-simulator .demo-release-wizard .demo-block-count { color: #898989; font-size: 3.35cqw; }
+.app-simulator .demo-release-wizard .demo-content-preview,
+.app-simulator .demo-release-wizard .demo-release-preview-card { margin: 0; padding: 5.03cqw; border: 1px solid #8b98ff; border-radius: 3.35cqw; background: #fffcfc; overflow-wrap: anywhere; }
+.app-simulator .demo-release-wizard .demo-content-preview h2 { margin: 0 0 5.59cqw; font-size: 6.15cqw; font-weight: 750; line-height: 1.3; }
+.app-simulator .demo-release-wizard .demo-content-preview p { margin: 3.35cqw 0; color: #343544; font-size: 3.91cqw; line-height: 1.6; }
+.app-simulator .demo-release-wizard .demo-content-preview p.muted { color: #898989; }
+.app-simulator .demo-release-wizard .demo-content-preview hr { margin: 3.35cqw 0; border: 0; border-top: 1px solid #d6d2ff; }
+.app-simulator .demo-release-wizard .demo-release-preview-media { min-height: 36.31cqw; margin-bottom: 4.47cqw; align-content: center; gap: 2.79cqw; background: #f2f1fc; color: #898989; font-size: 3.91cqw; }
+.app-simulator .demo-release-wizard .demo-release-preview-media svg { width: 8.38cqw; height: 8.38cqw; }
+.app-simulator .demo-release-wizard .demo-release-preview-media img { display: block; width: 100%; height: auto; }
+.app-simulator .demo-release-wizard [data-release-step="5"] > h3 { margin: 2.23cqw 0 0; font-size: 4.47cqw; font-weight: 700; }
+.app-simulator .demo-release-wizard [data-release-step="5"] > h3 button { min-height: 9.78cqw; padding: 2.23cqw 2.79cqw; border-color: #d6d2ff; border-radius: 2.23cqw; font-family: inherit; font-size: 2.79cqw; font-weight: 500; }
+.app-simulator .demo-release-wizard [data-release-step="5"] > .demo-card { margin: 0; padding: 3.35cqw; border-color: #d6d2ff; border-radius: 3.35cqw; background: #fffcfc; }
+.app-simulator .demo-release-review-fields { display: grid; gap: 1.12cqw; margin: 0; }
+.app-simulator .demo-release-review-fields dt { color: #898989; font-size: 3.35cqw; line-height: 1.3; }
+.app-simulator .demo-release-review-fields dt:not(:first-child) { margin-top: 1.68cqw; }
+.app-simulator .demo-release-review-fields dd { min-width: 0; margin: 0; color: #161c29; font-size: 3.63cqw; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.app-simulator .demo-release-review-fields [data-email-first-line-review] { color: #898989; font-weight: 400; }
+.app-simulator .demo-release-review-fields .is-placeholder { color: #898989; font-weight: 400; }
+.app-simulator .demo-release-requirements { display: grid; gap: 1.4cqw; }
+.app-simulator .demo-release-requirements > strong { font-size: 3.63cqw; font-weight: 600; }
+.app-simulator .demo-release-requirements ul { display: grid; gap: .56cqw; margin: 0; padding: 0; color: #898989; font-size: 3.35cqw; line-height: 1.4; list-style: none; }
+.app-simulator .demo-release-requirements li::before { content: "· "; }
+.app-simulator .demo-release-delivery-actions { display: grid; gap: 3.35cqw; }
+.app-simulator .demo-release-delivery-actions button { display: flex; align-items: center; justify-content: center; gap: 1.68cqw; }
+.app-simulator .demo-release-delivery-actions svg { width: 4.47cqw; height: 4.47cqw; }
+.app-simulator .demo-release-draft-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 2.23cqw; padding: 3.35cqw; border: 1px solid #d6d2ff; border-radius: 2.79cqw; background: #f2efff; color: #343544; font-size: 3.35cqw; }
+.app-simulator .demo-release-draft-banner button { padding: 0; border: 0; background: transparent; color: #536cff; font-family: inherit; font-size: 2.79cqw; font-weight: 700; cursor: pointer; }
+.app-simulator .demo-release-wizard [hidden] { display: none !important; }
+.app-simulator .demo-release-wizard :is(button, input, textarea, [tabindex]):focus-visible { outline: 2px solid #536cff; outline-offset: 2px; }
+.app-simulator .demo-recipients .demo-recipient > span { display: grid; min-width: 0; gap: 1.12cqw; font-size: 3.63cqw; }
+
+/* Minha assessoria: cabeçalho em duas linhas e cartões de dados e contato. */
+.app-simulator .app-screen.app-screen-agency > .app-scale > .app-header {
+    height: 26.54cqw !important;
+    min-height: 26.54cqw !important;
+    flex-basis: 26.54cqw !important;
+    padding-inline: 4.47cqw !important;
+    gap: 2.23cqw !important;
+    border-bottom: 1px solid #e7e2ff;
+    background: #fffafa;
+}
+.app-simulator .app-screen.app-screen-agency > .app-scale > .app-header .app-back-btn:not([hidden]) {
+    flex: 0 0 12.29cqw;
+    width: 12.29cqw;
+    height: 12.29cqw;
+    border-radius: 4.19cqw;
+    background: #f7f3f9;
+    color: #07203c;
+    font-size: 4.47cqw;
+}
+.app-simulator .app-screen.app-screen-agency > .app-scale > .app-header .app-brand { color: #777477; font-size: 2.79cqw !important; font-weight: 500; letter-spacing: .56cqw; }
+.app-simulator .app-screen.app-screen-agency > .app-scale > .app-header .app-screen-title {
+    max-width: 40cqw;
+    color: #536cff;
+    font-size: 5.59cqw !important;
+    font-weight: 750;
+    line-height: 1.2;
+    white-space: normal;
+}
+.app-simulator .app-screen-agency .app-header-actions { gap: 2.23cqw; }
+.app-simulator .app-screen.app-screen-agency > .app-scale > .app-header :is(.app-settings-btn, .app-avatar) {
+    flex: 0 0 12.29cqw !important;
+    width: 12.29cqw !important;
+    height: 12.29cqw !important;
+}
+.app-simulator .app-screen.app-screen-agency > .app-scale > .app-header .app-settings-btn {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #e7e2ff;
+    border-radius: 4.19cqw;
+    background: #f7f3f9;
+    color: #536cff;
+}
+.app-simulator .app-screen-agency .app-settings-btn > :not(.app-releases-settings-icon) { display: none; }
+.app-simulator .app-screen-agency .app-releases-settings-icon { display: block; width: 6.15cqw; height: 6.15cqw; }
+.app-simulator .app-screen-agency .app-avatar { margin: 0; border: 2px solid #354790; background: #283570; color: white; font-size: 3.63cqw; font-weight: 700; }
+.app-simulator .app-agency-details { gap: 3.35cqw; padding: 4.19cqw 4.47cqw 8.38cqw; }
+.app-simulator .app-agency-details > article.app-agency-profile {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 3.35cqw;
+    min-height: 23.18cqw;
+    margin: 0;
+    padding: 3.91cqw;
+    border: 1px solid #dedbff;
+    border-radius: 4.47cqw;
+    background: #fffcfc;
+}
+.app-simulator .app-agency-profile-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 15.08cqw;
+    height: 15.08cqw;
+    border-radius: 4.47cqw;
+    background: #f7f3fc;
+    color: #536cff;
+}
+.app-simulator .app-agency-profile-icon svg { width: 8.38cqw; height: 8.38cqw; }
+.app-simulator .app-agency-profile > div { display: grid; min-width: 0; gap: 1.4cqw; }
+.app-simulator .app-agency-details .app-agency-profile small { color: #898989; font-size: 2.79cqw; font-weight: 400; line-height: 1.2; }
+.app-simulator .app-agency-profile h2 { margin: 0; color: #161c29; font-size: 5.59cqw; font-weight: 750; line-height: 1.2; overflow-wrap: anywhere; }
+.app-simulator .app-agency-edit-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.68cqw;
+    width: 100%;
+    min-height: 11.73cqw;
+    padding: 2.23cqw;
+    border: 1px solid #536cff;
+    border-radius: 2.23cqw;
+    background: #536cff;
+    color: white;
+    font-family: inherit;
+    font-size: 3.35cqw;
+    font-weight: 750;
+    cursor: pointer;
+}
+.app-simulator .app-agency-edit-open svg { width: 4.47cqw; height: 4.47cqw; }
+.app-simulator .app-agency-details .app-contact-info-card > h4 { margin-bottom: 2.23cqw; }
+.app-simulator .app-agency-contact .app-contact-field-row { min-height: 18.72cqw; }
+.app-simulator .app-agency-save-feedback { margin: 0; color: #00885b; font-size: 3.35cqw; line-height: 1.4; }
+.app-simulator [data-agency-editor] { z-index: 100; color: #161c29; font-family: inherit; }
+.app-simulator .app-agency-editor-dialog { box-sizing: border-box; width: 100%; max-height: 90%; padding: 5.59cqw; border: 1px solid #d6d2ff; border-radius: 5.03cqw; background: #fffafa; overflow-y: auto; }
+.app-simulator .app-agency-editor-dialog > header { display: flex; align-items: center; justify-content: space-between; gap: 2.23cqw; margin-bottom: 4.47cqw; }
+.app-simulator .app-agency-editor-dialog h3 { margin: 0; font-size: 5.03cqw; font-weight: 750; }
+.app-simulator .app-agency-editor-dialog header button { display: grid; place-items: center; flex: 0 0 10.61cqw; height: 10.61cqw; padding: 0; border: 0; border-radius: 3.35cqw; background: #283570; color: white; cursor: pointer; }
+.app-simulator .app-agency-editor-dialog header button svg { width: 5.59cqw; height: 5.59cqw; }
+.app-simulator [data-agency-form] { display: grid; gap: 3.91cqw; }
+.app-simulator [data-agency-form] label { display: grid; gap: 2.23cqw; color: #161c29; font-size: 3.35cqw; font-weight: 500; }
+.app-simulator [data-agency-form] input { box-sizing: border-box; width: 100%; min-width: 0; height: 13.97cqw; padding: 0 3.35cqw; border: 1px solid #8b98ff; border-radius: 3.35cqw; background: #f7f7f7; color: #161c29; font-family: inherit; font-size: 3.63cqw; }
+.app-simulator [data-agency-form] footer { display: flex; gap: 2.23cqw; padding-top: 1.68cqw; }
+.app-simulator [data-agency-form] footer button { flex: 1; min-width: 0; min-height: 11.73cqw; padding: 2.23cqw; border: 1px solid #8b98ff; border-radius: 2.23cqw; background: #fffafa; color: #161c29; font-family: inherit; font-size: 3.35cqw; font-weight: 600; cursor: pointer; }
+.app-simulator [data-agency-form] footer button:last-child { border-color: #536cff; background: #536cff; color: white; font-weight: 750; }
+.app-simulator [data-agency-editor] :is(button, input):focus-visible { outline: 2px solid #536cff; outline-offset: 2px; }
+
+/* Central de Suporte aberta pelo botão no final do site. */
+.support-modal { z-index: 10000; padding: 24px; background: rgb(15 23 42 / 58%); font-family: Inter, Arial, sans-serif; }
+.support-modal[hidden], .support-modal [hidden] { display: none !important; }
+.support-modal .form-container {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 768px;
+    max-height: calc(100dvh - 48px);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 25%);
+}
+.support-modal .form-header { flex: 0 0 auto; align-items: flex-start; gap: 16px; padding: 20px 16px; border-bottom: 1px solid #eceef5; background: #f5f5fb; }
+.support-modal .form-header > div { min-width: 0; }
+.support-modal .form-header h3 { margin: 0; color: #111827; font-size: 18px; font-weight: 600; line-height: 1.2; }
+.support-modal .form-header p { margin: 4px 0 0; color: #536273; font-size: 13px; font-weight: 400; line-height: 1.4; }
+.support-modal .close-form { flex: 0 0 24px; width: 24px; height: 24px; color: #666; font-size: 22px; line-height: 1; }
+.support-modal .close-form:hover { background: #e9eaf2; color: #111827; }
+.support-modal .support-form { display: flex; flex: 1 1 auto; flex-direction: column; gap: 14px; min-height: 0; margin: 0; padding: 32px 16px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.support-modal .form-group { gap: 10px; margin: 0; }
+.support-modal .form-group > label:not(.support-upload-zone),
+.support-modal .support-field-label { margin: 0; color: #4b5563; font-size: 14px; font-weight: 400; line-height: 20px; }
+.support-modal :is(input:not([type="file"]), select, textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid #d8d8d8;
+    border-radius: 24px;
+    background: #fff;
+    color: #273342;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+.support-modal :is(input, textarea)::placeholder { color: #929292; opacity: 1; }
+.support-modal :is(input:not([type="file"]), select, textarea):focus { outline: none; border-color: #8194bf; box-shadow: 0 0 0 3px rgb(88 113 182 / 12%); }
+.support-modal .input-error { border-color: #d94b63; box-shadow: 0 0 0 3px rgb(217 75 99 / 10%); }
+.support-modal .support-select-field { position: relative; }
+.support-modal select { appearance: none; padding-right: 44px; cursor: pointer; }
+.support-modal select:invalid { color: #929292; }
+.support-modal .support-select-field > svg { position: absolute; top: 50%; right: 14px; width: 18px; height: 18px; transform: translateY(-50%); color: #929292; pointer-events: none; }
+.support-modal textarea { height: 100px; min-height: 100px; padding: 10px 16px; border-radius: 8px; resize: vertical; }
+.support-modal .support-upload-zone {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-height: 108px;
+    margin: 0;
+    padding: 16px;
+    border: 1px dashed #cfd6e4;
+    border-radius: 8px;
+    background: #fff;
+    color: #0d283d;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+}
+.support-modal .support-upload-zone > svg { width: 22px; height: 22px; margin-bottom: 4px; color: #666; }
+.support-modal .support-upload-zone > small { color: #536273; font-size: 12px; font-weight: 400; }
+.support-modal .support-upload-zone > input[type="file"] { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.support-modal .support-upload-zone:is(:focus-within, .is-dragging) { border-color: #8194bf; background: #f8faff; box-shadow: 0 0 0 3px rgb(88 113 182 / 12%); }
+.support-modal .support-attachment-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.support-modal .support-attachment-list li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid #e5e7eb; border-radius: 8px; }
+.support-modal .support-attachment-list li > span { flex: 1; min-width: 0; color: #536273; font-size: 13px; overflow-wrap: anywhere; }
+.support-modal .support-attachment-list button { flex: 0 0 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: #f5f5fb; color: #536273; font-size: 20px; line-height: 1; cursor: pointer; }
+.support-modal .support-form .support-submit { width: 100%; min-height: 48px; margin: 0; padding: 12px 20px; border: 0; border-radius: 8px; background: #0d283d; color: #fff; font-size: 14px; font-weight: 700; }
+.support-modal .support-form .support-submit:hover { transform: none; background: #163b55; box-shadow: none; }
+.support-modal .support-form .form-error { margin: 0; font-size: 12px; line-height: 1.4; }
+.support-modal .support-form .form-status { margin: 0; padding: 12px 14px; background: #f5f5fb; color: #536273; font-size: 13px; line-height: 1.5; }
+.support-modal button:focus-visible { outline: 2px solid #5871b6; outline-offset: 2px; }
+@media (max-width: 600px) {
+    .support-modal { padding: 12px; }
+    .support-modal .form-container { max-height: calc(100dvh - 24px); border-radius: 16px; }
+    .support-modal .form-header { padding: 18px 16px; }
+    .support-modal .form-header p { font-size: 12px; }
+    .support-modal .support-form { padding: 24px 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .support-modal, .support-modal .form-container { animation: none; }
+}
 
